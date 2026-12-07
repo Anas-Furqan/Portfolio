@@ -35,3 +35,6 @@ skills-lock.json
 .env
 .env.local
 .env.production
+
+# TypeScript
+*.tsbuildinfo
