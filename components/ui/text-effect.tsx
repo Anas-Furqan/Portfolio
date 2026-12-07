@@ -4,11 +4,12 @@
    per-word or per-char reveal with the fade-in-blur / slide presets, once in view.
    Also used for the footer name (Magic UI "Text Animate" blur-in has the same behaviour). */
 import { useRef, type ElementType } from 'react';
-import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReveal } from './use-reveal';
 
-const presets: Record<'slide' | 'blur', Variants> = {
-  slide: { hidden: { opacity: 0, y: '40%' }, visible: { opacity: 1, y: 0 } },
-  blur: { hidden: { opacity: 0, filter: 'blur(10px)', y: 6 }, visible: { opacity: 1, filter: 'blur(0px)', y: 0 } },
+const presets = {
+  slide: { opacity: [0, 1], y: ['40%', '0%'] },
+  blur: { opacity: [0, 1], filter: ['blur(10px)', 'blur(0px)'], y: [6, 0] },
 };
 
 type Props = {
@@ -27,9 +28,7 @@ export function TextEffect({
   children, as: Tag = 'p', per = 'word', preset = 'slide', className, delay = 0, stagger, inView = true,
 }: Props) {
   const ref = useRef<HTMLElement>(null);
-  const seen = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
-  const reduce = useReducedMotion();
-  const show = reduce || !inView || seen;
+  const { show, reduce } = useReveal(ref, { inView, margin: '0px 0px -10% 0px' });
   const step = stagger ?? (per === 'char' ? 0.025 : 0.06);
   const words = children.split(/(\s+)/);
   const item = presets[preset];
@@ -48,9 +47,9 @@ export function TextEffect({
                 <motion.span
                   key={pi}
                   className="inline-block"
-                  variants={item}
-                  initial="hidden"
-                  animate={show ? 'visible' : 'hidden'}
+                  data-reveal=""
+                  initial={false}
+                  animate={show ? item : undefined}
                   transition={reduce ? { duration: 0 } : { delay: d, duration: 0.5, ease: 'easeOut' }}
                 >
                   {part}

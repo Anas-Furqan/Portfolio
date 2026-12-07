@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { personalInfo } from '@/data/content';
 import { navLinks, RESUME_URL } from '@/data/site';
-import { motion } from 'framer-motion';
+import { DrawLine } from '@/components/ui/draw-line';
 import { TextEffect } from '@/components/ui/text-effect';
 
 export default function Footer() {
@@ -18,14 +18,7 @@ export default function Footer() {
 
   return (
     <footer className="relative">
-      <motion.div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-px origin-left bg-line"
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, ease: 'easeOut' }}
-      />
+      <DrawLine className="absolute inset-x-0 top-0" />
       <div className="wrap pt-12">
         <TextEffect as="p" per="char" preset="blur" stagger={0.03} className="serif h-display font-semibold tracking-[-0.035em]">
           Anas Furqan

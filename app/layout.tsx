@@ -39,6 +39,7 @@ export const viewport: Viewport = {
 const bootScript = `
 (function () {
   var d = document.documentElement;
+  d.classList.add('js');
   try {
     var t = localStorage.getItem('theme-v2');
     if (t === 'dark') d.setAttribute('data-theme', 'dark');
