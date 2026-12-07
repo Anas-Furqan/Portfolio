@@ -18,7 +18,8 @@ import { useReveal } from '@/components/ui/use-reveal';
 
 /* Terminal-style typing line under the name */
 function useTypewriter(words: string[], speed = 75, pause = 1800) {
-  const [text, setText] = useState('');
+  // Starts with the first role so the server HTML (and no-JS) shows it; then types/deletes as usual
+  const [text, setText] = useState(words[0]);
   const [wi, setWi] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
