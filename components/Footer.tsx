@@ -33,10 +33,7 @@ export default function Footer() {
       </div>
       <div className="wrap flex flex-col gap-8 pb-12 pt-8 md:flex-row md:items-start md:justify-between">
         <div>
-          <Link href="/" className="serif text-xl">
-            {personalInfo.name}
-          </Link>
-          <p className="mt-1 text-sm text-muted">
+          <p className="text-sm text-muted">
             {personalInfo.title} · {personalInfo.location}
           </p>
           <p className="mt-4 text-sm text-muted">
