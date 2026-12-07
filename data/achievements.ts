@@ -122,7 +122,7 @@ export const achievements: Achievement[] = [
       "Recognised as Star Performer for work on Developers' Day '26, FAST-NUCES Karachi's annual tech event.",
     shieldUrl: '/shields/devday-sp-shield.webp',
     tags: ['DevDay', 'ACM', 'Star Performer'],
-    highlighted: false,
+    highlighted: true,
     order: 6,
   },
 

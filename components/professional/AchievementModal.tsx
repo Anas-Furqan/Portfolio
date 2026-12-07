@@ -67,7 +67,7 @@ interface Props {
 
 export default function AchievementModal({ achievement: a, onClose }: Props) {
   const [view, setView] = useState<View>('cert');
-  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!a) return;
@@ -76,7 +76,7 @@ export default function AchievementModal({ achievement: a, onClose }: Props) {
     const prevTitle = document.title;
     document.title = `${a.title} — Anas Furqan`;
     const prevFocus = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
+    panelRef.current?.focus();
     document.body.style.overflow = 'hidden';
 
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -103,7 +103,9 @@ export default function AchievementModal({ achievement: a, onClose }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="cert-title"
-        className="modal-panel fade-up relative flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl"
+        ref={panelRef}
+        tabIndex={-1}
+        className="modal-panel outline-none fade-up relative flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl"
       >
         <div className="flex items-start justify-between gap-4 border-b p-5" style={{ borderColor: 'var(--line)' }}>
           <div className="min-w-0">
@@ -113,7 +115,7 @@ export default function AchievementModal({ achievement: a, onClose }: Props) {
             <h2 id="cert-title" className="mt-1 text-lg font-semibold leading-snug">{a.title}</h2>
             <p className="mt-0.5 text-sm" style={{ color: 'var(--ink-2)' }}>{a.issuer}</p>
           </div>
-          <button ref={closeRef} type="button" onClick={onClose} className="icon-btn shrink-0" aria-label="Close">
+          <button type="button" onClick={onClose} className="icon-btn shrink-0" aria-label="Close">
             <X size={18} />
           </button>
         </div>
