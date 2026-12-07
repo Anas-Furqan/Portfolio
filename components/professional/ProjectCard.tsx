@@ -60,8 +60,8 @@ const Meta = ({ project }: { project: Project }) => (
 export function FeaturedCard({ project }: { project: Project }) {
   const host = project.demo ? new URL(project.demo).host : undefined;
   return (
-    <BlurFade className="focus-item sm:col-span-2 lg:col-span-2" offset={24} blur="0px" duration={0.6}>
-      <MagicCard className="card card-hover group relative grid h-full gap-6 p-4 md:grid-cols-[1.15fr_1fr] md:gap-8">
+    <BlurFade className="sm:col-span-2 lg:col-span-2" offset={24} blur="0px" duration={0.6}>
+      <MagicCard className="focus-item card card-hover group relative grid h-full gap-6 p-4 md:grid-cols-[1.15fr_1fr] md:gap-8">
         <div className="self-start">
           <Safari url={host}>
             <div className="relative aspect-[16/10] max-h-[380px] overflow-hidden">
@@ -94,8 +94,8 @@ export function FeaturedCard({ project }: { project: Project }) {
 
 export default function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   return (
-    <BlurFade className="focus-item" delay={(index % 3) * 0.07}>
-      <MagicCard className="card card-hover group relative grid h-full grid-rows-[auto_1fr] gap-4 p-4">
+    <BlurFade className="h-full" delay={(index % 3) * 0.07}>
+      <MagicCard className="focus-item card card-hover group relative grid h-full grid-rows-[auto_1fr] gap-4 p-4">
         <ProjectThumb
           project={project}
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
