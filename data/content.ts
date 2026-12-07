@@ -199,11 +199,9 @@ export const experiences = [
     location: 'Karachi, Pakistan',
     current: true,
     points: [
-      "Leading the Hackathon module for Developers' Day (FAST-NUCES flagship annual event)",
-      'Managing end-to-end execution: problem statements, judge coordination, team logistics',
-      'Overseeing 100+ participant hackathon operations',
+      "Ran the hackathon at Developers' Day, FAST-NUCES Karachi's annual tech event",
+      'Owned problem statements, judging and logistics for 100+ participants',
     ],
-    color: '#6366f1',
   },
   {
     role: 'AI Competitions Module Co-Head',
@@ -216,7 +214,6 @@ export const experiences = [
       "Co-headed the AI Grand Prix module at PROCOM'26",
       'Designed AI challenges and ran event operations',
     ],
-    color: '#8b5cf6',
   },
   {
     role: 'Hackathon Co-Head',
@@ -226,10 +223,8 @@ export const experiences = [
     location: 'Karachi, Pakistan',
     current: true,
     points: [
-      'Led hackathon competition execution for the ACM chapter',
-      'Coordinated participants, mentors, judges, and event flow',
+      "Co-ran the team hackathon at ACM Coders Cup '25",
     ],
-    color: '#06b6d4',
   },
   {
     role: 'Backend Developer',
@@ -239,10 +234,8 @@ export const experiences = [
     location: 'Remote',
     current: true,
     points: [
-      'Building backend APIs and scalable web systems for client projects',
-      'Contributing to production-grade client solutions',
+      'Building backend APIs for client projects',
     ],
-    color: '#10b981',
   },
   {
     role: 'Laravel Developer (Intern)',
@@ -252,10 +245,8 @@ export const experiences = [
     location: 'Karachi, Pakistan',
     current: false,
     points: [
-      'Built and maintained Laravel-based production applications',
-      'Collaborated with senior developers on real client deliverables',
+      'Built and maintained Laravel applications for clients',
     ],
-    color: '#f59e0b',
   },
 ];
 
@@ -268,33 +259,32 @@ export const education = [
     degree: 'B.S. Computer Science',
     institution: 'FAST-NUCES',
     period: 'July 2025 – Present',
-    note: '100% Merit Scholarship — 2nd position across Karachi (BIEK)',
+    note: '100% merit scholarship',
     status: 'In Progress',
-    color: '#6366f1',
+    certId: 'fast-scholarship',
   },
   {
     degree: 'Advanced Diploma in Software Engineering',
     institution: 'Aptech Learning Center',
     period: '2022 – 2025',
-    note: 'Distinction — comprehensive 3-year full-stack engineering program',
+    note: 'Graduated with Distinction',
+    certId: 'aptech-diploma',
     status: 'Completed',
-    color: '#8b5cf6',
   },
   {
     degree: 'Intermediate — Computer Science',
     institution: 'Bahria College Karsaz',
     period: '2023 – 2025',
-    note: '2nd Position — BIEK Board, Karachi',
+    note: '2nd position in Karachi, BIEK 2025',
+    certId: 'board-top-group',
     status: 'Completed',
-    color: '#06b6d4',
   },
   {
     degree: 'Matriculation — Computer Science',
     institution: 'Al-Badar Higher Secondary School',
     period: '2021 – 2023',
-    note: 'Foundation in computer science and mathematics',
+    note: '',
     status: 'Completed',
-    color: '#10b981',
   },
 ];
 
