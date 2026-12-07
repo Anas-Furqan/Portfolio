@@ -229,14 +229,14 @@ export const experiences = [
   },
   {
     role: 'AI Competitions Module Co-Head',
-    org: 'PROCOM — IBA Karachi',
+    org: "PROCOM'26 — FAST-NUCES Karachi",
     type: 'Leadership',
     period: 'Nov 2025 – Present',
     location: 'Karachi, Pakistan',
     current: true,
     points: [
-      'Co-headed the AI Grand Prix competition module at PROCOM',
-      'Designed AI-focused competition challenges and coordinated event operations',
+      "Co-headed the AI Grand Prix module at PROCOM'26",
+      'Designed AI challenges and ran event operations',
     ],
     color: '#8b5cf6',
   },

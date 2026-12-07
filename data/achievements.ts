@@ -110,19 +110,6 @@ export const achievements: Achievement[] = [
      4. LEADERSHIP ACHIEVEMENTS
   ────────────────────────────────── */
   {
-    id: 'procom-modulecohead',
-    type: 'recognition',
-    title: 'AI Competitions Module Co-Head',
-    issuer: 'PROCOM · FAST-NUCES Karachi',
-    date: '2025',
-    description:
-      'Co-headed the AI Grand Prix competition module at PROCOM — one of Pakistan\'s largest tech fests. Designed AI-focused challenges and coordinated the full event pipeline.',
-    shieldUrl: '/shields/procom-modulecohead-shield.png',
-    tags: ['Leadership', 'PROCOM', 'AI'],
-    highlighted: false,
-    order: 5,
-  },
-  {
     id: 'devday-sp',
     type: 'recognition',
     title: "Star Performer — Developers' Day '26",
