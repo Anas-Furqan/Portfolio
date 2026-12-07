@@ -1,6 +1,5 @@
 @tailwind base;
 @tailwind components;
-@tailwind utilities;
 
 /* ─────────────────────────────────────────────
    Theme tokens
@@ -271,3 +270,6 @@ html[data-intro] body { overflow: hidden; }
 @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
 .intro { animation: intro-out 0.3s ease 1.1s forwards; }
 .intro-bar { transform-origin: left; animation: intro-bar 1s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+
+/* Utilities last so they can override the component classes above */
+@tailwind utilities;
