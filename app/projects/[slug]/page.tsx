@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight, Github } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { getProject, projects } from '@/data/content';
+import ProjectThumb from '@/components/professional/ProjectThumb';
 
 type Props = { params: { slug: string } };
 
@@ -35,7 +35,7 @@ export default function ProjectPage({ params }: Props) {
       <Navbar />
       <main className="wrap max-w-3xl pb-24 pt-32 md:pt-40">
         <Link href="/#projects" className="u-link inline-flex items-center gap-2 text-sm text-muted">
-          <ArrowLeft size={15} aria-hidden /> All projects
+          <ArrowLeft size={16} aria-hidden /> All projects
         </Link>
 
         <p className="mt-12 text-sm text-muted">
@@ -50,7 +50,7 @@ export default function ProjectPage({ params }: Props) {
           <div className="mt-8 flex flex-wrap gap-4">
             {p.demo && (
               <a href={p.demo} target="_blank" rel="noreferrer" className="btn-primary">
-                Live site <ArrowUpRight size={16} aria-hidden />
+                Live site <ArrowUpRight size={16} aria-hidden className="nudge-x" />
               </a>
             )}
             {p.github && (
@@ -61,11 +61,9 @@ export default function ProjectPage({ params }: Props) {
           </div>
         )}
 
-        {p.image && (
-          <div className="relative mt-12 aspect-[16/8] overflow-hidden rounded-lg border border-line bg-surface">
-            <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover object-top" />
-          </div>
-        )}
+        <div className="mt-12">
+          <ProjectThumb project={p} sizes="(min-width: 768px) 720px, 100vw" priority large />
+        </div>
 
         <p className="measure mt-12 text-lg">{p.description}</p>
 
