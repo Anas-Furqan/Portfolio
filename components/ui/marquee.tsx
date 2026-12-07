@@ -8,7 +8,7 @@ import { useOnScreen } from './use-on-screen';
 function EdgeBlur({ side }: { side: 'left' | 'right' }) {
   const dir = side === 'left' ? 'to right' : 'to left';
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-y-0 ${side}-0 z-10 w-16`}>
+    <div aria-hidden className={`pointer-events-none absolute inset-y-0 z-10 w-16 ${side === 'left' ? 'left-0' : 'right-0'}`}>
       {[1, 2, 4].map((b, i) => (
         <div
           key={b}

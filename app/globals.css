@@ -24,6 +24,9 @@
   --success:         #1F6B3F;
   --overlay:         rgba(20, 20, 20, 0.5);
   --shadow-hover:    0 8px 24px rgba(20, 20, 20, 0.08);
+  --shadow-bar:      0 6px 24px rgba(20, 20, 20, 0.07);
+  --glow:            rgba(194, 65, 12, 0.11);
+  --spot:            rgba(194, 65, 12, 0.06);
 }
 
 [data-theme="dark"],
@@ -43,6 +46,9 @@
   --success:         #7CCB98;
   --overlay:         rgba(0, 0, 0, 0.6);
   --shadow-hover:    0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-bar:      0 6px 24px rgba(0, 0, 0, 0.35);
+  --glow:            rgba(232, 105, 58, 0.10);
+  --spot:            rgba(232, 105, 58, 0.07);
 }
 
 /* ─── Base ─── */
@@ -306,6 +312,121 @@ html[data-intro] { overflow: hidden; }
 .nudge-x, .nudge-y { display: inline-block; transition: transform 0.2s ease-out; }
 a:hover .nudge-x, button:hover .nudge-x { transform: translateX(3px); }
 a:hover .nudge-y, button:hover .nudge-y { transform: translateY(3px); }
+
+/* ─── Effects (warm palette only) ─── */
+
+/* Static film grain (replaces an animated noise canvas: zero runtime cost) */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--noise-o, 0.04);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+[data-theme="dark"] .noise::after { mix-blend-mode: screen; }
+
+/* Shimmer (Magic UI "Shimmer Button", hover-only): a warm-white shine sweeps across once */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 244, 230, 0.45) 50%, transparent 70%);
+  transform: translateX(-110%);
+}
+.btn-shine:hover::after { transform: translateX(110%); transition: transform 0.7s ease-out; }
+
+/* Interactive hover (Magic UI "Interactive Hover Button"): --text fill slides in, label flips to --bg */
+.btn-fill { position: relative; overflow: hidden; isolation: isolate; }
+.btn-fill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease-out;
+}
+.btn-fill:hover { color: var(--bg); border-color: var(--text); }
+.btn-fill:hover::before { transform: scaleX(1); }
+
+/* Glare (React Bits "Glare Hover"): a soft light sweeps over an image on hover */
+.glare { position: relative; overflow: hidden; }
+.glare::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 248, 238, 0.38) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.group:hover .glare::after { transform: translateX(120%); transition: transform 0.7s ease-out; }
+
+/* Magic card spotlight (follows the cursor via --mx/--my) */
+.magic { position: relative; }
+.magic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 70%);
+  transition: opacity 0.3s ease-out;
+}
+.magic:hover::before { opacity: 1; }
+
+/* Focus cards (Aceternity): hovered card stays sharp, siblings dim and soften */
+@media (hover: hover) {
+  .focus-grid .focus-item { transition: opacity 0.3s ease-out, filter 0.3s ease-out; }
+  .focus-grid:has(.focus-item:hover) .focus-item:not(:hover) { opacity: 0.7; filter: blur(1px); }
+}
+
+/* Marquee */
+@keyframes marquee { to { transform: translateX(-100%); } }
+.marquee-track { animation: marquee var(--marquee-d, 60s) linear infinite; }
+.marquee:hover .marquee-track,
+.marquee[data-paused] .marquee-track { animation-play-state: paused; }
+
+/* Arrow that points up-right moves diagonally */
+.nudge-diag { display: inline-block; transition: transform 0.2s ease-out; }
+a:hover .nudge-diag { transform: translate(2px, -2px); }
+
+/* Subtle pulsing dot (current roles, availability) */
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(2.4); opacity: 0; } }
+.pulse { position: relative; }
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* Shiny text (Magic UI "Animated Shiny Text"), slow and faint */
+@keyframes shiny { 0%, 60% { background-position: -120px 0; } 100% { background-position: calc(100% + 120px) 0; } }
+.shiny {
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 70%, transparent), transparent);
+  background-size: 120px 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shiny 5s ease-out infinite;
+}
+
+/* Form label lifts slightly while its field has focus */
+.field-wrap label { display: inline-block; transition: transform 0.2s ease-out, color 0.2s ease-out; }
+.field-wrap:focus-within label { transform: translateY(-2px); color: var(--accent-text); }
+
+/* Theme toggle circular reveal (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 @keyframes intro-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
