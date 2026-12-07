@@ -63,8 +63,8 @@ export default function Hero() {
       {/* Soft accent glow (background only, no gradient text) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full"
-        style={{ background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 65%)' }}
+        className="hero-glow pointer-events-none absolute -right-48 -top-48 h-[720px] w-[720px]"
+        style={{ background: 'radial-gradient(closest-side, var(--accent-glow), transparent)' }}
       />
 
       <div className="wrap relative">

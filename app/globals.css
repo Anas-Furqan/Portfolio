@@ -382,4 +382,6 @@ html[data-intro] { overflow: hidden; }
 }
 
 /* Utilities last so they can override the component classes above */
+[data-theme="light"] .hero-glow { display: none; }
+
 @tailwind utilities;
