@@ -2,20 +2,33 @@
 
 import type { CSSProperties } from 'react';
 import { useState } from 'react';
+import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import { achievementTypeLabel, highlightedAchievements, regularAchievements, type Achievement } from '@/data/achievements';
 import { useUrlModal } from '@/lib/useUrlModal';
 import SectionHeader from './SectionHeader';
 
+/* Thumbnail: the shield for shield-first awards, otherwise the certificate */
+const thumbOf = (a: Achievement) =>
+  (a.primaryMedia === 'shield' ? a.shieldUrl : a.certUrl) ?? a.shieldUrl ?? a.groupedShields?.[0]?.url;
+
 function AwardCard({ a, onOpen, i }: { a: Achievement; onOpen: (id: string) => void; i: number }) {
+  const thumb = thumbOf(a);
   return (
     <li data-reveal style={{ '--d': `${(i % 3) * 70}ms` } as CSSProperties}>
-      <button type="button" onClick={() => onOpen(a.id)} className="card card-hover flex h-full w-full flex-col p-6 text-left">
-        <span className="text-sm text-muted">
-          {a.date} · {achievementTypeLabel[a.type]}
+      <button type="button" onClick={() => onOpen(a.id)} className="card card-hover group flex h-full w-full flex-col p-4 text-left">
+        {thumb && (
+          <span className="relative block aspect-[4/3] w-full overflow-hidden rounded-lg border border-line bg-bg">
+            <Image src={thumb} alt="" fill sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" className="zoom object-cover" />
+          </span>
+        )}
+        <span className="block px-2 pb-2 pt-6">
+          <span className="block text-sm text-muted">
+            {a.date} · {achievementTypeLabel[a.type]}
+          </span>
+          <span className="serif mt-2 block text-2xl leading-tight">{a.title}</span>
+          <span className="mt-2 block text-sm text-muted">{a.issuer}</span>
         </span>
-        <span className="serif mt-2 text-2xl leading-tight">{a.title}</span>
-        <span className="mt-2 text-sm text-muted">{a.issuer}</span>
       </button>
     </li>
   );
