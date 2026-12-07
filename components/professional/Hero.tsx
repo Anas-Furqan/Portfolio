@@ -1,10 +1,18 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { personalInfo } from '@/data/content';
+import { BlurFade } from '@/components/ui/blur-fade';
+import { SplitText } from '@/components/ui/split-text';
+import { Sparkles } from '@/components/ui/sparkles';
+import { Magnetic } from '@/components/ui/magnetic';
+import { NumberTicker } from '@/components/ui/number-ticker';
+import { BorderBeam } from '@/components/ui/border-beam';
+import { Spotlight } from '@/components/ui/spotlight';
 
 /* Terminal-style typing line under the name */
 function useTypewriter(words: string[], speed = 75, pause = 1800) {
@@ -33,10 +41,10 @@ function useTypewriter(words: string[], speed = 75, pause = 1800) {
 }
 
 const stats = [
-  { n: '5+', l: 'Hackathons' },
-  { n: '10+', l: 'Projects shipped' },
-  { n: '100%', l: 'Merit scholarship' },
-  { n: '2nd', l: 'Position, BIEK Karachi' },
+  { v: 5, s: '+', l: 'Hackathons' },
+  { v: 10, s: '+', l: 'Projects shipped' },
+  { v: 100, s: '%', l: 'Merit scholarship' },
+  { v: 2, start: 1, s: 'nd', l: 'Position, BIEK Karachi' },
 ];
 
 const socials = [
@@ -46,61 +54,120 @@ const socials = [
 ];
 
 /* Keep names like FAST-NUCES on one line (U+2011 non-breaking hyphen) */
-const nobreak = (t: string) => t.replace(/FAST-NUCES/g, 'FAST‑NUCES');
+const nobreak = (t: string) => t.replace(/FAST-NUCES/g, 'FAST\u2011NUCES');
 
-const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
+/* Stat cell borders: hairlines between cells, first cell of each row flush with the page edge */
+const statCell = [
+  'pl-0',
+  'border-l pl-6',
+  'border-t pl-0 sm:border-l sm:border-t-0 sm:pl-6',
+  'border-l border-t pl-6 sm:border-t-0',
+];
 
-/* Left padding per stat cell: hairline-separated, first cell of each row flush with the page edge */
-const statPad = ['pl-0', 'pl-6', 'pl-0 sm:pl-6', 'pl-6'];
+function HeroPhoto() {
+  const reduce = useReducedMotion();
+  return (
+    <div className="relative mx-auto w-full max-w-[360px] lg:mx-0 lg:w-auto lg:max-w-none">
+      <Spotlight className="-inset-16 lg:-inset-28" />
+      <figure className="group relative aspect-[4/5] w-full lg:h-[min(68vh,600px)] lg:w-auto">
+        {/* Offset frame behind the photo */}
+        <div
+          aria-hidden
+          className="absolute inset-0 translate-x-2 translate-y-2 rounded-xl border border-fg transition-transform duration-300 ease-out lg:translate-x-[14px] lg:translate-y-[14px] lg:group-hover:translate-x-[18px] lg:group-hover:translate-y-[18px]"
+        />
+        <motion.div
+          className="noise relative h-full w-full overflow-hidden rounded-xl border border-line bg-surface"
+          style={{ '--noise-o': 0.05 } as CSSProperties}
+          initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
+          animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+          transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : 0.15, ease: 'easeOut' }}
+        >
+          <motion.div
+            className="h-full w-full"
+            initial={{ scale: 1.05 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : 0.15, ease: 'easeOut' }}
+          >
+            <div className="relative h-full w-full transition-transform duration-300 ease-out lg:group-hover:scale-[1.02]">
+              <Image
+                src="/profile.webp"
+                alt="Anas Furqan"
+                fill
+                priority
+                sizes="(min-width: 1024px) 480px, 360px"
+                className="object-cover object-top"
+              />
+            </div>
+          </motion.div>
+        </motion.div>
+        <div className="pointer-events-none absolute inset-0 rounded-xl">
+          <BorderBeam />
+        </div>
+        <figcaption className="absolute -bottom-3 -left-3 z-10 rounded-md border border-line bg-surface px-3 py-1 text-sm text-muted lg:-left-4">
+          Karachi, 2026
+        </figcaption>
+      </figure>
+    </div>
+  );
+}
 
 export default function Hero() {
   const role = useTypewriter(personalInfo.roles);
+  const seq = (i: number) => 0.45 + i * 0.1;
 
   return (
-    <section id="hero" className="pt-32 md:pt-40">
-      <div className="wrap">
-        <p className="fade-up flex items-center gap-2 text-sm text-muted" style={d(0)}>
-          <span className="h-2 w-2 rounded-full bg-fg" aria-hidden />
-          Available for opportunities
-        </p>
-
-        <div className="mt-8 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_44%] lg:gap-16">
+    <section id="hero" className="noise relative overflow-clip" style={{ '--noise-o': 0.035 } as CSSProperties}>
+      <div className="wrap relative">
+        <div className="grid items-center gap-12 pb-12 pt-[calc(var(--nav-h)+clamp(24px,5vh,56px))] lg:min-h-[100svh] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:pb-[clamp(24px,4vh,48px)]">
           <div>
-            <h1
-              className="fade-up serif text-4xl font-semibold leading-[0.95] tracking-[-0.035em] md:text-6xl"
-              style={d(80)}
-            >
-              Anas
+            <BlurFade inView={false} offset={6}>
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-1 text-sm">
+                <span className="pulse h-2 w-2 rounded-full bg-[var(--success)]" aria-hidden />
+                <span className="shiny">Available for opportunities</span>
+              </span>
+            </BlurFade>
+
+            <h1 className="serif h-display mt-6 font-semibold tracking-[-0.035em]" aria-label="Anas Furqan">
+              <SplitText text="Anas" delay={0.1} />
               <br />
-              Furqan<span className="text-accent">.</span>
+              <SplitText text="Furqan" delay={0.2} />
+              <Sparkles>
+                <SplitText text="." delay={0.35} className="text-accent" />
+              </Sparkles>
             </h1>
 
-            <p className="fade-up mt-8 flex h-8 items-center font-mono text-base md:text-lg" style={d(160)}>
-              <span className="sr-only">{personalInfo.title}</span>
-              <span aria-hidden className="mr-2 text-muted">&gt;</span>
-              <span aria-hidden>
-                {role}
-                <span className="cursor-blink" />
-              </span>
-            </p>
+            <BlurFade inView={false} delay={seq(0)}>
+              <p className="mt-6 flex h-8 items-center font-mono text-base md:text-lg">
+                <span className="sr-only">{personalInfo.title}</span>
+                <span aria-hidden className="mr-2 text-muted">&gt;</span>
+                <span aria-hidden>
+                  {role}
+                  <span className="cursor-blink" />
+                </span>
+              </p>
+            </BlurFade>
 
-            <p className="fade-up measure mt-6 text-lg text-muted" style={d(220)}>
-              {nobreak(personalInfo.bio)}
-            </p>
-            <p className="fade-up measure mt-4 font-medium" style={d(260)}>
-              {nobreak('Hackathon winner (AI FEST, NED) · 100% merit scholar at FAST-NUCES')}
-            </p>
+            <BlurFade inView={false} delay={seq(1)}>
+              <p className="measure mt-4 text-lg text-muted">{nobreak(personalInfo.bio)}</p>
+            </BlurFade>
+            <BlurFade inView={false} delay={seq(2)}>
+              <p className="measure mt-4 font-medium">
+                {nobreak('Hackathon winner (AI FEST, NED) · 100% merit scholar at FAST-NUCES')}
+              </p>
+            </BlurFade>
 
-            <div className="fade-up mt-8 flex flex-wrap gap-4" style={d(300)}>
-              <Link href="/#projects" className="btn-primary">
-                View work <ArrowDown size={16} aria-hidden className="nudge-y" />
-              </Link>
-              <Link href="/#contact" className="btn-outline">
+            <BlurFade inView={false} delay={seq(3)} className="mt-8 flex flex-wrap items-center gap-4">
+              <Magnetic intensity={0.3}>
+                <Link href="/#projects" className="btn-primary">
+                  View work <ArrowDown size={16} aria-hidden className="nudge-y" />
+                </Link>
+              </Magnetic>
+              <Link href="/#contact" className="btn-outline btn-fill">
                 Get in touch <ArrowRight size={16} aria-hidden className="nudge-x" />
               </Link>
-            </div>
+            </BlurFade>
 
-            <div className="fade-up mt-8 flex flex-wrap items-center gap-x-6 gap-y-2" style={d(340)}>
+            <BlurFade inView={false} delay={seq(4)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
               <span className="flex items-center gap-2 text-sm text-muted">
                 <MapPin size={14} aria-hidden /> {personalInfo.location}
               </span>
@@ -110,40 +177,50 @@ export default function Hero() {
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="icon-btn"
+                    className="icon-btn transition-transform duration-200 ease-out hover:scale-110 hover:text-accent"
                     {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
                   >
                     <Icon size={16} />
                   </a>
                 ))}
               </div>
-            </div>
+            </BlurFade>
           </div>
 
-          <figure className="fade-up w-full max-w-[360px] lg:max-w-none" style={d(200)}>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-surface">
-              <Image
-                src="/profile.webp"
-                alt="Anas Furqan"
-                fill
-                priority
-                sizes="(min-width: 1024px) 44vw, 360px"
-                className="object-cover object-top"
-              />
-            </div>
-            <figcaption className="mt-4 text-sm text-muted">Karachi, 2026</figcaption>
-          </figure>
+          <HeroPhoto />
         </div>
 
-        <dl className="mt-16 grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4 md:mt-24">
-          {stats.map((s, i) => (
-            <div key={s.l} className={`fade-up flex flex-col-reverse justify-end bg-bg py-6 pr-6 ${statPad[i]}`} style={d(450 + i * 60)}>
-              <dt className="mt-2 text-sm text-muted">{s.l}</dt>
-              <dd className="serif text-3xl font-medium leading-none md:text-5xl">{s.n}</dd>
-            </div>
-          ))}
-        </dl>
+        <Stats />
       </div>
     </section>
+  );
+}
+
+function Stats() {
+  const reduce = useReducedMotion();
+  const line = (delay: number) => ({
+    initial: { scaleX: 0 },
+    whileInView: { scaleX: 1 },
+    viewport: { once: true },
+    transition: { duration: reduce ? 0 : 0.7, delay: reduce ? 0 : delay, ease: 'easeOut' },
+  });
+  return (
+    <div className="relative">
+      <motion.div aria-hidden className="absolute inset-x-0 top-0 h-px origin-left bg-line" {...line(0)} />
+      <dl className="grid grid-cols-2 sm:grid-cols-4">
+        {stats.map((s, i) => (
+          <div key={s.l} className={`flex flex-col-reverse justify-end border-line py-6 pr-6 ${statCell[i]}`}>
+            <BlurFade as="dt" delay={0.5 + i * 0.08} offset={6} className="mt-2 text-sm text-muted">
+              {s.l}
+            </BlurFade>
+            <dd className="serif text-3xl font-medium leading-none md:text-5xl">
+              <NumberTicker value={s.v} startValue={s.start ?? 0} delay={0.1 + i * 0.08} />
+              {s.s}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <motion.div aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left bg-line" {...line(0.15)} />
+    </div>
   );
 }
