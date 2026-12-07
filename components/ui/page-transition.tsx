@@ -12,6 +12,7 @@ export function PageTransition({ children, id }: { children: ReactNode; id?: str
     <motion.main
       ref={ref}
       id={id}
+      tabIndex={id ? -1 : undefined}
       data-reveal=""
       initial="ssr"
       animate={show ? { opacity: [0, 1], y: [8, 0] } : undefined}

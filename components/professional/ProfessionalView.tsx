@@ -1,4 +1,5 @@
 import Navbar from '../Navbar';
+import SkipLink from '../SkipLink';
 import Footer from '../Footer';
 import Hero from './Hero';
 import Skills from './Skills';
@@ -13,9 +14,7 @@ import { PageTransition } from '@/components/ui/page-transition';
 export default function ProfessionalView() {
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn-primary">
-        Skip to content
-      </a>
+      <SkipLink />
       <ScrollProgress />
       <Navbar />
       <PageTransition id="main">

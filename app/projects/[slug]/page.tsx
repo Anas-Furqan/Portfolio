@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import SkipLink from '@/components/SkipLink';
 import Footer from '@/components/Footer';
 import { getProject, projects, type Project } from '@/data/content';
 import { PageTransition } from '@/components/ui/page-transition';
@@ -117,6 +118,7 @@ export default function ProjectPage({ params }: Props) {
 
   return (
     <>
+      <SkipLink />
       <ScrollProgress />
       <Navbar />
       <PageTransition id="main">
