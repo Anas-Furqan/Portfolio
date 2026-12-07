@@ -12,22 +12,11 @@ export default function Intro() {
     const html = document.documentElement;
     if (!html.hasAttribute('data-intro')) return;
     const t = setTimeout(() => html.removeAttribute('data-intro'), 1400);
-    return () => clearTimeout(t);
-  }, []);
-
-  return (
-    <div className="intro fixed inset-0 z-[100] flex-col items-center justify-center gap-6" style={{ background: 'var(--bg-base)' }} aria-hidden>
-      <span
-        className="flex h-16 w-16 items-center justify-center rounded-2xl text-xl font-bold"
-        style={{ background: 'var(--accent-solid)', color: '#fff' }}
-      >
-        AF
-      </span>
-      <span className="font-mono text-sm uppercase tracking-[0.2em]" style={{ color: 'var(--ink-2)' }}>
-        Anas Furqan
-      </span>
-      <span className="h-px w-40 overflow-hidden" style={{ background: 'var(--line)' }}>
-        <span className="intro-bar block h-full" style={{ background: 'var(--accent)' }} />
+    return (
+    <div className="intro fixed inset-0 z-[100] flex-col items-center justify-center gap-6 bg-bg" aria-hidden>
+      <span className="serif text-3xl">Anas Furqan</span>
+      <span className="h-px w-32 overflow-hidden bg-line">
+        <span className="intro-bar block h-full bg-fg" />
       </span>
     </div>
   );

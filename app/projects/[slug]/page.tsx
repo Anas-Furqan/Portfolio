@@ -33,28 +33,28 @@ export default function ProjectPage({ params }: Props) {
   return (
     <>
       <Navbar />
-      <main className="wrap max-w-3xl pb-20 pt-28 md:pt-32">
-        <Link href="/#projects" className="inline-flex items-center gap-1.5 text-sm hover:underline" style={{ color: 'var(--ink-2)' }}>
+      <main className="wrap max-w-3xl pb-24 pt-32 md:pt-40">
+        <Link href="/#projects" className="u-link inline-flex items-center gap-2 text-sm text-muted">
           <ArrowLeft size={15} aria-hidden /> All projects
         </Link>
 
-        <p className="mt-8 font-mono text-xs" style={{ color: 'var(--ink-3)' }}>
+        <p className="mt-12 text-sm text-muted">
           {p.category}
           {p.event && <> · {p.event}</>}
           {p.role && <> · {p.role}</>}
         </p>
-        <h1 className="mt-2 text-4xl font-bold tracking-tight">{p.name}</h1>
-        <p className="subheading mt-3">{p.tagline}</p>
+        <h1 className="serif mt-2 text-3xl leading-none md:text-4xl">{p.name}</h1>
+        <p className="measure mt-4 text-lg text-muted">{p.tagline}</p>
 
         {(p.demo || p.github) && (
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-4">
             {p.demo && (
               <a href={p.demo} target="_blank" rel="noreferrer" className="btn-primary">
                 Live site <ArrowUpRight size={16} aria-hidden />
               </a>
             )}
             {p.github && (
-              <a href={p.github} target="_blank" rel="noreferrer" className="btn-ghost">
+              <a href={p.github} target="_blank" rel="noreferrer" className="btn-outline">
                 <Github size={16} aria-hidden /> Source
               </a>
             )}
@@ -62,25 +62,25 @@ export default function ProjectPage({ params }: Props) {
         )}
 
         {p.image && (
-          <div className="relative mt-10 aspect-[16/8] overflow-hidden rounded-xl border" style={{ borderColor: 'var(--line)' }}>
+          <div className="relative mt-12 aspect-[16/8] overflow-hidden rounded-lg border border-line bg-surface">
             <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover object-top" />
           </div>
         )}
 
-        <p className="mt-10 leading-relaxed" style={{ color: 'var(--ink-2)' }}>{p.description}</p>
+        <p className="measure mt-12 text-lg">{p.description}</p>
 
         {p.highlights && (
           <>
-            <h2 className="mt-10 text-sm font-semibold">Highlights</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5" style={{ color: 'var(--ink-2)' }}>
-              {p.highlights.map((h) => <li key={h}>{h}</li>)}
+            <h2 className="serif mt-12 text-xl">Highlights</h2>
+            <ul className="measure mt-4 border-b border-line text-muted">
+              {p.highlights.map((h) => <li key={h} className="border-t border-line py-2">{h}</li>)}
             </ul>
           </>
         )}
 
-        <h2 className="mt-10 text-sm font-semibold">Built with</h2>
-        <ul className="mt-3 flex flex-wrap gap-1.5">
-          {p.tech.map((t) => <li key={t} className="chip">{t}</li>)}
+        <h2 className="serif mt-12 text-xl">Built with</h2>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {p.tech.map((t) => <li key={t} className="tag">{t}</li>)}
         </ul>
       </main>
       <Footer />

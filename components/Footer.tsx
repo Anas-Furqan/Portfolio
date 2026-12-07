@@ -15,38 +15,38 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t" style={{ borderColor: 'var(--line)' }}>
-      <div className="wrap flex flex-col gap-8 py-10 md:flex-row md:items-start md:justify-between">
+    <footer className="border-t border-line">
+      <div className="wrap flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
         <div>
-          <Link href="/" className="text-sm font-semibold">
+          <Link href="/" className="serif text-xl">
             {personalInfo.name}
           </Link>
-          <p className="mt-1 text-sm" style={{ color: 'var(--ink-3)' }}>
+          <p className="mt-1 text-sm text-muted">
             {personalInfo.title} · {personalInfo.location}
           </p>
-          <p className="mt-4 text-sm" style={{ color: 'var(--ink-3)' }}>
+          <p className="mt-4 text-sm text-muted">
             © {year ?? ''} {personalInfo.name}
           </p>
         </div>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm sm:grid-cols-3">
           {navLinks.map((l) => (
-            <Link key={l.href} href={l.href} className="hover:underline" style={{ color: 'var(--ink-2)' }}>
+            <Link key={l.href} href={l.href} className="u-link justify-self-start">
               {l.label}
             </Link>
           ))}
           {external.map((l) => (
-            <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="hover:underline" style={{ color: 'var(--ink-2)' }}>
+            <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="u-link justify-self-start">
               {l.label}
             </a>
           ))}
-          <a href={`mailto:${personalInfo.email}`} className="hover:underline" style={{ color: 'var(--ink-2)' }}>
+          <a href={`mailto:${personalInfo.email}`} className="u-link justify-self-start">
             Email
           </a>
-          <a href={RESUME_URL} download className="hover:underline" style={{ color: 'var(--ink-2)' }}>
+          <a href={RESUME_URL} download className="u-link justify-self-start">
             Resume
           </a>
-          <Link href="/terminal" className="hover:underline" style={{ color: 'var(--ink-2)' }}>
+          <Link href="/terminal" className="u-link justify-self-start">
             Terminal mode
           </Link>
         </nav>

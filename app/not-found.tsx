@@ -9,15 +9,15 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main className="wrap flex min-h-[70vh] flex-col items-start justify-center py-32">
-        <p className="label mb-3">404</p>
-        <h1 className="heading">This page doesn’t exist</h1>
-        <p className="mt-3 max-w-md" style={{ color: 'var(--ink-2)' }}>
+      <main className="wrap flex min-h-[70vh] flex-col items-start justify-center py-24">
+        <p className="text-sm tabular-nums text-muted">404</p>
+        <h1 className="h-section mt-4">This page doesn’t exist</h1>
+        <p className="measure mt-4 text-muted">
           The link may be broken or the page may have moved.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-wrap gap-4">
           <Link href="/" className="btn-primary">Go home</Link>
-          <Link href="/#projects" className="btn-ghost">See projects</Link>
+          <Link href="/#projects" className="btn-outline">See projects</Link>
         </div>
       </main>
       <Footer />
