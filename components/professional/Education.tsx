@@ -10,7 +10,7 @@ import SectionHeader from './SectionHeader';
 /* One role: its dot fills and the text slides in once the scroll reaches it */
 function RoleItem({ r }: { r: Role }) {
   const ref = useRef<HTMLLIElement>(null);
-  const reached = useInView(ref, { once: true, margin: '0px 0px -35% 0px' });
+  const reached = useInView(ref, { once: true, margin: '0px 0px -12% 0px' });
   const reduce = useReducedMotion();
   const on = reduce || reached;
   return (
@@ -54,7 +54,7 @@ function Group({ title, orgs }: { title: string; orgs: Org[] }) {
         {!reduce && (
           <motion.span aria-hidden className="absolute bottom-2 left-0 top-2 w-px origin-top bg-accent" style={{ scaleY: scrollYProgress }} />
         )}
-        <div className="space-y-6">
+        <div className="space-y-5">
           {orgs.map((o) => (
             <div key={o.org}>
               <h4 className="text-xl font-semibold leading-snug">
@@ -86,7 +86,7 @@ export default function Education() {
           <Group title="Leadership" orgs={leadership} />
         </div>
 
-        <h3 className="serif mb-4 mt-[clamp(40px,7vh,64px)] text-2xl">Education</h3>
+        <h3 className="serif mb-4 mt-[clamp(32px,5vh,56px)] text-2xl">Education</h3>
         <div className="relative">
           <motion.span
             aria-hidden
