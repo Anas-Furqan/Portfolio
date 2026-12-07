@@ -429,7 +429,7 @@ a:hover .nudge-diag { transform: translate(2px, -2px); }
 .skip-link {
   position: fixed;
   top: calc(var(--nav-h) + 8px);
-  left: var(--pad-x);
+  left: max(var(--pad-x), calc((100% - 1200px) / 2)); /* lines up with the logo */
   z-index: 100;
   padding: 8px 14px;
   border: 1px solid var(--border);
