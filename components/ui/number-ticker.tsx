@@ -1,9 +1,9 @@
 'use client';
 
 /* Adapted from Magic UI "Number Ticker". The server HTML holds the final value; after hydration,
-   once in view, it fades in and springs from startValue up to the value. Static under reduced motion. */
+   once in view, it fades in and counts from startValue up to the value (1.2s ease-out). Static under reduced motion. */
 import { useEffect, useRef } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { animate, motion } from 'framer-motion';
 import { useReveal } from './use-reveal';
 
 export function NumberTicker({
@@ -11,29 +11,28 @@ export function NumberTicker({
 }: { value: number; suffix?: string; startValue?: number; delay?: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const num = useRef<HTMLSpanElement>(null);
-  const mv = useMotionValue(startValue);
-  const spring = useSpring(mv, { damping: 60, stiffness: 100 });
   const { show, reduce } = useReveal(ref, { margin: '0px' });
 
   useEffect(() => {
     if (!show || reduce || !num.current) return;
     num.current.textContent = String(startValue);
-    const unsub = spring.on('change', (v) => {
-      if (num.current) num.current.textContent = String(Math.round(v));
+    const controls = animate(startValue, value, {
+      delay,
+      duration: 1.2,
+      ease: 'easeOut',
+      onUpdate: (v) => {
+        if (num.current) num.current.textContent = String(Math.round(v));
+      },
     });
-    const t = setTimeout(() => mv.set(value), delay * 1000);
-    return () => {
-      clearTimeout(t);
-      unsub();
-    };
-  }, [show, reduce, value, startValue, delay, mv, spring]);
+    return () => controls.stop();
+  }, [show, reduce, value, startValue, delay]);
 
   return (
     <motion.span
       ref={ref}
       data-reveal=""
       className={`tabular-nums ${className ?? ''}`}
-      initial={false}
+      initial="ssr"
       animate={show ? { opacity: [0, 1] } : undefined}
       transition={{ duration: reduce ? 0 : 0.3, ease: 'easeOut' }}
     >
