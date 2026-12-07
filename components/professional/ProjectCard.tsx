@@ -76,15 +76,15 @@ export function FeaturedCard({ project }: { project: Project }) {
           <Title project={project} big />
           <p className="mt-2 text-muted">{project.tagline}</p>
           {project.highlights && (
-            <ul className="mt-4 hidden border-t border-line text-md text-muted md:block">
+            <ul className="mt-4 hidden border-t border-line text-sm text-muted md:block">
               {project.highlights.map((h, i) => (
-                <BlurFade as="li" key={h} delay={0.25 + i * 0.08} offset={6} className="border-b border-line py-2">
+                <BlurFade as="li" key={h} delay={0.25 + i * 0.08} offset={6} className="border-b border-line py-1.5">
                   {h}
                 </BlurFade>
               ))}
             </ul>
           )}
-          <Tags tech={project.tech} max={MAX_TAGS * 2} />
+          <Tags tech={project.tech} max={MAX_TAGS + 2} />
           <Links project={project} />
         </div>
       </MagicCard>

@@ -24,15 +24,15 @@ function AwardCard({ a, onOpen }: { a: Achievement; onOpen: (id: string, origin:
         className="card card-hover group flex h-full w-full flex-col p-4 text-left"
       >
         {thumb && (
-          <span className="glare relative block h-[clamp(104px,15vh,160px)] w-full overflow-hidden rounded-lg border border-line bg-bg">
+          <span className="glare relative block h-[clamp(96px,13vh,160px)] w-full overflow-hidden rounded-lg border border-line bg-bg">
             <Image src={thumb} alt="" fill sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" className="zoom object-cover" />
           </span>
         )}
-        <span className="block px-2 pb-1 pt-4">
+        <span className="block px-2 pb-1 pt-3">
           <span className="block text-sm text-muted">
             {a.date} · {achievementTypeLabel[a.type]}
           </span>
-          <span className="serif mt-1 block text-2xl leading-tight">{a.title}</span>
+          <span className="serif mt-1 block text-xl leading-tight">{a.title}</span>
           <span className="mt-1 block text-sm text-muted">{a.issuer}</span>
         </span>
       </button>
@@ -50,7 +50,7 @@ export default function Achievements() {
       <div className="wrap">
         <SectionHeader n="03" title="Awards & certificates" intro="Select one to view the certificate." />
 
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {highlightedAchievements.map((a, i) => (
             <BlurFade as="li" key={a.id} delay={(i % 3) * 0.07}>
               <AwardCard a={a} onOpen={open} />
