@@ -1,29 +1,39 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import { SITE_URL } from '@/data/site';
 import './globals.css';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
+const description =
+  'Full-stack developer in Karachi building real-time web apps and AI tools. CS student at FAST-NUCES.';
+
 export const metadata: Metadata = {
-  title: 'Anas Furqan — Full Stack & Real-Time Systems Developer',
-  description:
-    'Full Stack Developer specializing in real-time systems, AI applications, blockchain, and hackathon leadership. Building at FAST-NUCES.',
-  keywords: ['Anas Furqan', 'Full Stack Developer', 'Real-Time Systems', 'Next.js', 'React', 'TypeScript', 'Socket.IO', 'Web3', 'Blockchain', 'Pakistan', 'FAST-NUCES', 'Hackathon'],
-  authors: [{ name: 'Anas Furqan' }],
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'Anas Furqan — Full Stack Developer', template: '%s — Anas Furqan' },
+  description,
+  keywords: ['Anas Furqan', 'Full Stack Developer', 'Next.js', 'React', 'TypeScript', 'Real-time', 'Karachi', 'FAST-NUCES'],
+  authors: [{ name: 'Anas Furqan', url: SITE_URL }],
   creator: 'Anas Furqan',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Anas Furqan — Full Stack Developer',
-    description: 'Building real-time systems, AI applications, and blockchain experiences.',
     type: 'website',
+    url: '/',
+    siteName: 'Anas Furqan',
+    title: 'Anas Furqan — Full Stack Developer',
+    description,
     locale: 'en_US',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Anas Furqan — Full Stack Developer',
-    description: 'Building real-time systems, AI applications, and blockchain experiences.',
-  },
+  twitter: { card: 'summary_large_image', title: 'Anas Furqan — Full Stack Developer', description },
   robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0e' },
+  ],
 };
 
 // Runs before first paint: apply saved theme, and decide whether the
@@ -49,7 +59,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        <link rel="icon" href="/profile.webp" type="image/webp" />
       </head>
       <body>
         {children}
