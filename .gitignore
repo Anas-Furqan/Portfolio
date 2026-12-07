@@ -38,3 +38,15 @@ skills-lock.json
 
 # TypeScript
 *.tsbuildinfo
+
+# Testing artifacts — keep screenshots/scripts outside the repo
+screenshots/
+shots*/
+qa/
+*.qa.md
+qa-report*.md
+temp/
+tmp/
+scratch/
+playwright-report/
+test-results/
