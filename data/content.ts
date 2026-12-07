@@ -323,6 +323,7 @@ export const techStack = {
     { name: 'TypeScript',      level: 'Advanced' },
     { name: 'Tailwind CSS',    level: 'Expert' },
     { name: 'Framer Motion',   level: 'Advanced' },
+    { name: 'GSAP',            level: 'Intermediate' },
     { name: 'Three.js / R3F',  level: 'Intermediate' },
     { name: 'Excalidraw',      level: 'Intermediate' },
     { name: 'Zustand',         level: 'Advanced' },
@@ -355,10 +356,5 @@ export const techStack = {
     { name: 'Viem',        level: 'Intermediate' },
     { name: 'RainbowKit',  level: 'Intermediate' },
     { name: 'Ethereum/EVM',level: 'Intermediate' },
-  ],
-  Animation: [
-    { name: 'Framer Motion', level: 'Advanced' },
-    { name: 'GSAP',          level: 'Intermediate' },
-    { name: 'CSS Animations',level: 'Expert' },
   ],
 };
