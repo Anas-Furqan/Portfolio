@@ -8,8 +8,8 @@ import {
   AchievementsOutput, EducationOutput, ContactOutput, NotFoundOutput,
   COMMAND_LIST,
 } from './commands';
-import { sortedAchievements, type Achievement } from '@/data/achievements';
-import AchievementModal from '@/components/professional/AchievementModal';
+import CertificateModal from '@/components/professional/CertificateModal';
+import { useUrlModal } from '@/lib/useUrlModal';
 import { useRouter } from 'next/navigation';
 
 interface Line {
@@ -58,7 +58,7 @@ export default function TerminalView({ onSwitch }: Props) {
   const [histIdx, setHistIdx]   = useState(-1);
   const [booted, setBooted]     = useState(false);
   const [suggestion, setSuggest]= useState('');
-  const [selAchievement, setSelAchievement] = useState<Achievement | null>(null);
+  const { open: openCert } = useUrlModal('cert');
   const router = useRouter();
 
   const bodyRef  = useRef<HTMLDivElement>(null);
@@ -95,10 +95,7 @@ export default function TerminalView({ onSwitch }: Props) {
 
   const handleOpenProject = useCallback((id: string) => router.push(`/projects/${id}`), [router]);
 
-  const handleOpenAchievement = useCallback((id: string) => {
-    const a = sortedAchievements.find(x => x.id === id);
-    if (a) setSelAchievement(a);
-  }, []);
+  const handleOpenAchievement = openCert;
 
   const execute = useCallback((raw: string) => {
     const cmd = raw.trim().toLowerCase();
@@ -313,7 +310,7 @@ export default function TerminalView({ onSwitch }: Props) {
       </div>
 
       {/* Modals — render on top of terminal */}
-      <AchievementModal achievement={selAchievement} onClose={() => setSelAchievement(null)} />
+      <CertificateModal />
     </div>
   );
 }

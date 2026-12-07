@@ -1,5 +1,5 @@
 import { personalInfo, projects, techStack, experiences, education } from '@/data/content';
-import { sortedAchievements, achievementTypeConfig } from '@/data/achievements';
+import { sortedAchievements } from '@/data/achievements';
 
 /* ── Shared output primitives ───────────────────────────────── */
 
@@ -162,7 +162,6 @@ export function AchievementsOutput({ onView }: { onView: (id: string) => void })
       <SectionHeader text={`Achievements (${sortedAchievements.length})`} />
       <div className="space-y-2">
         {sortedAchievements.map((a, i) => {
-          const cfg = achievementTypeConfig[a.type];
           return (
             <button
               key={a.id}
@@ -183,7 +182,7 @@ export function AchievementsOutput({ onView }: { onView: (id: string) => void })
               </span>
               <div className="flex-1 min-w-0">
                 <span className="font-mono text-sm" style={{ color: '#eeeef5' }}>{a.title}</span>
-                <span className="font-mono text-xs ml-2" style={{ color: cfg.color }}>{a.issuer}</span>
+                <span className="font-mono text-xs ml-2" style={{ color: '#a5b4fc' }}>{a.issuer}</span>
               </div>
               <span className="font-mono text-xs flex-shrink-0" style={{ color: '#55555e' }}>{a.date}</span>
               <span className="font-mono text-xs flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"

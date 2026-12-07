@@ -21,6 +21,8 @@ export interface Achievement {
   medalUrl?: string;
   groupedShields?: { url: string; label: string }[];
   projectName?: string;
+  /** Slug of a page under /projects */
+  projectSlug?: string;
   projectDemo?: string;
   projectGithub?: string;
   tags?: string[];
@@ -85,6 +87,7 @@ export const achievements: Achievement[] = [
     certUrl: '/certificates/aifest-hackathon.webp',
     shieldUrl: '/shields/aifest-shield.webp',
     projectName: 'CompetiConnect',
+    projectSlug: 'competiconnect',
     projectDemo: 'https://competi-connect-frontend-ned.vercel.app',
     projectGithub: 'https://github.com/owaisrafiq05/CompetiConnect-Frontend-NED',
     tags: ['Hackathon', 'Winner', 'AI'],
@@ -134,6 +137,7 @@ export const achievements: Achievement[] = [
     date: '2026',
     description:
       "Won the Astera AgentX competition at PROCOM'26.",
+    certUrl: '/certificates/procom-astera.webp',
     pdfUrl: '/certificates/procom-astera.pdf',
     shieldUrl: '/shields/astera-winner-shield.webp',
     tags: ['PROCOM', 'AgentX', 'Winner'],
@@ -148,6 +152,7 @@ export const achievements: Achievement[] = [
     date: '2026',
     description:
       "Served as a Brand Ambassador for PROCOM'26 and placed 2nd among ambassadors.",
+    certUrl: '/certificates/procom-ba.webp',
     pdfUrl: '/certificates/procom-ba.pdf',
     shieldUrl: '/shields/procom-ba-shield.webp',
     tags: ['PROCOM', 'Brand Ambassador'],
@@ -162,6 +167,7 @@ export const achievements: Achievement[] = [
     date: '2025',
     description:
       "Competed in the competitive programming track at ACM Coders Cup '25. Also co-headed the team hackathon at the same event.",
+    certUrl: '/certificates/coderscup.webp',
     pdfUrl: '/certificates/coderscup.pdf',
     shieldUrl: '/shields/coderscup-shield.webp',
     tags: ['Competitive Programming', 'CodersCup'],
@@ -178,6 +184,7 @@ export const achievements: Achievement[] = [
       'Built AI Interview Coach, an AI interview practice app, during the 24-hour BWAI Series hackathon.',
     certUrl: '/certificates/bwai-hackathon.webp',
     projectName: 'AI Interview Coach',
+    projectSlug: 'ai-interview-coach',
     projectDemo: 'https://ai-interview-bwai.vercel.app/',
     tags: ['Hackathon', 'AI', 'BuildWithAI'],
     highlighted: false,
@@ -234,19 +241,15 @@ export const sortedAchievements = [...achievements].sort((a, b) => a.order - b.o
 export const highlightedAchievements = sortedAchievements.filter(a => a.highlighted);
 export const regularAchievements = sortedAchievements.filter(a => !a.highlighted);
 
-export type AchievementTypeConfig = {
-  label: string;
-  color: string;
-  tagClass: string;
+export const achievementTypeLabel: Record<AchievementType, string> = {
+  'hackathon-win':    'Winner',
+  'hackathon-runner': 'Runner-up',
+  competition:        'Competition',
+  certificate:        'Certificate',
+  scholarship:        'Scholarship',
+  recognition:        'Recognition',
+  academic:           'Academic',
+  group:              'Academic',
 };
 
-export const achievementTypeConfig: Record<AchievementType, AchievementTypeConfig> = {
-  'hackathon-win':    { label: 'Winner 🏆',      color: '#fbbf24', tagClass: 'tag-amber'   },
-  'hackathon-runner': { label: 'Runner Up 🥈',   color: '#38bdf8', tagClass: 'tag-cyan'    },
-  competition:        { label: 'Competition',    color: '#818cf8', tagClass: 'tag-indigo'  },
-  certificate:        { label: 'Certificate',    color: '#34d399', tagClass: 'tag-emerald' },
-  scholarship:        { label: 'Scholarship ⭐', color: '#34d399', tagClass: 'tag-emerald' },
-  recognition:        { label: 'Recognition',    color: '#c084fc', tagClass: 'tag-violet'  },
-  academic:           { label: 'Academic',       color: '#38bdf8', tagClass: 'tag-cyan'    },
-  group:              { label: 'Collection 🎖️', color: '#fbbf24', tagClass: 'tag-amber'   },
-};
+export const getAchievement = (id: string) => achievements.find((a) => a.id === id);

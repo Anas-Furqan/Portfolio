@@ -8,6 +8,7 @@ import Projects from './Projects';
 import Achievements from './Achievements';
 import Education from './Education';
 import Contact from './Contact';
+import CertificateModal from './CertificateModal';
 
 interface Props {
   onSwitch: () => void;
@@ -35,6 +36,7 @@ export default function ProfessionalView({ onSwitch }: Props) {
         <div className="section-divider" />
         <Contact />
       </main>
+      <CertificateModal />
     </div>
   );
 }
