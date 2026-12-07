@@ -49,7 +49,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
+  scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
   /* Only the viewport scrolls (never overflow on both html and body). */
   scrollbar-gutter: stable;
@@ -62,7 +62,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 17px;
+  font-size: clamp(15px, 1.1vw, 17px);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -87,19 +87,24 @@ html.scroll-locked { overflow: hidden; }
   border-radius: 4px;
 }
 
-/* ─── Layout (spacing scale 4 / 8 / 16 / 24 / 32 / 48 / 64 / 96) ─── */
+/* ─── Layout (spacing scale 4 / 8 / 16 / 24 / 32 / 48 / 64 / 96) ───
+   Fluid on width AND height so each section fits one laptop screen at 100% zoom. */
+
+:root {
+  --pad-x: clamp(20px, 5vw, 64px);
+  --section-y: clamp(56px, 8vh, 96px);
+  --nav-h: 64px;
+}
 
 .wrap {
-  max-width: 1120px;
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--pad-x));
   margin: 0 auto;
-  padding: 0 24px;
+  padding-inline: var(--pad-x);
 }
 
-/* Sections stack: top padding only, so the gap between two sections is 96 (64 on mobile) */
-.section-pad { padding-top: 96px; }
-@media (max-width: 768px) {
-  .section-pad { padding-top: 64px; }
-}
+/* Sections stack: top padding only, so the gap between two sections is one --section-y */
+.section-pad { padding-top: var(--section-y); }
 
 .measure { max-width: 65ch; }
 
@@ -112,17 +117,20 @@ html.scroll-locked { overflow: hidden; }
   letter-spacing: -0.015em;
 }
 
-/* Section heading: 40 mobile / 64 desktop */
+/* Section heading */
 .h-section {
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 500;
   font-optical-sizing: auto;
-  font-size: 40px;
+  font-size: clamp(36px, 4vw, 56px);
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
-@media (min-width: 768px) {
-  .h-section { font-size: 64px; }
+
+/* Hero name: fluid on width and height so the hero fits one screen */
+.h-display {
+  font-size: clamp(48px, min(7vw, 11vh), 96px);
+  line-height: 0.95;
 }
 
 /* ─── Cards (interactive only) ─── */
