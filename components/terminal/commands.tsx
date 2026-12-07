@@ -14,9 +14,9 @@ function Block({ children }: { children: React.ReactNode }) {
 function SectionHeader({ text }: { text: string }) {
   return (
     <div className="flex items-center gap-2 mb-3 mt-1">
-      <span style={{ color: '#2F6BFF' }}>──</span>
-      <span className="text-xs tracking-widest uppercase" style={{ color: '#2F6BFF' }}>{text}</span>
-      <span style={{ color: '#2F6BFF' }}>{'─'.repeat(Math.max(0, 30 - text.length))}</span>
+      <span style={{ color: 'var(--accent)' }}>──</span>
+      <span className="text-xs tracking-widest uppercase" style={{ color: 'var(--accent)' }}>{text}</span>
+      <span style={{ color: 'var(--accent)' }}>{'─'.repeat(Math.max(0, 30 - text.length))}</span>
     </div>
   );
 }
@@ -24,8 +24,8 @@ function SectionHeader({ text }: { text: string }) {
 function KV({ label, value, accent }: { label: string; value: string; accent?: string }) {
   return (
     <div className="flex items-baseline gap-3 py-0.5">
-      <span className="font-mono text-xs w-20 flex-shrink-0" style={{ color: '#A09A8E' }}>{label}</span>
-      <span className="font-mono text-sm" style={{ color: accent ?? '#E8E1D3' }}>{value}</span>
+      <span className="font-mono text-xs w-20 flex-shrink-0" style={{ color: 'var(--text-muted)' }}>{label}</span>
+      <span className="font-mono text-sm" style={{ color: accent ?? 'var(--text)' }}>{value}</span>
     </div>
   );
 }
@@ -49,12 +49,12 @@ export function HelpOutput() {
       <div className="space-y-1">
         {cmds.map(({ cmd, desc }) => (
           <div key={cmd} className="flex items-baseline gap-4">
-            <span className="font-mono text-sm w-28 flex-shrink-0" style={{ color: '#6E99FF' }}>{cmd}</span>
-            <span className="text-sm" style={{ color: '#B3AC9F' }}>{desc}</span>
+            <span className="font-mono text-sm w-28 flex-shrink-0" style={{ color: 'var(--accent)' }}>{cmd}</span>
+            <span className="text-sm" style={{ color: 'var(--text-muted)' }}>{desc}</span>
           </div>
         ))}
       </div>
-      <div className="mt-4 text-xs" style={{ color: '#A09A8E' }}>
+      <div className="mt-4 text-xs" style={{ color: 'var(--text-muted)' }}>
         ↑/↓ history · Tab autocomplete · Click commands in guide panel
       </div>
     </Block>
@@ -65,15 +65,15 @@ export function AboutOutput() {
   return (
     <Block>
       <SectionHeader text="About" />
-      <div className="mb-4 p-4 rounded-xl" style={{ background: 'rgba(47,107,255,0.08)', border: '1px solid rgba(47,107,255,0.2)' }}>
-        <p className="font-mono text-lg font-bold" style={{ color: '#E8E1D3' }}>{personalInfo.name}</p>
-        <p className="font-mono text-sm mt-0.5" style={{ color: '#6E99FF' }}>{personalInfo.title}</p>
-        <p className="font-mono text-xs mt-0.5" style={{ color: '#A09A8E' }}>{personalInfo.location}</p>
+      <div className="mb-4 p-4 rounded-xl" style={{ background: 'var(--surface)', border: '1px solid var(--border-strong)' }}>
+        <p className="font-mono text-lg font-bold" style={{ color: 'var(--text)' }}>{personalInfo.name}</p>
+        <p className="font-mono text-sm mt-0.5" style={{ color: 'var(--accent)' }}>{personalInfo.title}</p>
+        <p className="font-mono text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>{personalInfo.location}</p>
       </div>
-      <p className="text-sm leading-relaxed mb-4 max-w-lg" style={{ color: '#B3AC9F' }}>{personalInfo.bio}</p>
-      <KV label="email"    value={personalInfo.email}              accent="#6E99FF" />
-      <KV label="github"   value="github.com/Anas-Furqan"          accent="#6E99FF" />
-      <KV label="linkedin" value="linkedin.com/in/anas-furqan"     accent="#6E99FF" />
+      <p className="text-sm leading-relaxed mb-4 max-w-lg" style={{ color: 'var(--text-muted)' }}>{personalInfo.bio}</p>
+      <KV label="email"    value={personalInfo.email}              accent="var(--accent)" />
+      <KV label="github"   value="github.com/Anas-Furqan"          accent="var(--accent)" />
+      <KV label="linkedin" value="linkedin.com/in/anas-furqan"     accent="var(--accent)" />
     </Block>
   );
 }
@@ -85,14 +85,14 @@ export function SkillsOutput() {
       <div className="space-y-4">
         {Object.keys(techStack).map(cat => {
           const items = techStack[cat as keyof typeof techStack] ?? [];
-          const col = '#6E99FF';
+          
           return (
             <div key={cat}>
               <p className="font-mono text-xs mb-1.5" style={{ color: col }}>[ {cat} ]</p>
               <div className="flex flex-wrap gap-1.5 pl-2">
                 {items.map(item => (
                   <span key={item.name} className="font-mono text-xs px-2 py-0.5 rounded-md"
-                    style={{ background: `${col}10`, border: `1px solid ${col}20`, color: '#B3AC9F' }}>
+                    style={{ background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}>
                     {item.name}
                   </span>
                 ))}
@@ -121,31 +121,31 @@ export function ProjectsOutput({ onSelect }: { onSelect: (id: string) => void })
             key={p.id}
             onClick={() => onSelect(p.id)}
             className="w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg group transition-all duration-150"
-            style={{ background: 'rgba(232,225,211,0.02)', border: '1px solid transparent' }}
+            style={{ background: 'var(--surface)', border: '1px solid transparent' }}
             onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'rgba(47,107,255,0.08)';
-              (e.currentTarget as HTMLElement).style.borderColor = 'rgba(47,107,255,0.2)';
+              (e.currentTarget as HTMLElement).style.background = 'var(--surface)';
+              (e.currentTarget as HTMLElement).style.borderColor = 'var(--accent)';
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = 'rgba(232,225,211,0.02)';
+              (e.currentTarget as HTMLElement).style.background = 'var(--surface)';
               (e.currentTarget as HTMLElement).style.borderColor = 'transparent';
             }}
           >
-            <span className="font-mono text-xs w-6 flex-shrink-0" style={{ color: '#A09A8E' }}>
+            <span className="font-mono text-xs w-6 flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
               {String(i + 1).padStart(2, '0')}
             </span>
             <div className="flex-1 min-w-0">
-              <span className="font-mono text-sm font-semibold" style={{ color: '#E8E1D3' }}>{p.name}</span>
-              <span className="font-mono text-xs ml-2" style={{ color: '#A09A8E' }}>{p.tagline}</span>
+              <span className="font-mono text-sm font-semibold" style={{ color: 'var(--text)' }}>{p.name}</span>
+              <span className="font-mono text-xs ml-2" style={{ color: 'var(--text-muted)' }}>{p.tagline}</span>
             </div>
             <span className="font-mono text-xs flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
-              style={{ color: '#2F6BFF' }}>
+              style={{ color: 'var(--accent)' }}>
               → view
             </span>
           </button>
         ))}
       </div>
-      <p className="text-xs mt-3" style={{ color: '#A09A8E' }}>
+      <p className="text-xs mt-3" style={{ color: 'var(--text-muted)' }}>
         Click a project to open its page
       </p>
     </Block>
@@ -163,26 +163,26 @@ export function AchievementsOutput({ onView }: { onView: (id: string) => void })
               key={a.id}
               onClick={() => onView(a.id)}
               className="w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg group transition-all duration-150"
-              style={{ background: 'rgba(232,225,211,0.02)', border: '1px solid transparent' }}
+              style={{ background: 'var(--surface)', border: '1px solid transparent' }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.background = 'rgba(47,107,255,0.08)';
-                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(47,107,255,0.2)';
+                (e.currentTarget as HTMLElement).style.background = 'var(--surface)';
+                (e.currentTarget as HTMLElement).style.borderColor = 'var(--accent)';
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.background = 'rgba(232,225,211,0.02)';
+                (e.currentTarget as HTMLElement).style.background = 'var(--surface)';
                 (e.currentTarget as HTMLElement).style.borderColor = 'transparent';
               }}
             >
-              <span className="font-mono text-xs w-6 flex-shrink-0" style={{ color: '#A09A8E' }}>
+              <span className="font-mono text-xs w-6 flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div className="flex-1 min-w-0">
-                <span className="font-mono text-sm" style={{ color: '#E8E1D3' }}>{a.title}</span>
-                <span className="font-mono text-xs ml-2" style={{ color: '#6E99FF' }}>{a.issuer}</span>
+                <span className="font-mono text-sm" style={{ color: 'var(--text)' }}>{a.title}</span>
+                <span className="font-mono text-xs ml-2" style={{ color: 'var(--accent)' }}>{a.issuer}</span>
               </div>
-              <span className="font-mono text-xs flex-shrink-0" style={{ color: '#A09A8E' }}>{a.date}</span>
+              <span className="font-mono text-xs flex-shrink-0" style={{ color: 'var(--text-muted)' }}>{a.date}</span>
               <span className="font-mono text-xs flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
-                style={{ color: '#2F6BFF' }}>
+                style={{ color: 'var(--accent)' }}>
                 → view
               </span>
             </button>
@@ -199,9 +199,9 @@ export function EducationOutput() {
       <SectionHeader text="Education" />
       <div className="space-y-4 mb-6">
         {education.map(edu => (
-          <div key={edu.institution} className="pl-2 border-l" style={{ borderColor: 'rgba(232,225,211,0.06)' }}>
-            <p className="font-mono text-sm font-bold" style={{ color: '#E8E1D3' }}>{edu.degree}</p>
-            <KV label="school" value={edu.institution} accent="#6E99FF" />
+          <div key={edu.institution} className="pl-2 border-l" style={{ borderColor: 'var(--border)' }}>
+            <p className="font-mono text-sm font-bold" style={{ color: 'var(--text)' }}>{edu.degree}</p>
+            <KV label="school" value={edu.institution} accent="var(--accent)" />
             <KV label="period" value={edu.period} />
             {edu.note && <KV label="note" value={edu.note} />}
           </div>
@@ -211,13 +211,13 @@ export function EducationOutput() {
       <SectionHeader text="Experience" />
       <div className="space-y-4">
         {[...work, ...leadership].map(o => (
-          <div key={o.org} className="pl-2 border-l" style={{ borderColor: 'rgba(232,225,211,0.1)' }}>
-            <p className="font-mono text-sm font-bold" style={{ color: '#E8E1D3' }}>{o.org}</p>
+          <div key={o.org} className="pl-2 border-l" style={{ borderColor: 'var(--border)' }}>
+            <p className="font-mono text-sm font-bold" style={{ color: 'var(--text)' }}>{o.org}</p>
             {o.roles.map(r => (
               <div key={r.title} className="flex items-center gap-2 mt-1">
                 {r.current && (
                   <span className="font-mono text-xs px-1.5 py-px rounded"
-                    style={{ background: 'rgba(47,107,255,0.15)', color: '#6E99FF', border: '1px solid rgba(47,107,255,0.4)' }}>
+                    style={{ background: 'var(--surface)', color: 'var(--accent)', border: '1px solid var(--border-strong)' }}>
                     current
                   </span>
                 )}
@@ -235,12 +235,12 @@ export function ContactOutput() {
   return (
     <Block>
       <SectionHeader text="Contact" />
-      <p className="font-mono text-sm mb-4 max-w-md" style={{ color: '#B3AC9F' }}>
+      <p className="font-mono text-sm mb-4 max-w-md" style={{ color: 'var(--text-muted)' }}>
         Open to full-stack roles, hackathon collabs, and interesting problems.
       </p>
-      <KV label="email"    value={personalInfo.email}               accent="#6E99FF" />
-      <KV label="github"   value="github.com/Anas-Furqan"           accent="#6E99FF" />
-      <KV label="linkedin" value="linkedin.com/in/anas-furqan"      accent="#6E99FF" />
+      <KV label="email"    value={personalInfo.email}               accent="var(--accent)" />
+      <KV label="github"   value="github.com/Anas-Furqan"           accent="var(--accent)" />
+      <KV label="linkedin" value="linkedin.com/in/anas-furqan"      accent="var(--accent)" />
       <KV label="whatsapp" value={personalInfo.phone}               />
       <KV label="location" value={personalInfo.location}            />
     </Block>
@@ -249,9 +249,9 @@ export function ContactOutput() {
 
 export function NotFoundOutput({ cmd }: { cmd: string }) {
   return (
-    <div className="font-mono text-sm" style={{ color: '#FF9B8F' }}>
-      command not found: <span style={{ color: '#E8E1D3' }}>{cmd}</span>
-      <span className="ml-3" style={{ color: '#A09A8E' }}>— type 'help' for commands</span>
+    <div className="font-mono text-sm" style={{ color: 'var(--danger)' }}>
+      command not found: <span style={{ color: 'var(--text)' }}>{cmd}</span>
+      <span className="ml-3" style={{ color: 'var(--text-muted)' }}>— type 'help' for commands</span>
     </div>
   );
 }

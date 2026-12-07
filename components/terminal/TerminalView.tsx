@@ -153,19 +153,19 @@ export default function TerminalView() {
   };
 
   return (
-    <div className="fixed inset-0 flex flex-col" style={{ background: '#1C1C1E', fontFamily: 'var(--font-mono), monospace' }}>
+    <div className="force-dark fixed inset-0 flex flex-col" style={{ background: 'var(--bg)', color: 'var(--text)', fontFamily: 'var(--font-mono), monospace' }}>
       {/* Top bar */}
       <div className="flex items-center justify-between px-5 py-3 flex-shrink-0"
-        style={{ borderBottom: '1px solid rgba(232,225,211,0.06)', background: 'rgba(232,225,211,0.02)' }}>
+        style={{ borderBottom: '1px solid var(--border)', background: 'var(--surface)' }}>
         <div className="flex items-center gap-2">
-          <Terminal size={14} style={{ color: '#2F6BFF' }} />
-          <span className="text-xs" style={{ color: '#B3AC9F' }}>anas@portfolio</span>
-          <span className="text-xs" style={{ color: '#A09A8E' }}>— terminal v2.1</span>
+          <Terminal size={14} style={{ color: 'var(--accent)' }} />
+          <span className="text-xs" style={{ color: 'var(--text-muted)' }}>anas@portfolio</span>
+          <span className="text-xs" style={{ color: 'var(--text-muted)' }}>— terminal v2.1</span>
         </div>
         <Link
           href="/"
-          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors hover:bg-[rgba(47,107,255,0.18)]"
-          style={{ background: 'rgba(47,107,255,0.1)', border: '1px solid rgba(47,107,255,0.25)', color: '#6E99FF' }}
+          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors hover:border-[var(--accent)]"
+          style={{ background: 'var(--surface)', border: '1px solid var(--border-strong)', color: 'var(--accent)' }}
         >
           <LayoutGrid size={11} />
           Switch
@@ -178,20 +178,20 @@ export default function TerminalView() {
         <div className="flex flex-col flex-1 min-w-0">
           {/* Chrome */}
           <div className="flex items-center gap-2 px-5 py-3 flex-shrink-0"
-            style={{ borderBottom: '1px solid rgba(232,225,211,0.05)', background: 'rgba(232,225,211,0.015)' }}>
+            style={{ borderBottom: '1px solid var(--border)', background: 'var(--surface)' }}>
             <div className="flex gap-1.5">
-              {[['#ff5f57','#febc2e','#28c840']].flat().map(c => (
+              {[['var(--border-strong)','var(--border-strong)','var(--border-strong)']].flat().map(c => (
                 <div key={c} className="w-2.5 h-2.5 rounded-full" style={{ background: c }} />
               ))}
             </div>
-            <span className="text-xs ml-2" style={{ color: '#A09A8E' }}>anas@portfolio: ~</span>
+            <span className="text-xs ml-2" style={{ color: 'var(--text-muted)' }}>anas@portfolio: ~</span>
           </div>
 
           {/* Output */}
           <div
             ref={bodyRef}
             className="flex-1 overflow-y-auto px-5 py-4"
-            style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(47,107,255,0.15) transparent' }}
+            style={{ scrollbarWidth: 'thin', scrollbarColor: 'var(--border-strong) transparent' }}
             onClick={() => inputRef.current?.focus()}
           >
             <AnimatePresence initial={false}>
@@ -204,16 +204,16 @@ export default function TerminalView() {
                 >
                   {line.type === 'boot' && (
                     <div className="font-mono text-sm py-px"
-                      style={{ color: typeof line.content === 'string' && (line.content as string).startsWith('▓') ? '#2F6BFF' : '#B3AC9F' }}>
+                      style={{ color: typeof line.content === 'string' && (line.content as string).startsWith('▓') ? 'var(--accent)' : 'var(--text-muted)' }}>
                       {line.content}
                     </div>
                   )}
                   {line.type === 'input' && (
                     <div className="flex items-center gap-2 py-1 mt-2">
-                      <span className="font-mono text-xs" style={{ color: '#A09A8E' }}>anas@portfolio</span>
-                      <span className="font-mono text-xs" style={{ color: '#2F6BFF' }}>~</span>
-                      <ChevronRight size={12} style={{ color: '#2F6BFF', flexShrink: 0 }} />
-                      <span className="font-mono text-sm" style={{ color: '#E8E1D3' }}>{line.content}</span>
+                      <span className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>anas@portfolio</span>
+                      <span className="font-mono text-xs" style={{ color: 'var(--accent)' }}>~</span>
+                      <ChevronRight size={12} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                      <span className="font-mono text-sm" style={{ color: 'var(--text)' }}>{line.content}</span>
                     </div>
                   )}
                   {line.type === 'output' && (
@@ -226,13 +226,13 @@ export default function TerminalView() {
             {/* Input prompt */}
             {booted && (
               <div className="flex items-center gap-2 py-1 mt-2">
-                <span className="font-mono text-xs flex-shrink-0" style={{ color: '#A09A8E' }}>anas@portfolio</span>
-                <span className="font-mono text-xs flex-shrink-0" style={{ color: '#2F6BFF' }}>~</span>
-                <ChevronRight size={12} style={{ color: '#2F6BFF', flexShrink: 0 }} />
+                <span className="font-mono text-xs flex-shrink-0" style={{ color: 'var(--text-muted)' }}>anas@portfolio</span>
+                <span className="font-mono text-xs flex-shrink-0" style={{ color: 'var(--accent)' }}>~</span>
+                <ChevronRight size={12} style={{ color: 'var(--accent)', flexShrink: 0 }} />
                 <div className="relative flex-1 flex items-center">
                   {/* Ghost suggestion */}
                   {suggestion && (
-                    <span className="absolute left-0 pointer-events-none font-mono text-sm" style={{ color: '#6B665E' }}>
+                    <span className="absolute left-0 pointer-events-none font-mono text-sm" style={{ color: 'var(--text-muted)' }}>
                       {input}{suggestion}
                     </span>
                   )}
@@ -245,7 +245,7 @@ export default function TerminalView() {
                     spellCheck={false}
                     autoComplete="off"
                     className="bg-transparent outline-none font-mono text-sm w-full relative z-10"
-                    style={{ color: '#E8E1D3', caretColor: '#2F6BFF' }}
+                    style={{ color: 'var(--text)', caretColor: 'var(--accent)' }}
                     aria-label="Terminal input"
                   />
                 </div>
@@ -256,34 +256,34 @@ export default function TerminalView() {
 
         {/* ── Guide panel ── */}
         <div className="hidden lg:flex flex-col w-72 flex-shrink-0 overflow-y-auto"
-          style={{ borderLeft: '1px solid rgba(232,225,211,0.06)', background: 'rgba(232,225,211,0.013)' }}>
+          style={{ borderLeft: '1px solid var(--border)', background: 'var(--surface)' }}>
           <div className="px-5 py-4 flex-shrink-0"
-            style={{ borderBottom: '1px solid rgba(232,225,211,0.05)' }}>
-            <p className="text-xs tracking-widest uppercase" style={{ color: '#2F6BFF' }}>Command Guide</p>
+            style={{ borderBottom: '1px solid var(--border)' }}>
+            <p className="text-xs tracking-widest uppercase" style={{ color: 'var(--accent)' }}>Command Guide</p>
           </div>
 
           <div className="px-5 py-4 space-y-6 flex-1">
             {GUIDE.map(section => (
               <div key={section.title}>
-                <p className="text-[10px] uppercase tracking-widest mb-3" style={{ color: '#A09A8E' }}>{section.title}</p>
+                <p className="text-[10px] uppercase tracking-widest mb-3" style={{ color: 'var(--text-muted)' }}>{section.title}</p>
                 <div className="space-y-1">
                   {section.commands.map(({ cmd, desc }) => (
                     <button
                       key={cmd}
                       onClick={() => { execute(cmd); inputRef.current?.focus(); }}
                       className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-left group transition-all duration-150"
-                      style={{ background: 'rgba(232,225,211,0.02)', border: '1px solid transparent' }}
+                      style={{ background: 'var(--surface)', border: '1px solid transparent' }}
                       onMouseEnter={(e) => {
-                        (e.currentTarget as HTMLElement).style.background = 'rgba(47,107,255,0.08)';
-                        (e.currentTarget as HTMLElement).style.borderColor = 'rgba(47,107,255,0.2)';
+                        (e.currentTarget as HTMLElement).style.background = 'var(--surface)';
+                        (e.currentTarget as HTMLElement).style.borderColor = 'var(--accent)';
                       }}
                       onMouseLeave={(e) => {
-                        (e.currentTarget as HTMLElement).style.background = 'rgba(232,225,211,0.02)';
+                        (e.currentTarget as HTMLElement).style.background = 'var(--surface)';
                         (e.currentTarget as HTMLElement).style.borderColor = 'transparent';
                       }}
                     >
-                      <span className="text-xs" style={{ color: '#6E99FF' }}>{cmd}</span>
-                      <span className="text-[10px]" style={{ color: '#A09A8E' }}>{desc}</span>
+                      <span className="text-xs" style={{ color: 'var(--accent)' }}>{cmd}</span>
+                      <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{desc}</span>
                     </button>
                   ))}
                 </div>
@@ -292,22 +292,22 @@ export default function TerminalView() {
 
             {/* Shortcuts */}
             <div>
-              <p className="text-[10px] uppercase tracking-widest mb-3" style={{ color: '#A09A8E' }}>Shortcuts</p>
+              <p className="text-[10px] uppercase tracking-widest mb-3" style={{ color: 'var(--text-muted)' }}>Shortcuts</p>
               <div className="space-y-1.5">
                 {[['↑ / ↓','History'],['Tab','Autocomplete'],['Enter','Execute']].map(([k, d]) => (
                   <div key={k} className="flex items-center justify-between px-3 py-1.5">
                     <span className="text-xs px-1.5 py-px rounded"
-                      style={{ background: 'rgba(232,225,211,0.05)', border: '1px solid rgba(232,225,211,0.08)', color: '#B3AC9F' }}>
+                      style={{ background: 'var(--surface)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}>
                       {k}
                     </span>
-                    <span className="text-[10px]" style={{ color: '#A09A8E' }}>{d}</span>
+                    <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{d}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="pt-4" style={{ borderTop: '1px solid rgba(232,225,211,0.04)' }}>
-                            <p className="text-[10px] mt-0.5" style={{ color: '#A09A8E' }}>Click commands above to run →</p>
+            <div className="pt-4" style={{ borderTop: '1px solid var(--border)' }}>
+                            <p className="text-[10px] mt-0.5" style={{ color: 'var(--text-muted)' }}>Click commands above to run →</p>
             </div>
           </div>
         </div>
