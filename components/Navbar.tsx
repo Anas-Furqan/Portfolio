@@ -131,7 +131,7 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className={`border-b border-line py-4 serif text-xl ${active === l.href.split('#')[1] ? 'text-accent' : 'text-fg'}`}
+                className={`border-b border-line py-4 serif text-2xl ${active === l.href.split('#')[1] ? 'text-accent' : 'text-fg'}`}
               >
                 {l.label}
               </Link>

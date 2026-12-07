@@ -43,7 +43,7 @@ export default function ProjectPage({ params }: Props) {
           {p.event && <> · {p.event}</>}
           {p.role && <> · {p.role}</>}
         </p>
-        <h1 className="serif mt-2 text-3xl leading-none md:text-4xl">{p.name}</h1>
+        <h1 className="serif mt-2 text-4xl leading-none md:text-5xl">{p.name}</h1>
         <p className="measure mt-4 text-lg text-muted">{p.tagline}</p>
 
         {(p.demo || p.github) && (
@@ -71,14 +71,14 @@ export default function ProjectPage({ params }: Props) {
 
         {p.highlights && (
           <>
-            <h2 className="serif mt-12 text-xl">Highlights</h2>
+            <h2 className="serif mt-12 text-2xl">Highlights</h2>
             <ul className="measure mt-4 border-b border-line text-muted">
               {p.highlights.map((h) => <li key={h} className="border-t border-line py-2">{h}</li>)}
             </ul>
           </>
         )}
 
-        <h2 className="serif mt-12 text-xl">Built with</h2>
+        <h2 className="serif mt-12 text-2xl">Built with</h2>
         <ul className="mt-4 flex flex-wrap gap-2">
           {p.tech.map((t) => <li key={t} className="tag">{t}</li>)}
         </ul>

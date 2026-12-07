@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google';
 import { SITE_URL } from '@/data/site';
 import ScrollReveal from '@/components/ScrollReveal';
 import './globals.css';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', variable: '--font-serif', display: 'swap' });
+const serif = Fraunces({ subsets: ['latin'], axes: ['opsz'], variable: '--font-serif', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap' });
 
 const description =
@@ -32,10 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F5EFE6' },
-    { media: '(prefers-color-scheme: dark)', color: '#171513' },
-  ],
+  themeColor: '#F5EFE6',
 };
 
 // Runs before first paint: apply saved theme (cream/light unless the visitor chose dark), and decide whether the

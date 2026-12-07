@@ -17,7 +17,7 @@ export default function ProjectCard({ project, wide = false, index = 0 }: { proj
             {project.category}
             {project.event && <> · {project.event}</>}
           </p>
-          <h3 className={`serif mt-2 leading-tight ${wide ? 'text-2xl' : 'text-xl'}`}>
+          <h3 className={`serif mt-2 leading-tight ${wide ? 'text-3xl' : 'text-2xl'}`}>
             {/* Stretched link: the whole card opens the project page */}
             <Link href={`/projects/${project.id}`} className="after:absolute after:inset-0 after:rounded-lg">
               {project.name}

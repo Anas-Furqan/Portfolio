@@ -62,7 +62,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -107,19 +107,22 @@ html.scroll-locked { overflow: hidden; }
 
 .serif {
   font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
 }
 
+/* Section heading: 40 mobile / 64 desktop */
 .h-section {
   font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  font-size: 32px;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  font-optical-sizing: auto;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 @media (min-width: 768px) {
-  .h-section { font-size: 48px; }
+  .h-section { font-size: 64px; }
 }
 
 /* ─── Cards (interactive only) ─── */

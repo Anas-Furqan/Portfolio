@@ -14,7 +14,7 @@ function AwardCard({ a, onOpen, i }: { a: Achievement; onOpen: (id: string) => v
         <span className="text-sm text-muted">
           {a.date} · {achievementTypeLabel[a.type]}
         </span>
-        <span className="mt-2 text-lg font-medium leading-snug">{a.title}</span>
+        <span className="serif mt-2 text-2xl leading-tight">{a.title}</span>
         <span className="mt-2 text-sm text-muted">{a.issuer}</span>
       </button>
     </li>

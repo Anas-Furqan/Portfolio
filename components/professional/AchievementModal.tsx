@@ -119,7 +119,7 @@ export default function AchievementModal({ achievement: a, onClose }: Props) {
             <p className="text-sm text-muted">
               {a.date} · {achievementTypeLabel[a.type]}
             </p>
-            <h2 id="cert-title" className="serif mt-1 text-xl leading-tight">{a.title}</h2>
+            <h2 id="cert-title" className="serif mt-1 text-2xl leading-tight">{a.title}</h2>
             <p className="mt-1 text-sm text-muted">{a.issuer}</p>
           </div>
           <button type="button" onClick={onClose} className="icon-btn shrink-0" aria-label="Close">
