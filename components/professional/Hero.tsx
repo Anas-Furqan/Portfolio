@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
@@ -13,6 +13,8 @@ import { Magnetic } from '@/components/ui/magnetic';
 import { NumberTicker } from '@/components/ui/number-ticker';
 import { BorderBeam } from '@/components/ui/border-beam';
 import { Spotlight } from '@/components/ui/spotlight';
+import { DrawLine } from '@/components/ui/draw-line';
+import { useReveal } from '@/components/ui/use-reveal';
 
 /* Terminal-style typing line under the name */
 function useTypewriter(words: string[], speed = 75, pause = 1800) {
@@ -40,11 +42,12 @@ function useTypewriter(words: string[], speed = 75, pause = 1800) {
   return text;
 }
 
-const stats = [
+/* Final values are in the server HTML; "2nd" is an ordinal, so it only fades in (no count-up) */
+const stats: { v: number; s: string; l: string; count?: false }[] = [
   { v: 5, s: '+', l: 'Hackathons' },
   { v: 10, s: '+', l: 'Projects shipped' },
   { v: 100, s: '%', l: 'Merit scholarship' },
-  { v: 2, start: 1, s: 'nd', l: 'Position, BIEK Karachi' },
+  { v: 2, s: 'nd', l: 'Position, BIEK Karachi', count: false },
 ];
 
 const socials = [
@@ -65,7 +68,8 @@ const statCell = [
 ];
 
 function HeroPhoto() {
-  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { show, reduce } = useReveal(ref, { inView: false });
   return (
     <div className="relative mx-auto w-full max-w-[360px] lg:mx-0 lg:w-auto lg:max-w-none">
       <Spotlight className="-inset-16 lg:-inset-28" />
@@ -76,16 +80,18 @@ function HeroPhoto() {
           className="absolute inset-0 translate-x-2 translate-y-2 rounded-xl border border-fg transition-transform duration-300 ease-out lg:translate-x-[14px] lg:translate-y-[14px] lg:group-hover:translate-x-[18px] lg:group-hover:translate-y-[18px]"
         />
         <motion.div
+          ref={ref}
+          data-reveal="clip"
           className="noise relative h-full w-full overflow-hidden rounded-xl border border-line bg-surface"
           style={{ '--noise-o': 0.05 } as CSSProperties}
-          initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-          animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+          initial={false}
+          animate={show ? { clipPath: ['inset(100% 0% 0% 0%)', 'inset(0% 0% 0% 0%)'] } : undefined}
           transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : 0.15, ease: 'easeOut' }}
         >
           <motion.div
             className="h-full w-full"
-            initial={{ scale: 1.05 }}
-            animate={{ scale: 1 }}
+            initial={false}
+            animate={show ? { scale: [1.05, 1] } : undefined}
             transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : 0.15, ease: 'easeOut' }}
           >
             <div className="relative h-full w-full transition-transform duration-300 ease-out lg:group-hover:scale-[1.02]">
@@ -197,16 +203,9 @@ export default function Hero() {
 }
 
 function Stats() {
-  const reduce = useReducedMotion();
-  const line = (delay: number) => ({
-    initial: { scaleX: 0 },
-    whileInView: { scaleX: 1 },
-    viewport: { once: true },
-    transition: { duration: reduce ? 0 : 0.7, delay: reduce ? 0 : delay, ease: 'easeOut' },
-  });
   return (
     <div className="relative">
-      <motion.div aria-hidden className="absolute inset-x-0 top-0 h-px origin-left bg-line" {...line(0)} />
+      <DrawLine className="absolute inset-x-0 top-0" />
       <dl className="grid grid-cols-2 sm:grid-cols-4">
         {stats.map((s, i) => (
           <div key={s.l} className={`flex flex-col-reverse justify-end border-line py-6 pr-6 ${statCell[i]}`}>
@@ -214,13 +213,19 @@ function Stats() {
               {s.l}
             </BlurFade>
             <dd className="serif text-3xl font-medium leading-none md:text-5xl">
-              <NumberTicker value={s.v} startValue={s.start ?? 0} delay={0.1 + i * 0.08} />
-              {s.s}
+              {s.count === false ? (
+                <BlurFade as="span" delay={0.1 + i * 0.08} offset={6} blur="0px">
+                  {s.v}
+                  {s.s}
+                </BlurFade>
+              ) : (
+                <NumberTicker value={s.v} suffix={s.s} delay={0.1 + i * 0.08} />
+              )}
             </dd>
           </div>
         ))}
       </dl>
-      <motion.div aria-hidden className="absolute inset-x-0 bottom-0 h-px origin-left bg-line" {...line(0.15)} />
+      <DrawLine className="absolute inset-x-0 bottom-0" delay={0.15} />
     </div>
   );
 }
