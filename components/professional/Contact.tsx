@@ -1,8 +1,12 @@
 'use client';
 
-import { useState, type CSSProperties, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { personalInfo } from '@/data/content';
 import SectionHeader from './SectionHeader';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Check, Copy } from 'lucide-react';
+import { BlurFade } from '@/components/ui/blur-fade';
+import { StatefulButton } from '@/components/ui/stateful-button';
 
 /*
  * Messages are delivered by FormSubmit (no backend needed).
@@ -52,7 +56,7 @@ export default function Contact() {
     try {
       await navigator.clipboard.writeText(personalInfo.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 1500);
     } catch {
       window.location.href = `mailto:${personalInfo.email}`;
     }
@@ -109,71 +113,87 @@ export default function Contact() {
       </p>
     ) : null;
 
+  const btnState = status.kind === 'sending' ? 'loading' : status.kind === 'sent' ? 'success' : status.kind === 'error' ? 'error' : 'idle';
+  type Row = { label: string; value: string; href: string; external?: boolean; copy?: boolean };
+  const rows: Row[] = [{ label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}`, copy: true }, ...channels];
+
   return (
-    <section id="contact" className="section-pad pb-16 md:pb-24">
+    <section id="contact" className="section-pad pb-[var(--section-y)]">
       <div className="wrap">
         <SectionHeader n="05" title="Get in touch" intro="Open to internships, full-time roles and hackathon teams." />
 
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div data-reveal>
-            <dl className="border-b border-line">
-              <div className="grid grid-cols-[96px_1fr] items-center gap-4 border-t border-line py-4">
-                <dt className="text-sm text-muted">Email</dt>
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <dl className="border-b border-line">
+            {rows.map(({ label, value, href, external, copy }, i) => (
+              <BlurFade key={label} delay={i * 0.06} className="grid grid-cols-[96px_1fr] items-center gap-4 border-t border-line py-3">
+                <dt className="text-sm text-muted">{label}</dt>
                 <dd className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                  <a href={`mailto:${personalInfo.email}`} className="u-link break-all">{personalInfo.email}</a>
-                  <button type="button" onClick={copyEmail} className="btn-outline btn-sm shrink-0" aria-live="polite">
-                    {copied ? 'Copied' : 'Copy'}
-                  </button>
+                  <a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} className="u-link break-all">
+                    {value}
+                  </a>
+                  {copy && (
+                    <button type="button" onClick={copyEmail} className="btn-outline btn-sm shrink-0" aria-live="polite">
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.span
+                          key={copied ? 'done' : 'copy'}
+                          className="inline-flex"
+                          initial={{ opacity: 0, scale: 0.6, rotate: -45 }}
+                          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                          exit={{ opacity: 0, scale: 0.6, rotate: 45 }}
+                          transition={{ duration: 0.2, ease: 'easeOut' }}
+                        >
+                          {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
+                        </motion.span>
+                      </AnimatePresence>
+                      {copied ? 'Copied' : 'Copy'}
+                    </button>
+                  )}
                 </dd>
-              </div>
-              {channels.map(({ label, value, href, external }) => (
-                <div key={label} className="grid grid-cols-[96px_1fr] items-center gap-4 border-t border-line py-4">
-                  <dt className="text-sm text-muted">{label}</dt>
-                  <dd className="min-w-0">
-                    <a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} className="u-link">
-                      {value}
-                    </a>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+              </BlurFade>
+            ))}
+          </dl>
 
-          <form onSubmit={onSubmit} noValidate data-reveal style={{ '--d': '100ms' } as CSSProperties} className="space-y-6">
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div>
+          <form onSubmit={onSubmit} noValidate className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <BlurFade className="field-wrap">
                 <label htmlFor="contact-name" className="text-sm font-medium">Name</label>
                 <input {...fieldProps('name')} type="text" autoComplete="name" />
                 <FieldError k="name" />
-              </div>
-              <div>
+              </BlurFade>
+              <BlurFade className="field-wrap" delay={0.06}>
                 <label htmlFor="contact-email" className="text-sm font-medium">Email</label>
                 <input {...fieldProps('email')} type="email" autoComplete="email" inputMode="email" />
                 <FieldError k="email" />
-              </div>
+              </BlurFade>
             </div>
-            <div>
+            <BlurFade className="field-wrap" delay={0.12}>
               <label htmlFor="contact-message" className="text-sm font-medium">Message</label>
-              <textarea {...fieldProps('message')} rows={6} className="field mt-2 resize-y" />
+              <textarea {...fieldProps('message')} rows={5} className="field mt-2 resize-y" />
               <FieldError k="message" />
-            </div>
+            </BlurFade>
             {/* Honeypot for bots — hidden from people and screen readers */}
             <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <button type="submit" className="btn-primary" disabled={status.kind === 'sending'}>
-                {status.kind === 'sending' ? 'Sending…' : 'Send message'}
-              </button>
+            <BlurFade delay={0.18} className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <StatefulButton type="submit" state={btnState} disabled={status.kind === 'sending'}>
+                Send message
+              </StatefulButton>
               <div aria-live="polite" role="status" className="text-sm">
-                {status.kind === 'sent' && <span style={{ color: 'var(--success)' }}>{status.text}</span>}
-                {status.kind === 'error' && (
-                  <span style={{ color: 'var(--danger)' }}>
-                    {status.text}{' '}
-                    <a href={`mailto:${personalInfo.email}`} className="link">Email me</a>
-                  </span>
-                )}
+                <AnimatePresence mode="wait">
+                  {status.kind === 'sent' && (
+                    <motion.span key="sent" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} style={{ color: 'var(--success)' }}>
+                      {status.text}
+                    </motion.span>
+                  )}
+                  {status.kind === 'error' && (
+                    <motion.span key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} style={{ color: 'var(--danger)' }}>
+                      {status.text}{' '}
+                      <a href={`mailto:${personalInfo.email}`} className="link">Email me</a>
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </div>
-            </div>
+            </BlurFade>
           </form>
         </div>
       </div>
