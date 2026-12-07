@@ -41,7 +41,7 @@ const bootScript = `
 (function () {
   var d = document.documentElement;
   try {
-    var t = localStorage.getItem('af-theme');
+    var t = localStorage.getItem('theme-v2');
     if (t === 'dark') d.setAttribute('data-theme', 'dark');
   } catch (e) {}
   try {

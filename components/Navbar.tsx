@@ -59,7 +59,7 @@ export default function Navbar() {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
     applyTheme(next);
-    try { localStorage.setItem('af-theme', next); } catch {}
+    try { localStorage.setItem('theme-v2', next); } catch {}
   };
 
   const ThemeIcon = theme === 'dark' ? Sun : Moon;
