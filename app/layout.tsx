@@ -26,14 +26,21 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Prevent flash of wrong theme
-const themeScript = `
-(function() {
+// Runs before first paint: apply saved theme, and decide whether the
+// one-time intro plays (first visit of the session to "/" only).
+const bootScript = `
+(function () {
+  var d = document.documentElement;
   try {
     var t = localStorage.getItem('af-theme');
-    if (t === 'light') document.documentElement.setAttribute('data-theme','light');
-    else document.documentElement.removeAttribute('data-theme');
-  } catch(e) {}
+    if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) d.setAttribute('data-theme', 'light');
+  } catch (e) {}
+  try {
+    if (location.pathname === '/' && !location.search && !location.hash && !sessionStorage.getItem('af-intro')) {
+      d.setAttribute('data-intro', '');
+    }
+    sessionStorage.setItem('af-intro', '1');
+  } catch (e) {}
 })();
 `;
 
@@ -41,7 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <link rel="icon" href="/profile.webp" type="image/webp" />
       </head>
       <body>

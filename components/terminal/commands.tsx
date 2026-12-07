@@ -24,8 +24,8 @@ function SectionHeader({ text }: { text: string }) {
 function KV({ label, value, accent }: { label: string; value: string; accent?: string }) {
   return (
     <div className="flex items-baseline gap-3 py-0.5">
-      <span className="font-mono text-xs w-20 flex-shrink-0" style={{ color: '#55555e' }}>{label}</span>
-      <span className="font-mono text-sm" style={{ color: accent ?? '#eeeef5' }}>{value}</span>
+      <span className="font-mono text-xs w-20 flex-shrink-0" style={{ color: '#8b8b94' }}>{label}</span>
+      <span className="font-mono text-sm" style={{ color: accent ?? '#f4f4f5' }}>{value}</span>
     </div>
   );
 }
@@ -41,7 +41,7 @@ export function HelpOutput() {
     { cmd: 'education',    desc: 'Education & experience' },
     { cmd: 'contact',      desc: 'Get in touch' },
     { cmd: 'clear',        desc: 'Clear terminal' },
-    { cmd: 'switch',       desc: 'Switch to Professional View' },
+    { cmd: 'exit',         desc: 'Back to the main site' },
   ];
   return (
     <Block>
@@ -49,12 +49,12 @@ export function HelpOutput() {
       <div className="space-y-1">
         {cmds.map(({ cmd, desc }) => (
           <div key={cmd} className="flex items-baseline gap-4">
-            <span className="font-mono text-sm w-28 flex-shrink-0" style={{ color: '#38bdf8' }}>{cmd}</span>
-            <span className="text-sm" style={{ color: '#9191a8' }}>{desc}</span>
+            <span className="font-mono text-sm w-28 flex-shrink-0" style={{ color: '#a5b4fc' }}>{cmd}</span>
+            <span className="text-sm" style={{ color: '#a1a1aa' }}>{desc}</span>
           </div>
         ))}
       </div>
-      <div className="mt-4 text-xs" style={{ color: '#55555e' }}>
+      <div className="mt-4 text-xs" style={{ color: '#8b8b94' }}>
         ↑/↓ history · Tab autocomplete · Click commands in guide panel
       </div>
     </Block>
@@ -66,12 +66,12 @@ export function AboutOutput() {
     <Block>
       <SectionHeader text="About" />
       <div className="mb-4 p-4 rounded-xl" style={{ background: 'rgba(99,102,241,0.08)', border: '1px solid rgba(99,102,241,0.2)' }}>
-        <p className="font-mono text-lg font-bold" style={{ color: '#eeeef5' }}>{personalInfo.name}</p>
+        <p className="font-mono text-lg font-bold" style={{ color: '#f4f4f5' }}>{personalInfo.name}</p>
         <p className="font-mono text-sm mt-0.5" style={{ color: '#818cf8' }}>{personalInfo.title}</p>
-        <p className="font-mono text-xs mt-0.5" style={{ color: '#55555e' }}>{personalInfo.location}</p>
+        <p className="font-mono text-xs mt-0.5" style={{ color: '#8b8b94' }}>{personalInfo.location}</p>
       </div>
-      <p className="text-sm leading-relaxed mb-4 max-w-lg" style={{ color: '#9191a8' }}>{personalInfo.bio}</p>
-      <KV label="email"    value={personalInfo.email}              accent="#38bdf8" />
+      <p className="text-sm leading-relaxed mb-4 max-w-lg" style={{ color: '#a1a1aa' }}>{personalInfo.bio}</p>
+      <KV label="email"    value={personalInfo.email}              accent="#a5b4fc" />
       <KV label="github"   value="github.com/Anas-Furqan"          accent="#818cf8" />
       <KV label="linkedin" value="linkedin.com/in/anas-furqan"     accent="#818cf8" />
     </Block>
@@ -79,24 +79,20 @@ export function AboutOutput() {
 }
 
 export function SkillsOutput() {
-  const catColors: Record<string, string> = {
-    Frontend: '#818cf8', 'Real-Time': '#38bdf8', Backend: '#34d399',
-    Database: '#fbbf24', Blockchain: '#c084fc', Animation: '#f472b6',
-  };
   return (
     <Block>
       <SectionHeader text="Tech Stack" />
       <div className="space-y-4">
         {Object.keys(techStack).map(cat => {
           const items = techStack[cat as keyof typeof techStack] ?? [];
-          const col = catColors[cat] ?? '#818cf8';
+          const col = '#a5b4fc';
           return (
             <div key={cat}>
               <p className="font-mono text-xs mb-1.5" style={{ color: col }}>[ {cat} ]</p>
               <div className="flex flex-wrap gap-1.5 pl-2">
                 {items.map(item => (
                   <span key={item.name} className="font-mono text-xs px-2 py-0.5 rounded-md"
-                    style={{ background: `${col}10`, border: `1px solid ${col}20`, color: '#9191a8' }}>
+                    style={{ background: `${col}10`, border: `1px solid ${col}20`, color: '#a1a1aa' }}>
                     {item.name}
                   </span>
                 ))}
@@ -135,12 +131,12 @@ export function ProjectsOutput({ onSelect }: { onSelect: (id: string) => void })
               (e.currentTarget as HTMLElement).style.borderColor = 'transparent';
             }}
           >
-            <span className="font-mono text-xs w-6 flex-shrink-0" style={{ color: '#55555e' }}>
+            <span className="font-mono text-xs w-6 flex-shrink-0" style={{ color: '#8b8b94' }}>
               {String(i + 1).padStart(2, '0')}
             </span>
             <div className="flex-1 min-w-0">
-              <span className="font-mono text-sm font-semibold" style={{ color: '#eeeef5' }}>{p.name}</span>
-              <span className="font-mono text-xs ml-2" style={{ color: '#55555e' }}>{p.tagline}</span>
+              <span className="font-mono text-sm font-semibold" style={{ color: '#f4f4f5' }}>{p.name}</span>
+              <span className="font-mono text-xs ml-2" style={{ color: '#8b8b94' }}>{p.tagline}</span>
             </div>
             <span className="font-mono text-xs flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
               style={{ color: '#6366f1' }}>
@@ -149,7 +145,7 @@ export function ProjectsOutput({ onSelect }: { onSelect: (id: string) => void })
           </button>
         ))}
       </div>
-      <p className="text-xs mt-3" style={{ color: '#55555e' }}>
+      <p className="text-xs mt-3" style={{ color: '#8b8b94' }}>
         Click a project to open its page
       </p>
     </Block>
@@ -177,14 +173,14 @@ export function AchievementsOutput({ onView }: { onView: (id: string) => void })
                 (e.currentTarget as HTMLElement).style.borderColor = 'transparent';
               }}
             >
-              <span className="font-mono text-xs w-6 flex-shrink-0" style={{ color: '#55555e' }}>
+              <span className="font-mono text-xs w-6 flex-shrink-0" style={{ color: '#8b8b94' }}>
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div className="flex-1 min-w-0">
-                <span className="font-mono text-sm" style={{ color: '#eeeef5' }}>{a.title}</span>
+                <span className="font-mono text-sm" style={{ color: '#f4f4f5' }}>{a.title}</span>
                 <span className="font-mono text-xs ml-2" style={{ color: '#a5b4fc' }}>{a.issuer}</span>
               </div>
-              <span className="font-mono text-xs flex-shrink-0" style={{ color: '#55555e' }}>{a.date}</span>
+              <span className="font-mono text-xs flex-shrink-0" style={{ color: '#8b8b94' }}>{a.date}</span>
               <span className="font-mono text-xs flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
                 style={{ color: '#6366f1' }}>
                 → view
@@ -204,7 +200,7 @@ export function EducationOutput() {
       <div className="space-y-4 mb-6">
         {education.map(edu => (
           <div key={edu.institution} className="pl-2 border-l" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
-            <p className="font-mono text-sm font-bold" style={{ color: '#eeeef5' }}>{edu.degree}</p>
+            <p className="font-mono text-sm font-bold" style={{ color: '#f4f4f5' }}>{edu.degree}</p>
             <KV label="school" value={edu.institution} accent="#818cf8" />
             <KV label="period" value={edu.period} />
             {edu.note && <KV label="note" value={edu.note} />}
@@ -221,7 +217,7 @@ export function EducationOutput() {
                 style={{ background: 'rgba(52,211,153,0.12)', color: '#34d399', border: '1px solid rgba(52,211,153,0.2)' }}>
                 current
               </span>
-              <span className="font-mono text-sm font-semibold" style={{ color: '#eeeef5' }}>{exp.role}</span>
+              <span className="font-mono text-sm font-semibold" style={{ color: '#f4f4f5' }}>{exp.role}</span>
             </div>
             <KV label="org"    value={exp.org}    accent="#818cf8" />
             <KV label="period" value={exp.period} />
@@ -236,10 +232,10 @@ export function ContactOutput() {
   return (
     <Block>
       <SectionHeader text="Contact" />
-      <p className="font-mono text-sm mb-4 max-w-md" style={{ color: '#9191a8' }}>
+      <p className="font-mono text-sm mb-4 max-w-md" style={{ color: '#a1a1aa' }}>
         Open to full-stack roles, hackathon collabs, and interesting problems.
       </p>
-      <KV label="email"    value={personalInfo.email}               accent="#38bdf8" />
+      <KV label="email"    value={personalInfo.email}               accent="#a5b4fc" />
       <KV label="github"   value="github.com/Anas-Furqan"           accent="#818cf8" />
       <KV label="linkedin" value="linkedin.com/in/anas-furqan"      accent="#818cf8" />
       <KV label="whatsapp" value={personalInfo.phone}               />
@@ -251,12 +247,12 @@ export function ContactOutput() {
 export function NotFoundOutput({ cmd }: { cmd: string }) {
   return (
     <div className="font-mono text-sm" style={{ color: '#ef4444' }}>
-      command not found: <span style={{ color: '#eeeef5' }}>{cmd}</span>
-      <span className="ml-3" style={{ color: '#55555e' }}>— type 'help' for commands</span>
+      command not found: <span style={{ color: '#f4f4f5' }}>{cmd}</span>
+      <span className="ml-3" style={{ color: '#8b8b94' }}>— type 'help' for commands</span>
     </div>
   );
 }
 
 export const COMMAND_LIST = [
-  'about', 'skills', 'projects', 'achievements', 'education', 'contact', 'help', 'clear', 'switch',
+  'about', 'skills', 'projects', 'achievements', 'education', 'contact', 'help', 'clear', 'exit',
 ];

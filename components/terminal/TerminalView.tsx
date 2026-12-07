@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Link from 'next/link';
 import { LayoutGrid, ChevronRight, Terminal } from 'lucide-react';
 import {
   HelpOutput, AboutOutput, SkillsOutput, ProjectsOutput,
@@ -18,7 +19,6 @@ interface Line {
   content: React.ReactNode;
 }
 
-interface Props { onSwitch: () => void; }
 
 const BOOT_LINES = [
   { d: 0,    t: 'Initializing portfolio v2.1.0...' },
@@ -51,7 +51,7 @@ const GUIDE = [
 
 function uid() { return Math.random().toString(36).slice(2); }
 
-export default function TerminalView({ onSwitch }: Props) {
+export default function TerminalView() {
   const [lines, setLines]       = useState<Line[]>([]);
   const [input, setInput]       = useState('');
   const [history, setHistory]   = useState<string[]>([]);
@@ -71,6 +71,13 @@ export default function TerminalView({ onSwitch }: Props) {
   // Boot sequence
   useEffect(() => {
     let cancelled = false;
+    let seen = false;
+    try { seen = !!sessionStorage.getItem('af-term-booted'); sessionStorage.setItem('af-term-booted', '1'); } catch {}
+    if (seen) {
+      addLine({ type: 'boot', content: "Type 'help' to see available commands." });
+      setBooted(true);
+      return;
+    }
     BOOT_LINES.forEach(({ d, t }) => {
       setTimeout(() => {
         if (!cancelled) addLine({ type: 'boot', content: t });
@@ -105,7 +112,7 @@ export default function TerminalView({ onSwitch }: Props) {
     setHistIdx(-1);
 
     if (cmd === 'clear') { setLines([]); return; }
-    if (cmd === 'switch' || cmd === 'exit') { onSwitch(); return; }
+    if (cmd === 'switch' || cmd === 'exit') { router.push('/'); return; }
 
     let output: React.ReactNode;
     switch (cmd) {
@@ -123,7 +130,7 @@ export default function TerminalView({ onSwitch }: Props) {
       default:             output = <NotFoundOutput cmd={cmd} />; break;
     }
     addLine({ type: 'output', content: output });
-  }, [addLine, onSwitch, handleOpenProject, handleOpenAchievement]);
+  }, [addLine, router, handleOpenProject, handleOpenAchievement]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
@@ -146,25 +153,23 @@ export default function TerminalView({ onSwitch }: Props) {
   };
 
   return (
-    <div className="fixed inset-0 flex flex-col" style={{ background: '#0a0a0f', fontFamily: '"JetBrains Mono", monospace' }}>
+    <div className="fixed inset-0 flex flex-col" style={{ background: '#0a0a0f', fontFamily: 'var(--font-mono), monospace' }}>
       {/* Top bar */}
       <div className="flex items-center justify-between px-5 py-3 flex-shrink-0"
         style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.02)' }}>
         <div className="flex items-center gap-2">
           <Terminal size={14} style={{ color: '#6366f1' }} />
-          <span className="text-xs" style={{ color: '#9191a8' }}>anas@portfolio</span>
-          <span className="text-xs" style={{ color: '#55555e' }}>— terminal v2.1</span>
+          <span className="text-xs" style={{ color: '#a1a1aa' }}>anas@portfolio</span>
+          <span className="text-xs" style={{ color: '#8b8b94' }}>— terminal v2.1</span>
         </div>
-        <button
-          onClick={onSwitch}
-          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-all duration-150"
-          style={{ background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)', color: '#818cf8' }}
-          onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = 'rgba(99,102,241,0.18)')}
-          onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = 'rgba(99,102,241,0.1)')}
+        <Link
+          href="/"
+          className="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors hover:bg-[rgba(165,180,252,0.18)]"
+          style={{ background: 'rgba(165,180,252,0.1)', border: '1px solid rgba(165,180,252,0.25)', color: '#a5b4fc' }}
         >
           <LayoutGrid size={11} />
-          Professional View
-        </button>
+          Main site
+        </Link>
       </div>
 
       {/* Content */}
@@ -179,7 +184,7 @@ export default function TerminalView({ onSwitch }: Props) {
                 <div key={c} className="w-2.5 h-2.5 rounded-full" style={{ background: c }} />
               ))}
             </div>
-            <span className="text-xs ml-2" style={{ color: '#55555e' }}>anas@portfolio: ~</span>
+            <span className="text-xs ml-2" style={{ color: '#8b8b94' }}>anas@portfolio: ~</span>
           </div>
 
           {/* Output */}
@@ -199,16 +204,16 @@ export default function TerminalView({ onSwitch }: Props) {
                 >
                   {line.type === 'boot' && (
                     <div className="font-mono text-sm py-px"
-                      style={{ color: typeof line.content === 'string' && (line.content as string).startsWith('▓') ? '#6366f1' : '#9191a8' }}>
+                      style={{ color: typeof line.content === 'string' && (line.content as string).startsWith('▓') ? '#6366f1' : '#a1a1aa' }}>
                       {line.content}
                     </div>
                   )}
                   {line.type === 'input' && (
                     <div className="flex items-center gap-2 py-1 mt-2">
-                      <span className="font-mono text-xs" style={{ color: '#55555e' }}>anas@portfolio</span>
+                      <span className="font-mono text-xs" style={{ color: '#8b8b94' }}>anas@portfolio</span>
                       <span className="font-mono text-xs" style={{ color: '#6366f1' }}>~</span>
                       <ChevronRight size={12} style={{ color: '#6366f1', flexShrink: 0 }} />
-                      <span className="font-mono text-sm" style={{ color: '#eeeef5' }}>{line.content}</span>
+                      <span className="font-mono text-sm" style={{ color: '#f4f4f5' }}>{line.content}</span>
                     </div>
                   )}
                   {line.type === 'output' && (
@@ -221,13 +226,13 @@ export default function TerminalView({ onSwitch }: Props) {
             {/* Input prompt */}
             {booted && (
               <div className="flex items-center gap-2 py-1 mt-2">
-                <span className="font-mono text-xs flex-shrink-0" style={{ color: '#55555e' }}>anas@portfolio</span>
+                <span className="font-mono text-xs flex-shrink-0" style={{ color: '#8b8b94' }}>anas@portfolio</span>
                 <span className="font-mono text-xs flex-shrink-0" style={{ color: '#6366f1' }}>~</span>
                 <ChevronRight size={12} style={{ color: '#6366f1', flexShrink: 0 }} />
                 <div className="relative flex-1 flex items-center">
                   {/* Ghost suggestion */}
                   {suggestion && (
-                    <span className="absolute left-0 pointer-events-none font-mono text-sm" style={{ color: '#3a3a4a' }}>
+                    <span className="absolute left-0 pointer-events-none font-mono text-sm" style={{ color: '#52525b' }}>
                       {input}{suggestion}
                     </span>
                   )}
@@ -240,7 +245,7 @@ export default function TerminalView({ onSwitch }: Props) {
                     spellCheck={false}
                     autoComplete="off"
                     className="bg-transparent outline-none font-mono text-sm w-full relative z-10"
-                    style={{ color: '#eeeef5', caretColor: '#6366f1' }}
+                    style={{ color: '#f4f4f5', caretColor: '#6366f1' }}
                     aria-label="Terminal input"
                   />
                 </div>
@@ -260,7 +265,7 @@ export default function TerminalView({ onSwitch }: Props) {
           <div className="px-5 py-4 space-y-6 flex-1">
             {GUIDE.map(section => (
               <div key={section.title}>
-                <p className="text-[10px] uppercase tracking-widest mb-3" style={{ color: '#55555e' }}>{section.title}</p>
+                <p className="text-[10px] uppercase tracking-widest mb-3" style={{ color: '#8b8b94' }}>{section.title}</p>
                 <div className="space-y-1">
                   {section.commands.map(({ cmd, desc }) => (
                     <button
@@ -277,8 +282,8 @@ export default function TerminalView({ onSwitch }: Props) {
                         (e.currentTarget as HTMLElement).style.borderColor = 'transparent';
                       }}
                     >
-                      <span className="text-xs" style={{ color: '#38bdf8' }}>{cmd}</span>
-                      <span className="text-[10px]" style={{ color: '#55555e' }}>{desc}</span>
+                      <span className="text-xs" style={{ color: '#a5b4fc' }}>{cmd}</span>
+                      <span className="text-[10px]" style={{ color: '#8b8b94' }}>{desc}</span>
                     </button>
                   ))}
                 </div>
@@ -287,23 +292,22 @@ export default function TerminalView({ onSwitch }: Props) {
 
             {/* Shortcuts */}
             <div>
-              <p className="text-[10px] uppercase tracking-widest mb-3" style={{ color: '#55555e' }}>Shortcuts</p>
+              <p className="text-[10px] uppercase tracking-widest mb-3" style={{ color: '#8b8b94' }}>Shortcuts</p>
               <div className="space-y-1.5">
                 {[['↑ / ↓','History'],['Tab','Autocomplete'],['Enter','Execute']].map(([k, d]) => (
                   <div key={k} className="flex items-center justify-between px-3 py-1.5">
                     <span className="text-xs px-1.5 py-px rounded"
-                      style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: '#9191a8' }}>
+                      style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)', color: '#a1a1aa' }}>
                       {k}
                     </span>
-                    <span className="text-[10px]" style={{ color: '#55555e' }}>{d}</span>
+                    <span className="text-[10px]" style={{ color: '#8b8b94' }}>{d}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="pt-4" style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
-              <p className="text-[10px]" style={{ color: '#55555e' }}>Inspired by Warp · Raycast</p>
-              <p className="text-[10px] mt-0.5" style={{ color: '#55555e' }}>Click commands above to run →</p>
+                            <p className="text-[10px] mt-0.5" style={{ color: '#8b8b94' }}>Click commands above to run →</p>
             </div>
           </div>
         </div>
