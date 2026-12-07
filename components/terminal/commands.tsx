@@ -1,4 +1,4 @@
-import { personalInfo, projects, techStack, experiences, education } from '@/data/content';
+import { personalInfo, projects, techStack, work, leadership, education } from '@/data/content';
 import { sortedAchievements } from '@/data/achievements';
 
 /* ── Shared output primitives ───────────────────────────────── */
@@ -210,17 +210,20 @@ export function EducationOutput() {
 
       <SectionHeader text="Experience" />
       <div className="space-y-4">
-        {experiences.filter(e => e.current).map(exp => (
-          <div key={exp.org} className="pl-2 border-l" style={{ borderColor: 'rgba(255,255,255,0.06)' }}>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="font-mono text-xs px-1.5 py-px rounded"
-                style={{ background: 'rgba(52,211,153,0.12)', color: '#34d399', border: '1px solid rgba(52,211,153,0.2)' }}>
-                current
-              </span>
-              <span className="font-mono text-sm font-semibold" style={{ color: '#f4f4f5' }}>{exp.role}</span>
-            </div>
-            <KV label="org"    value={exp.org}    accent="#818cf8" />
-            <KV label="period" value={exp.period} />
+        {[...work, ...leadership].map(o => (
+          <div key={o.org} className="pl-2 border-l" style={{ borderColor: 'rgba(232,225,211,0.1)' }}>
+            <p className="font-mono text-sm font-bold" style={{ color: '#E8E1D3' }}>{o.org}</p>
+            {o.roles.map(r => (
+              <div key={r.title} className="flex items-center gap-2 mt-1">
+                {r.current && (
+                  <span className="font-mono text-xs px-1.5 py-px rounded"
+                    style={{ background: 'rgba(47,107,255,0.15)', color: '#6E99FF', border: '1px solid rgba(47,107,255,0.4)' }}>
+                    current
+                  </span>
+                )}
+                <KV label="role" value={`${r.title} · ${r.period}`} />
+              </div>
+            ))}
           </div>
         ))}
       </div>

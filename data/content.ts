@@ -190,62 +190,94 @@ export const moreProjects = projects.filter(p => !p.featured);
    EXPERIENCE
 ════════════════════════════════════════ */
 
-export const experiences = [
+export interface Role {
+  title: string;
+  type?: string;
+  period: string;
+  note?: string;
+  current?: boolean;
+}
+
+export interface Org {
+  org: string;
+  meta?: string;
+  roles: Role[];
+}
+
+export const work: Org[] = [
   {
-    role: 'Hackathon Head',
-    org: "Developers' Day — ACM NUCES",
-    type: 'Leadership',
-    period: 'Feb 2026 – Present',
-    location: 'Karachi, Pakistan',
-    current: true,
-    points: [
-      "Ran the hackathon at Developers' Day, FAST-NUCES Karachi's annual tech event",
-      'Owned problem statements, judging and logistics for 100+ participants',
+    org: 'BytesPak',
+    meta: 'Karachi · On-site',
+    roles: [
+      {
+        title: 'Full Stack Engineer',
+        type: 'Full-time',
+        period: 'Aug 2026 – Sep 2026',
+        note: 'Worked on real-world web development tasks and application features with the team.',
+      },
+      {
+        title: 'Full Stack Developer Intern',
+        type: 'Internship',
+        period: 'Jun 2026 – Jul 2026',
+        note: 'Hands-on full-stack development on real projects.',
+      },
     ],
   },
   {
-    role: 'AI Competitions Module Co-Head',
-    org: "PROCOM'26 — FAST-NUCES Karachi",
-    type: 'Leadership',
-    period: 'Nov 2025 – Present',
-    location: 'Karachi, Pakistan',
-    current: true,
-    points: [
-      "Co-headed the AI Grand Prix module at PROCOM'26",
-      'Designed AI challenges and ran event operations',
-    ],
+    org: 'Driestech',
+    meta: 'Remote',
+    roles: [{ title: 'Back End Developer', type: 'Freelance', period: 'Jul 2025 – Sep 2025' }],
   },
   {
-    role: 'Hackathon Co-Head',
+    org: 'Tech Xperts',
+    meta: 'Karachi · Hybrid',
+    roles: [
+      {
+        title: 'Laravel Developer',
+        type: 'Internship',
+        period: 'Aug 2024 – Oct 2024',
+        note: 'Web development and team projects in Laravel.',
+      },
+    ],
+  },
+];
+
+export const leadership: Org[] = [
+  {
     org: 'ACM NUCES KHI',
-    type: 'Leadership',
-    period: 'Oct 2025 – Present',
-    location: 'Karachi, Pakistan',
-    current: true,
-    points: [
-      "Co-ran the team hackathon at ACM Coders Cup '25",
+    roles: [
+      {
+        title: 'Assistant Director of Technology',
+        period: 'Sep 2026 – Present',
+        current: true,
+        note: 'Coordinating technical requirements for events and competitions.',
+      },
+      {
+        title: 'Hackathon Co-Head',
+        period: 'Oct 2025 – Sep 2026',
+        note: 'Led the hackathon: teams, mentors and event operations.',
+      },
     ],
   },
   {
-    role: 'Backend Developer',
-    org: 'Techwon',
-    type: 'Freelance',
-    period: 'Feb 2026 – Present',
-    location: 'Remote',
-    current: true,
-    points: [
-      'Building backend APIs for client projects',
+    org: "Developers' Day — ACM NUCES",
+    roles: [
+      {
+        title: 'Hackathon Head',
+        period: 'Feb 2026 – Apr 2026',
+        note: 'Led the DevDay hackathon from planning to execution.',
+      },
     ],
   },
   {
-    role: 'Laravel Developer (Intern)',
-    org: 'DriesTech',
-    type: 'Internship',
-    period: 'Aug 2024 – Oct 2024',
-    location: 'Karachi, Pakistan',
-    current: false,
-    points: [
-      'Built and maintained Laravel applications for clients',
+    org: 'PROCOM — FAST-NUCES',
+    roles: [
+      { title: 'Head of Development Competitions', period: 'Sep 2026 – Present', current: true },
+      {
+        title: 'AI Competitions Module Co-Head',
+        period: 'Nov 2025 – Sep 2026',
+        note: 'Planned and ran the AI Grand Prix module.',
+      },
     ],
   },
 ];

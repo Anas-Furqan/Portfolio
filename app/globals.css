@@ -181,6 +181,8 @@ html.scroll-locked { overflow: hidden; }
 }
 .card-hover:active { transform: translateY(-1px); }
 
+.card-lift:hover { transform: translateY(-2px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+
 /* ─── Chips / tags ─── */
 
 .chip {
