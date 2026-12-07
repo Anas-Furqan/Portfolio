@@ -10,7 +10,7 @@ import { navLinks, RESUME_URL } from '@/data/site';
 type Theme = 'dark' | 'light';
 
 function applyTheme(t: Theme) {
-  if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
   else document.documentElement.removeAttribute('data-theme');
 }
 
@@ -18,7 +18,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>('light');
   const [active, setActive] = useState<string | null>(null);
 
   // Highlight the section currently in view (home page only)
@@ -39,7 +39,7 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });

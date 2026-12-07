@@ -34,18 +34,18 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#F5EFE6' },
-    { media: '(prefers-color-scheme: dark)', color: '#121110' },
+    { media: '(prefers-color-scheme: dark)', color: '#171513' },
   ],
 };
 
-// Runs before first paint: apply saved theme, and decide whether the
+// Runs before first paint: apply saved theme (cream/light unless the visitor chose dark), and decide whether the
 // one-time intro plays (first visit of the session to "/" only).
 const bootScript = `
 (function () {
   var d = document.documentElement;
   try {
     var t = localStorage.getItem('af-theme');
-    if (t === 'light' || (!t && matchMedia('(prefers-color-scheme: light)').matches)) d.setAttribute('data-theme', 'light');
+    if (t === 'dark') d.setAttribute('data-theme', 'dark');
   } catch (e) {}
   try {
     if (location.pathname === '/' && !location.search && !location.hash && !sessionStorage.getItem('af-intro')) {

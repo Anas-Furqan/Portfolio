@@ -3,31 +3,12 @@
 
 /* ─────────────────────────────────────────────
    Theme tokens — Cream · Black · Burnt orange (60 / 30 / 10)
-   Light is the reference palette; dark mirrors it.
+   Light (cream) is the default; dark is opt-in via [data-theme="dark"].
    Contrast (WCAG AA) noted next to each text token.
    `.force-dark` pins the dark palette (terminal page).
 ───────────────────────────────────────────── */
 
-:root,
-.force-dark {
-  color-scheme: dark;
-  --bg:              #121110;
-  --surface:         #1C1A18;
-  --text:            #EDE6DA;  /* 15.2:1 on bg, 14.0:1 on surface */
-  --text-muted:      #A09B93;  /* --text at ~65% → 6.8:1 on bg, 6.3:1 on surface */
-  --border:          rgba(237, 230, 218, 0.12);
-  --border-strong:   rgba(237, 230, 218, 0.24);
-  --accent:          #E8693A;  /* 5.9:1 on bg, 5.4:1 on surface */
-  --accent-hover:    #F07A4C;
-  --accent-text:     #E8693A;
-  --accent-contrast: #121110;  /* on accent 5.9:1 (white only 3.2) */
-  --danger:          #FF8A75;
-  --success:         #7CCB98;
-  --overlay:         rgba(0, 0, 0, 0.6);
-  --shadow-hover:    0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-[data-theme="light"] {
+:root {
   color-scheme: light;
   --bg:              #F5EFE6;  /* cream, 60% */
   --surface:         #EDE5D8;  /* the few cards */
@@ -43,6 +24,25 @@
   --success:         #1F6B3F;
   --overlay:         rgba(20, 20, 20, 0.5);
   --shadow-hover:    0 8px 24px rgba(20, 20, 20, 0.08);
+}
+
+[data-theme="dark"],
+.force-dark {
+  color-scheme: dark;
+  --bg:              #171513;
+  --surface:         #211E1B;
+  --text:            #EDE6DA;  /* 14.7:1 on bg, 13.4:1 on surface */
+  --text-muted:      #A09B93;  /* --text at ~65% → 6.6:1 on bg, 6.0:1 on surface */
+  --border:          rgba(237, 230, 218, 0.10);
+  --border-strong:   rgba(237, 230, 218, 0.20);
+  --accent:          #E8693A;  /* 5.7:1 on bg, 5.1:1 on surface */
+  --accent-hover:    #F07A4C;
+  --accent-text:     #E8693A;
+  --accent-contrast: #171513;  /* on accent 5.7:1 (white only 3.2) */
+  --danger:          #FF8A75;
+  --success:         #7CCB98;
+  --overlay:         rgba(0, 0, 0, 0.6);
+  --shadow-hover:    0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* ─── Base ─── */
