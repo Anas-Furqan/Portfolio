@@ -1,5 +1,6 @@
 'use client';
 
+import type React from 'react';
 import { useState, type FormEvent } from 'react';
 import { Check, Copy, Github, Linkedin, Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { personalInfo } from '@/data/content';
@@ -112,14 +113,14 @@ export default function Contact() {
   return (
     <section id="contact" className="section-pad" style={{ background: 'var(--bg-elevated)' }}>
       <div className="wrap">
-        <p className="label mb-3">Contact</p>
-        <h2 className="heading">Get in touch</h2>
+        <p className="label mb-3" data-reveal>Contact</p>
+        <h2 className="heading" data-reveal style={{ "--d": "60ms" } as React.CSSProperties}>Get in touch</h2>
         <p className="mt-2 max-w-md" style={{ color: 'var(--ink-2)' }}>
           Open to internships, full-time roles and hackathon teams.
         </p>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-          <div>
+          <div data-reveal>
             <div className="card flex items-center justify-between gap-3 p-4">
               <a href={`mailto:${personalInfo.email}`} className="flex min-w-0 items-center gap-3 hover:underline">
                 <Mail size={18} style={{ color: 'var(--accent)' }} className="shrink-0" aria-hidden />
@@ -136,18 +137,18 @@ export default function Contact() {
                   <a
                     href={href}
                     {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                    className="flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-[var(--surface-hover)]"
+                    className="group flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-[var(--surface-hover)]"
                   >
                     <Icon size={17} style={{ color: 'var(--ink-3)' }} aria-hidden />
                     <span className="w-20 text-sm" style={{ color: 'var(--ink-3)' }}>{label}</span>
-                    <span className="text-sm">{value}</span>
+                    <span className="text-sm transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--accent)]">{value}</span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <form onSubmit={onSubmit} noValidate className="card space-y-4 p-5 sm:p-6">
+          <form onSubmit={onSubmit} noValidate data-reveal style={{ "--d": "100ms" } as React.CSSProperties} className="card space-y-4 p-5 sm:p-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className="text-sm font-medium">Name</label>

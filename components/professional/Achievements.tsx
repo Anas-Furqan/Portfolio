@@ -1,5 +1,6 @@
 'use client';
 
+import type React from 'react';
 import { useState } from 'react';
 import { Award, ChevronDown, FileText, Medal, Shield, Star, Trophy, type LucideIcon } from 'lucide-react';
 import { achievementTypeLabel, highlightedAchievements, regularAchievements, type Achievement } from '@/data/achievements';
@@ -16,17 +17,17 @@ const typeIcons: Record<Achievement['type'], LucideIcon> = {
   group: Medal,
 };
 
-function AwardCard({ a, onOpen }: { a: Achievement; onOpen: (id: string) => void }) {
+function AwardCard({ a, onOpen, i }: { a: Achievement; onOpen: (id: string) => void; i: number }) {
   const Icon = typeIcons[a.type];
   return (
-    <li>
+    <li data-reveal style={{ '--d': `${(i % 3) * 70}ms` } as React.CSSProperties}>
       <button
         type="button"
         onClick={() => onOpen(a.id)}
-        className="card card-hover flex h-full w-full items-start gap-4 p-5 text-left"
+        className="card card-hover group flex h-full w-full items-start gap-4 p-5 text-left"
       >
         <span
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
           style={{ background: 'var(--accent-dim)', color: 'var(--accent)' }}
           aria-hidden
         >
@@ -52,14 +53,14 @@ export default function Achievements() {
   return (
     <section id="awards" className="section-pad" style={{ background: 'var(--bg-elevated)' }}>
       <div className="wrap">
-        <p className="label mb-3">Awards</p>
-        <h2 className="heading">Awards & certificates</h2>
+        <p className="label mb-3" data-reveal>Awards</p>
+        <h2 className="heading" data-reveal style={{ "--d": "60ms" } as React.CSSProperties}>Awards & certificates</h2>
         <p className="mt-2 mb-10 text-sm" style={{ color: 'var(--ink-2)' }}>
           Select one to view the certificate.
         </p>
 
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((a) => <AwardCard key={a.id} a={a} onOpen={open} />)}
+          {list.map((a, i) => <AwardCard key={a.id} a={a} onOpen={open} i={i} />)}
         </ul>
 
         {regularAchievements.length > 0 && (

@@ -12,7 +12,8 @@ const initials = (name: string) =>
 function OrgBlock({ o, delay }: { o: Org; delay: number }) {
   const multi = o.roles.length > 1;
   return (
-    <li className="card card-lift p-5" data-reveal style={{ '--d': `${delay}ms` } as CSSProperties}>
+    <li data-reveal style={{ '--d': `${delay}ms` } as CSSProperties}>
+     <div className="card card-lift p-5">
       <div className="flex items-center gap-3">
         <span
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-mono text-sm font-bold"
@@ -54,6 +55,7 @@ function OrgBlock({ o, delay }: { o: Org; delay: number }) {
           </li>
         ))}
       </ol>
+     </div>
     </li>
   );
 }

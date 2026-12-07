@@ -1,5 +1,6 @@
 'use client';
 
+import type React from 'react';
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { projects } from '@/data/content';
@@ -14,14 +15,14 @@ export default function Projects() {
   return (
     <section id="projects" className="section-pad">
       <div className="wrap">
-        <p className="label mb-3">Projects</p>
-        <h2 className="heading mb-10">Selected work</h2>
+        <p className="label mb-3" data-reveal>Projects</p>
+        <h2 className="heading mb-10" data-reveal style={{ "--d": "60ms" } as React.CSSProperties}>Selected work</h2>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((p, i) => (
-            <ProjectCard key={p.id} project={p} wide={i === 0} />
+            <ProjectCard key={p.id} project={p} wide={i === 0} index={i} />
           ))}
-          {showMore && more.map((p) => <ProjectCard key={p.id} project={p} />)}
+          {showMore && more.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
         </div>
 
         {more.length > 0 && (
