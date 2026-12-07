@@ -29,6 +29,16 @@ const afterIdle = (fn: () => void) => {
   };
 };
 
+/* Screenshot tools and print never scroll, so native lazy images would stay blank: load them all */
+let eagerHooked = false;
+const loadAllImages = () => document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+const hookEagerImages = () => {
+  if (eagerHooked) return;
+  eagerHooked = true;
+  if (navigator.webdriver) loadAllImages();
+  window.addEventListener('beforeprint', loadAllImages);
+};
+
 /* One shared, debounced "scroll settled" listener for all pending reveals */
 const settled = new Set<() => void>();
 let settleTimer: ReturnType<typeof setTimeout> | undefined;
@@ -53,6 +63,7 @@ export function useReveal(ref: RefObject<Element>, { margin = '0px 0px -8% 0px',
 
   useEffect(() => {
     document.documentElement.classList.add('hydrated');
+    hookEagerImages();
     setMounted(true);
   }, []);
 
