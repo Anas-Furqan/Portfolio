@@ -22,7 +22,7 @@ export function generateMetadata({ params }: Props): Metadata {
     title: p.name,
     description: p.tagline,
     alternates: { canonical: `/projects/${p.id}` },
-    openGraph: { title: `${p.name} — Anas Furqan`, description: p.tagline, url: `/projects/${p.id}`, images: ['/opengraph-image'] },
+    openGraph: { title: `${p.name} — Anas Furqan`, description: p.tagline, url: `/projects/${p.id}`, images: ['/opengraph-image.png'] },
   };
 }
 
