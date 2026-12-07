@@ -5,7 +5,8 @@ import type { Project } from '@/data/content';
 const MAX_TAGS = 4;
 
 export default function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
-  const extra = project.tech.length - MAX_TAGS;
+  const max = wide ? MAX_TAGS * 2 : MAX_TAGS;
+  const extra = project.tech.length - max;
   return (
     <article className={`card card-hover relative flex flex-col p-5 ${wide ? 'sm:col-span-2' : ''}`}>
       <p className="font-mono text-xs" style={{ color: 'var(--ink-3)' }}>
@@ -23,7 +24,7 @@ export default function ProjectCard({ project, wide = false }: { project: Projec
       </p>
 
       <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tech stack">
-        {project.tech.slice(0, MAX_TAGS).map((t) => (
+        {project.tech.slice(0, max).map((t) => (
           <li key={t} className="chip">{t}</li>
         ))}
         {extra > 0 && <li className="chip">+{extra}</li>}
