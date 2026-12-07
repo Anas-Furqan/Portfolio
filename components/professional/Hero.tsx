@@ -81,7 +81,7 @@ export default function Hero() {
               Available for opportunities
             </p>
 
-            <h1 className="fade-up serif mt-6 text-[56px] leading-none md:text-4xl" style={d(120)}>
+            <h1 className="fade-up serif mt-6 text-3xl leading-none md:text-4xl" style={d(120)}>
               Anas
               <br />
               Furqan<span className="text-accent">.</span>
