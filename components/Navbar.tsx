@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Github, Linkedin, Menu, X, Sun, Moon, Download, LayoutGrid } from 'lucide-react';
+import { Github, Linkedin, Menu, X, Sun, Moon, Download, Terminal as TerminalIcon } from 'lucide-react';
 import { personalInfo } from '@/data/content';
 import { navLinks, RESUME_URL } from '@/data/site';
 
@@ -67,27 +67,18 @@ export default function Navbar() {
 
   return (
     <header
-      className="fixed top-0 inset-x-0 z-40 backdrop-blur-md"
+      className="fixed inset-x-0 top-0 z-40 bg-bg"
       style={{
-        background: 'var(--bg-nav)',
-        borderBottom: `1px solid ${scrolled || open ? 'var(--line)' : 'transparent'}`,
-        transition: 'border-color 0.2s ease',
+        borderBottom: `1px solid ${scrolled || open ? 'var(--border)' : 'transparent'}`,
+        transition: 'border-color 0.2s ease-out',
       }}
     >
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 rounded-lg" aria-label="Anas Furqan — home">
-          <span
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-[13px] font-bold"
-            style={{ background: 'var(--accent-solid)', color: '#fff' }}
-          >
-            AF
-          </span>
-          <span className="hidden text-sm font-semibold sm:block" style={{ color: 'var(--ink-1)' }}>
-            Anas Furqan
-          </span>
+        <Link href="/" className="serif text-xl leading-none" aria-label="Anas Furqan — home">
+          Anas Furqan
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
           {navLinks.map((l) => {
             const isActive = active === l.href.split('#')[1];
             return (
@@ -95,40 +86,29 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 aria-current={isActive ? 'true' : undefined}
-                className="group relative rounded-lg px-3 py-2 text-sm transition-colors hover:text-[var(--ink-1)]"
-                style={{ color: isActive ? 'var(--accent)' : 'var(--ink-2)', fontWeight: isActive ? 600 : 400 }}
+                className={`u-link text-sm ${isActive ? 'text-accent' : 'text-fg'}`}
               >
                 {l.label}
-                <span
-                  aria-hidden
-                  className={`absolute inset-x-3 -bottom-0.5 h-0.5 origin-left rounded-full transition-transform duration-300 ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
-                  style={{ background: 'var(--accent-solid)' }}
-                />
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           <a href={personalInfo.github} target="_blank" rel="noreferrer" className="icon-btn hidden lg:inline-flex" aria-label="GitHub">
-            <Github size={17} />
+            <Github size={16} />
           </a>
           <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="icon-btn hidden lg:inline-flex" aria-label="LinkedIn">
-            <Linkedin size={17} />
+            <Linkedin size={16} />
           </a>
           <button type="button" onClick={toggleTheme} className="icon-btn" aria-label={themeLabel} title={themeLabel}>
-            <ThemeIcon size={17} />
+            <ThemeIcon size={16} />
           </button>
-          <a href={RESUME_URL} download className="btn-primary btn-sm ml-1 hidden lg:inline-flex">
-            <Download size={14} /> Resume
+          <a href={RESUME_URL} download className="btn-primary btn-sm hidden lg:inline-flex">
+            <Download size={14} aria-hidden /> Resume
           </a>
-          <Link
-            href="/terminal"
-            className="btn-ghost btn-sm ml-1 font-mono"
-            title="Switch to terminal mode"
-            aria-label="Switch to terminal mode"
-          >
-            <LayoutGrid size={13} aria-hidden /> Switch
+          <Link href="/terminal" className="btn-outline btn-sm" title="Switch to terminal mode" aria-label="Switch to terminal mode">
+            <TerminalIcon size={14} aria-hidden /> Switch
           </Link>
           <button
             type="button"
@@ -144,27 +124,21 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav
-          id="mobile-menu"
-          aria-label="Mobile"
-          className="lg:hidden"
-          style={{ background: 'var(--bg-base)', borderTop: '1px solid var(--line)' }}
-        >
-          <div className="wrap flex flex-col py-3">
+        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-line bg-bg lg:hidden">
+          <div className="wrap flex flex-col py-4">
             {navLinks.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-2 py-3 text-base transition-colors hover:bg-[var(--surface-hover)]"
-                style={{ color: active === l.href.split('#')[1] ? 'var(--accent)' : 'var(--ink-1)' }}
+                className={`border-b border-line py-4 serif text-xl ${active === l.href.split('#')[1] ? 'text-accent' : 'text-fg'}`}
               >
                 {l.label}
               </Link>
             ))}
-            <div className="mt-2 flex items-center gap-2 border-t pt-4" style={{ borderColor: 'var(--line)' }}>
+            <div className="flex items-center gap-2 pt-4">
               <a href={RESUME_URL} download className="btn-primary btn-sm">
-                <Download size={14} /> Resume
+                <Download size={14} aria-hidden /> Resume
               </a>
               <a href={personalInfo.github} target="_blank" rel="noreferrer" className="icon-btn" aria-label="GitHub">
                 <Github size={18} />
