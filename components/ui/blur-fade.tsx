@@ -5,7 +5,7 @@
 import { useRef, type ReactNode } from 'react';
 import { motion, useInView, useReducedMotion, type HTMLMotionProps } from 'framer-motion';
 
-type Tag = 'div' | 'li' | 'p' | 'span' | 'ul' | 'dl' | 'dt';
+type Tag = 'div' | 'li' | 'p' | 'span' | 'ul' | 'dl' | 'dt' | 'dd';
 
 type Props = Omit<HTMLMotionProps<'div'>, 'children'> & {
   children?: ReactNode;
