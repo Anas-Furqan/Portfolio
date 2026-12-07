@@ -306,7 +306,7 @@ html[data-intro] { overflow: hidden; }
 
 /* Image zoom inside a hovered card */
 .zoom { transition: transform 0.3s ease-out; }
-.group:hover .zoom { transform: scale(1.03); }
+.group:hover .zoom { transform: scale(1.04); }
 
 /* Arrows nudge toward where they point */
 .nudge-x, .nudge-y { display: inline-block; transition: transform 0.2s ease-out; }

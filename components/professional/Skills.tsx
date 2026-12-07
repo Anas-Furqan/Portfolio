@@ -30,7 +30,7 @@ export default function Skills() {
           ))}
         </dl>
 
-        <div className="mt-8 text-sm text-muted">
+        <div className="mt-8 text-sm text-muted" aria-hidden>
           <Marquee duration={70}>
             {all.map((n) => (
               <span key={n} className="whitespace-nowrap">{n}</span>
