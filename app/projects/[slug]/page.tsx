@@ -6,6 +6,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { getProject, projects } from '@/data/content';
 import ProjectThumb from '@/components/professional/ProjectThumb';
+import { PageTransition } from '@/components/ui/page-transition';
+import { ScrollProgress } from '@/components/ui/scroll-progress';
 
 type Props = { params: { slug: string } };
 
@@ -32,8 +34,10 @@ export default function ProjectPage({ params }: Props) {
 
   return (
     <>
+      <ScrollProgress />
       <Navbar />
-      <main className="wrap max-w-3xl pb-24 pt-32 md:pt-40">
+      <PageTransition>
+      <div className="wrap max-w-3xl pb-24 pt-32 md:pt-40">
         <Link href="/#projects" className="u-link inline-flex items-center gap-2 text-sm text-muted">
           <ArrowLeft size={16} aria-hidden /> All projects
         </Link>
@@ -80,7 +84,8 @@ export default function ProjectPage({ params }: Props) {
         <ul className="mt-4 flex flex-wrap gap-2">
           {p.tech.map((t) => <li key={t} className="tag">{t}</li>)}
         </ul>
-      </main>
+      </div>
+      </PageTransition>
       <Footer />
     </>
   );

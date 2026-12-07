@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { personalInfo } from '@/data/content';
 import { navLinks, RESUME_URL } from '@/data/site';
+import { motion } from 'framer-motion';
+import { TextEffect } from '@/components/ui/text-effect';
 
 export default function Footer() {
   const [year, setYear] = useState<number | null>(null);
@@ -15,8 +17,21 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-line">
-      <div className="wrap flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between">
+    <footer className="relative">
+      <motion.div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px origin-left bg-line"
+        initial={{ scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+      />
+      <div className="wrap pt-12">
+        <TextEffect as="p" per="char" preset="blur" stagger={0.03} className="serif h-display font-semibold tracking-[-0.035em]">
+          Anas Furqan
+        </TextEffect>
+      </div>
+      <div className="wrap flex flex-col gap-8 pb-12 pt-8 md:flex-row md:items-start md:justify-between">
         <div>
           <Link href="/" className="serif text-xl">
             {personalInfo.name}
