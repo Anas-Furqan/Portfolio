@@ -181,6 +181,7 @@ export const projects: Project[] = [
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     github: 'https://github.com/Anas-Furqan/Portfolio',
     demo: 'https://portfolio-anasfurqan.vercel.app',
+    image: '/projects/portfolio.webp',
     category: 'Frontend',
     featured: false,
   },
