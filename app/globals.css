@@ -258,3 +258,11 @@ body {
 .intro { display: none; }
 html[data-intro] .intro { display: flex; }
 html[data-intro] body { overflow: hidden; }
+
+/* ─── Motion ─── */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+.fade-up { animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
