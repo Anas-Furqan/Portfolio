@@ -145,10 +145,9 @@ export default function Hero() {
 
         <dl className="mt-16 grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4 md:mt-24">
           {stats.map((s, i) => (
-            <div key={s.l} className={`fade-up bg-bg py-6 pr-6 ${statPad[i]}`} style={d(450 + i * 60)}>
-              <dt className="sr-only">{s.l}</dt>
+            <div key={s.l} className={`fade-up flex flex-col-reverse justify-end bg-bg py-6 pr-6 ${statPad[i]}`} style={d(450 + i * 60)}>
+              <dt className="mt-2 text-sm text-muted">{s.l}</dt>
               <dd className="serif text-2xl leading-none md:text-3xl">{s.n}</dd>
-              <dd className="mt-2 text-sm text-muted">{s.l}</dd>
             </div>
           ))}
         </dl>
