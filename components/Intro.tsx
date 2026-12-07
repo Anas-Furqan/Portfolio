@@ -12,7 +12,10 @@ export default function Intro() {
     const html = document.documentElement;
     if (!html.hasAttribute('data-intro')) return;
     const t = setTimeout(() => html.removeAttribute('data-intro'), 1400);
-    return (
+    return () => clearTimeout(t);
+  }, []);
+
+  return (
     <div className="intro fixed inset-0 z-[100] flex-col items-center justify-center gap-6 bg-bg" aria-hidden>
       <span className="serif text-3xl">Anas Furqan</span>
       <span className="h-px w-32 overflow-hidden bg-line">
