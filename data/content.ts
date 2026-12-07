@@ -20,183 +20,169 @@ export const personalInfo = {
 };
 
 /* ════════════════════════════════════════
-   FLAGSHIP PROJECT
-════════════════════════════════════════ */
-
-export const featuredProject = {
-  name: 'LIGMA',
-  fullName: 'Live Interactive Group Mapping & Actions',
-  tagline: 'Real-Time Collaborative Workspace',
-  description:
-    'A production-grade real-time collaborative brainstorming platform. Teams work together on an infinite canvas with live delta sync, CRDT conflict resolution, AI-powered task extraction, and node-level access control.',
-  highlights: [
-    { label: 'CRDT Conflict Resolution',  desc: 'Yjs-powered merge strategy — concurrent edits preserved, never silently overwritten' },
-    { label: 'WebSocket Infrastructure',  desc: 'Socket.IO + y-socket.io with 50ms debounced delta sync across clients' },
-    { label: 'Node-Level RBAC',           desc: 'Fine-grained access control per canvas element — enforced server-side on every mutation' },
-    { label: 'Event Sourcing',            desc: 'Immutable append-only event log enables session replay and state reconstruction' },
-    { label: 'AI Text Classification',   desc: 'Classifies canvas content into action items, decisions, questions, references' },
-    { label: 'Presence Heatmaps',        desc: 'Activity density visualization across the shared canvas in real time' },
-  ],
-  architecture: 'Next.js frontend + Node.js/Express backend + PostgreSQL + MinIO object storage',
-  tech: ['Next.js', 'TypeScript', 'Socket.IO', 'Yjs', 'Excalidraw', 'Zustand', 'PostgreSQL', 'MinIO', 'Express.js', 'JWT', 'y-webrtc', 'Framer Motion'],
-  demo: 'https://ligma-dd.vercel.app/',
-  category: 'Flagship — DevDay Hackathon',
-  role: 'Full Stack Architect & Lead Developer',
-};
-
-/* ════════════════════════════════════════
-   ALL PROJECTS
+   PROJECTS — `id` is the URL slug (/projects/[id])
 ════════════════════════════════════════ */
 
 export interface Project {
   id: string;
   name: string;
+  /** One line, shown on cards */
   tagline: string;
+  /** Short paragraph, shown on the project page */
   description: string;
   tech: string[];
   github?: string;
   demo?: string;
   image?: string;
   category: string;
-  accent: string;
   featured: boolean;
   event?: string;
-  blockchain?: boolean;
-  badge?: string;
+  role?: string;
+  highlights?: string[];
 }
 
 export const projects: Project[] = [
-  /* ── Featured ── */
   {
-    id: 'ai-interview',
-    name: 'AI Interview Coach',
-    tagline: 'AI-powered interview preparation platform',
-    description: 'Real-time AI interview coaching platform with 3D visualization, live feedback, PDF resume generation, and Firebase-backed sessions. Built during BuildWithAI hackathon.',
-    tech: ['Next.js', 'TypeScript', 'Three.js', 'React Three Fiber', 'Firebase', 'Framer Motion', 'MUI', 'Recharts', 'jsPDF'],
-    demo: 'https://ai-interview-bwai.vercel.app/',
-    category: 'AI / 3D',
-    accent: '#818cf8',
+    id: 'ligma',
+    name: 'LIGMA',
+    tagline: 'Real-time collaborative whiteboard with CRDT sync and AI task extraction.',
+    description:
+      'Teams brainstorm together on an infinite canvas. Edits sync live between clients and merge without conflicts, and an AI pass turns notes into action items.',
+    tech: ['Next.js', 'TypeScript', 'Socket.IO', 'Yjs', 'Excalidraw', 'Zustand', 'PostgreSQL', 'MinIO', 'Express.js', 'JWT'],
+    demo: 'https://ligma-dd.vercel.app/',
+    category: 'Real-Time',
     featured: true,
-    event: 'BuildWithAI Hackathon',
+    event: 'DevDay Hackathon',
+    role: 'Full-stack lead',
+    highlights: [
+      'Conflict-free concurrent editing with Yjs (CRDT)',
+      'Socket.IO delta sync, debounced to 50 ms',
+      'Per-element access control enforced on the server',
+      'Append-only event log for session replay',
+    ],
+  },
+  {
+    id: 'ai-interview-coach',
+    name: 'AI Interview Coach',
+    tagline: 'Practice interviews with live AI feedback and a 3D interviewer.',
+    description:
+      'Interview practice app with real-time AI feedback, a 3D scene, PDF resume export and Firebase-backed sessions. Built at the Build With AI hackathon.',
+    tech: ['Next.js', 'TypeScript', 'Three.js', 'React Three Fiber', 'Firebase', 'MUI', 'Recharts'],
+    demo: 'https://ai-interview-bwai.vercel.app/',
+    category: 'AI',
+    featured: true,
+    event: 'Build With AI',
   },
   {
     id: 'psl-nexus',
     name: 'PSL Nexus',
-    tagline: 'Web3 cricket prediction platform on Ethereum',
-    description: 'Blockchain-powered PSL cricket engagement platform. Users connect wallets via RainbowKit, make on-chain predictions, and interact with 3D match visualizations.',
-    tech: ['Next.js', 'TypeScript', 'Wagmi', 'Viem', 'RainbowKit', 'React Three Fiber', 'Drei', 'GSAP', 'Framer Motion', 'TanStack Query', 'Tailwind CSS'],
+    tagline: 'On-chain cricket predictions for the Pakistan Super League.',
+    description:
+      'Fans connect a wallet, make predictions on Ethereum and explore matches in 3D.',
+    tech: ['Next.js', 'TypeScript', 'Wagmi', 'Viem', 'RainbowKit', 'React Three Fiber', 'GSAP', 'TanStack Query'],
     github: 'https://github.com/Anas-Furqan/PSL-Nexus',
     demo: 'https://psl-nexus-jet.vercel.app/',
-    category: 'Web3 / Blockchain',
-    accent: '#38bdf8',
+    category: 'Web3',
     featured: true,
-    blockchain: true,
   },
   {
     id: 'competiconnect',
     name: 'CompetiConnect',
-    tagline: 'Competitor-to-competition matchmaking platform',
-    description: 'Built as part of the AI FEST winning team. A platform that connects competitors with relevant competitions using intelligent matching, real-time leaderboards, and event management.',
-    tech: ['React', 'TypeScript', 'Node.js', 'TailwindCSS'],
+    tagline: 'Matches competitors with the right competitions.',
+    description:
+      'Built with the team that won the Web Development track at AI FEST 5.0. Matching, leaderboards and event management in one place.',
+    tech: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS'],
     github: 'https://github.com/owaisrafiq05/CompetiConnect-Frontend-NED',
     demo: 'https://competi-connect-frontend-ned.vercel.app',
-    category: 'AI / Web',
-    accent: '#fbbf24',
+    category: 'Web',
     featured: true,
-    event: 'AI FEST Winner 🏆',
-    badge: 'Won',
+    event: 'AI FEST winner',
   },
   {
     id: 'national-tax',
     name: 'National Tax Law Associates',
-    tagline: 'Full-stack consultancy platform',
-    description: 'Full-stack web application for a tax consultancy firm with dynamic content management, React frontend, Node.js backend, and MongoDB database.',
-    tech: ['React.js', 'Tailwind CSS', 'Framer Motion', 'HeroUI', 'Node.js', 'MongoDB', 'Express.js'],
+    tagline: 'Website and CMS for a tax consultancy firm.',
+    description:
+      'Client site for a tax consultancy with a React front end, Node.js API and MongoDB-backed content.',
+    tech: ['React', 'Tailwind CSS', 'Framer Motion', 'HeroUI', 'Node.js', 'Express.js', 'MongoDB'],
     github: 'https://github.com/Anas-Furqan/National-Tax-Frontend-TECHWON',
     demo: 'https://nationaltaxassociates.com',
     image: '/projects/national.webp',
     category: 'Full Stack',
-    accent: '#34d399',
     featured: true,
-  },
-
-  /* ── More projects (expandable) ── */
-  {
-    id: 'nail-art',
-    name: 'Nail Art Studio',
-    tagline: 'Elegant landing page for a nail art studio',
-    description: 'Responsive, beautifully animated landing page for a nail art studio. Pure HTML/CSS/JS with custom animations.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    github: 'https://github.com/Anas-Furqan/Nail-Art',
-    demo: 'https://anas-furqan.github.io/Nail-Art/',
-    image: '/projects/nail-art.webp',
-    category: 'Frontend',
-    accent: '#f472b6',
-    featured: false,
-  },
-  {
-    id: 'portfolio',
-    name: 'Portfolio Website',
-    tagline: 'Personal developer portfolio',
-    description: 'Personal portfolio built with React, Tailwind CSS, and Framer Motion — the very site you\'re viewing.',
-    tech: ['Next.js', 'React', 'Tailwind CSS', 'Framer Motion', 'TypeScript'],
-    github: 'https://github.com/Anas-Furqan/Portfolio',
-    demo: 'https://portfolio-anasfurqan.vercel.app',
-    image: '/projects/portfolio.webp',
-    category: 'Frontend',
-    accent: '#818cf8',
-    featured: false,
+    event: 'Client work',
   },
   {
     id: 'khata-app',
-    name: 'Cloth Inventory Management',
-    tagline: 'Ledger + billing system for a cloth business',
-    description: 'Full-stack Laravel + React app to manage customer ledgers, generate bills, track outstanding dues, and handle inventory for a cloth business.',
-    tech: ['PHP', 'Laravel', 'React.js', 'Inertia.js', 'MySQL'],
+    name: 'Cloth Inventory Manager',
+    tagline: 'Ledger, billing and inventory for a cloth business.',
+    description:
+      'Tracks customer ledgers, generates bills, follows up on outstanding dues and manages stock.',
+    tech: ['Laravel', 'PHP', 'React', 'Inertia.js', 'MySQL'],
     github: 'https://github.com/Anas-Furqan/khata-app',
     image: '/projects/khata-app.webp',
     category: 'Full Stack',
-    accent: '#34d399',
     featured: false,
   },
   {
     id: 'decorvista',
     name: 'Decor Vista',
-    tagline: 'eCommerce platform for home decor',
-    description: 'Full-stack eCommerce application for a home decor brand built with Laravel, featuring dynamic product management, cart, and orders.',
-    tech: ['PHP', 'Laravel', 'Bootstrap', 'MySQL'],
+    tagline: 'E-commerce store for home decor.',
+    description: 'Product management, cart and orders for a home decor brand.',
+    tech: ['Laravel', 'PHP', 'Bootstrap', 'MySQL'],
     github: 'https://github.com/Anas-Furqan/DecorVIsta',
     image: '/projects/decorvista.webp',
     category: 'Full Stack',
-    accent: '#f59e0b',
     featured: false,
   },
   {
     id: 'thebook',
-    name: 'The Book Platform',
-    tagline: 'Author publishing & book marketplace',
-    description: 'Laravel-based platform where authors register and publish books, with secure authentication, admin panel, and reader discovery features.',
-    tech: ['PHP', 'Laravel', 'Bootstrap', 'MySQL'],
+    name: 'The Book',
+    tagline: 'Publishing platform where authors list their books.',
+    description: 'Authors register and publish books; readers browse and discover. Includes an admin panel.',
+    tech: ['Laravel', 'PHP', 'Bootstrap', 'MySQL'],
     github: 'https://github.com/Anas-Furqan/TheBook',
     image: '/projects/thebook.webp',
     category: 'Full Stack',
-    accent: '#38bdf8',
     featured: false,
   },
   {
     id: 'plantnest',
     name: 'Plant Nest',
-    tagline: 'Plant eCommerce platform',
-    description: 'Laravel-powered eCommerce platform dedicated to selling plants and accessories with seamless ordering and product management.',
-    tech: ['PHP', 'Laravel', 'Bootstrap', 'MySQL'],
+    tagline: 'E-commerce store for plants and accessories.',
+    description: 'Online plant shop with ordering and product management.',
+    tech: ['Laravel', 'PHP', 'Bootstrap', 'MySQL'],
     github: 'https://github.com/Anas-Furqan/PlantNest',
     image: '/projects/plantnest.webp',
     category: 'Full Stack',
-    accent: '#34d399',
+    featured: false,
+  },
+  {
+    id: 'nail-art',
+    name: 'Nail Art Studio',
+    tagline: 'Landing page for a nail art studio.',
+    description: 'Responsive, animated landing page in plain HTML, CSS and JavaScript.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    github: 'https://github.com/Anas-Furqan/Nail-Art',
+    demo: 'https://anas-furqan.github.io/Nail-Art/',
+    image: '/projects/nail-art.webp',
+    category: 'Frontend',
+    featured: false,
+  },
+  {
+    id: 'portfolio',
+    name: 'Portfolio',
+    tagline: 'This site.',
+    description: 'Personal portfolio built with Next.js, TypeScript and Tailwind CSS.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    github: 'https://github.com/Anas-Furqan/Portfolio',
+    demo: 'https://portfolio-anasfurqan.vercel.app',
+    category: 'Frontend',
     featured: false,
   },
 ];
 
+export const getProject = (id: string) => projects.find((p) => p.id === id);
 export const featuredProjects = projects.filter(p => p.featured);
 export const moreProjects = projects.filter(p => !p.featured);
 

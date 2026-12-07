@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import Navbar from '../Navbar';
 import Hero from './Hero';
 import Skills from './Skills';
-import FeaturedProjects from './FeaturedProjects';
+import Projects from './Projects';
 import Achievements from './Achievements';
 import Education from './Education';
 import Contact from './Contact';
@@ -27,7 +27,7 @@ export default function ProfessionalView({ onSwitch }: Props) {
         <div className="section-divider" />
         <Skills />
         <div className="section-divider" />
-        <FeaturedProjects />
+        <Projects />
         <div className="section-divider" />
         <Achievements />
         <div className="section-divider" />

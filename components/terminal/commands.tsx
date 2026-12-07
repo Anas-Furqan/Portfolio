@@ -1,4 +1,4 @@
-import { personalInfo, featuredProject, projects, techStack, experiences, education } from '@/data/content';
+import { personalInfo, projects, techStack, experiences, education } from '@/data/content';
 import { sortedAchievements, achievementTypeConfig } from '@/data/achievements';
 
 /* ── Shared output primitives ───────────────────────────────── */
@@ -114,10 +114,7 @@ export function SkillsOutput() {
  * Clicking a project calls onSelect(project) to open a modal.
  */
 export function ProjectsOutput({ onSelect }: { onSelect: (id: string) => void }) {
-  const allProjects = [
-    { id: 'ligma', name: featuredProject.name, tagline: featuredProject.tagline, category: 'Flagship' },
-    ...projects.map(p => ({ id: p.id, name: p.name, tagline: p.tagline, category: p.category })),
-  ];
+  const allProjects = projects;
 
   return (
     <Block>
@@ -153,7 +150,7 @@ export function ProjectsOutput({ onSelect }: { onSelect: (id: string) => void })
         ))}
       </div>
       <p className="text-xs mt-3" style={{ color: '#55555e' }}>
-        Click a project to view full details in a modal
+        Click a project to open its page
       </p>
     </Block>
   );

@@ -9,9 +9,8 @@ import {
   COMMAND_LIST,
 } from './commands';
 import { sortedAchievements, type Achievement } from '@/data/achievements';
-import { projects, featuredProject, type Project } from '@/data/content';
 import AchievementModal from '@/components/professional/AchievementModal';
-import ProjectModal from '@/components/professional/ProjectModal';
+import { useRouter } from 'next/navigation';
 
 interface Line {
   id: string;
@@ -60,7 +59,7 @@ export default function TerminalView({ onSwitch }: Props) {
   const [booted, setBooted]     = useState(false);
   const [suggestion, setSuggest]= useState('');
   const [selAchievement, setSelAchievement] = useState<Achievement | null>(null);
-  const [selProject, setSelProject]         = useState<Project | null>(null);
+  const router = useRouter();
 
   const bodyRef  = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -94,26 +93,7 @@ export default function TerminalView({ onSwitch }: Props) {
     setSuggest(match ? match.slice(input.length) : '');
   }, [input]);
 
-  const handleOpenProject = useCallback((id: string) => {
-    let found: Project | null = null;
-    if (id === 'ligma') {
-      // Convert featuredProject to Project shape
-      found = {
-        id: 'ligma',
-        name: featuredProject.name,
-        tagline: featuredProject.tagline,
-        description: featuredProject.description,
-        tech: featuredProject.tech,
-        demo: featuredProject.demo,
-        category: 'Flagship',
-        accent: '#6366f1',
-        featured: true,
-      };
-    } else {
-      found = projects.find(p => p.id === id) ?? null;
-    }
-    if (found) setSelProject(found);
-  }, []);
+  const handleOpenProject = useCallback((id: string) => router.push(`/projects/${id}`), [router]);
 
   const handleOpenAchievement = useCallback((id: string) => {
     const a = sortedAchievements.find(x => x.id === id);
@@ -334,7 +314,6 @@ export default function TerminalView({ onSwitch }: Props) {
 
       {/* Modals — render on top of terminal */}
       <AchievementModal achievement={selAchievement} onClose={() => setSelAchievement(null)} />
-      <ProjectModal project={selProject} onClose={() => setSelProject(null)} />
     </div>
   );
 }

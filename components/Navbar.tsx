@@ -5,16 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Github, Linkedin, Menu, X, Sun, Moon, Download } from 'lucide-react';
 import { personalInfo } from '@/data/content';
-
-export const navLinks = [
-  { label: 'Skills', href: '/#skills' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Awards', href: '/#awards' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Contact', href: '/#contact' },
-];
-
-export const RESUME_URL = '/Anas_Furqan_Resume.docx';
+import { navLinks, RESUME_URL } from '@/data/site';
 
 type Theme = 'dark' | 'light';
 

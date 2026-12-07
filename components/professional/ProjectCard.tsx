@@ -1,0 +1,48 @@
+import Link from 'next/link';
+import { ArrowUpRight, Github } from 'lucide-react';
+import type { Project } from '@/data/content';
+
+const MAX_TAGS = 4;
+
+export default function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
+  const extra = project.tech.length - MAX_TAGS;
+  return (
+    <article className={`card card-hover relative flex flex-col p-5 ${wide ? 'sm:col-span-2' : ''}`}>
+      <p className="font-mono text-xs" style={{ color: 'var(--ink-3)' }}>
+        {project.category}
+        {project.event && <> · {project.event}</>}
+      </p>
+      <h3 className="mt-2 text-lg font-semibold tracking-tight">
+        {/* Stretched link: whole card opens the project page */}
+        <Link href={`/projects/${project.id}`} className="after:absolute after:inset-0 after:rounded-[14px]">
+          {project.name}
+        </Link>
+      </h3>
+      <p className="mt-1.5 text-sm leading-relaxed" style={{ color: 'var(--ink-2)' }}>
+        {project.tagline}
+      </p>
+
+      <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tech stack">
+        {project.tech.slice(0, MAX_TAGS).map((t) => (
+          <li key={t} className="chip">{t}</li>
+        ))}
+        {extra > 0 && <li className="chip">+{extra}</li>}
+      </ul>
+
+      {(project.demo || project.github) && (
+        <div className="relative z-10 mt-auto flex gap-4 pt-5 text-sm font-medium">
+          {project.demo && (
+            <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:underline" style={{ color: 'var(--accent)' }}>
+              Live <ArrowUpRight size={14} aria-hidden />
+            </a>
+          )}
+          {project.github && (
+            <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:underline" style={{ color: 'var(--ink-2)' }}>
+              <Github size={14} aria-hidden /> Code
+            </a>
+          )}
+        </div>
+      )}
+    </article>
+  );
+}
