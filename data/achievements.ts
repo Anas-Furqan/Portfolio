@@ -179,7 +179,6 @@ export const achievements: Achievement[] = [
     certUrl: '/certificates/bwai-hackathon.png',
     projectName: 'AI Interview Coach',
     projectDemo: 'https://ai-interview-bwai.vercel.app/',
-    projectGithub: 'https://github.com/Anas-Furqan/AI-Interview-Coach-BWAI-Frontend',
     tags: ['Hackathon', 'AI', 'BuildWithAI'],
     highlighted: false,
     order: 10,

@@ -94,9 +94,6 @@ export default function FeaturedProjects() {
                 <a href={featuredProject.demo} target="_blank" rel="noreferrer" className="btn-primary text-sm">
                   <ExternalLink size={13} /> Live Demo
                 </a>
-                <a href={featuredProject.github} target="_blank" rel="noreferrer" className="btn-ghost text-sm">
-                  <Github size={13} /> Source
-                </a>
               </div>
             </div>
 

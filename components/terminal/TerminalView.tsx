@@ -104,7 +104,6 @@ export default function TerminalView({ onSwitch }: Props) {
         tagline: featuredProject.tagline,
         description: featuredProject.description,
         tech: featuredProject.tech,
-        github: featuredProject.github,
         demo: featuredProject.demo,
         image: featuredProject.image,
         category: 'Flagship',

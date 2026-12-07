@@ -15,7 +15,7 @@ export const personalInfo = {
   phone: '+92 317 4724801',
   github: 'https://github.com/Anas-Furqan',
   linkedin: 'https://www.linkedin.com/in/anas-furqan/',
-  whatsapp: 'https://wa.me/+923174724801',
+  whatsapp: 'https://wa.me/923174724801',
   bio: `I build systems that move fast and scale. From real-time collaborative platforms with CRDT conflict resolution to AI-powered applications — I care deeply about the engineering behind the experience.`,
 };
 
@@ -39,7 +39,6 @@ export const featuredProject = {
   ],
   architecture: 'Next.js frontend + Node.js/Express backend + PostgreSQL + MinIO object storage',
   tech: ['Next.js', 'TypeScript', 'Socket.IO', 'Yjs', 'Excalidraw', 'Zustand', 'PostgreSQL', 'MinIO', 'Express.js', 'JWT', 'y-webrtc', 'Framer Motion'],
-  github: 'https://github.com/Anas-Furqan/LIGMA-DevDay',
   demo: 'https://ligma-dd.vercel.app/',
   image: '/projects/portfolio.PNG',
   category: 'Flagship — DevDay Hackathon',
@@ -56,8 +55,8 @@ export interface Project {
   tagline: string;
   description: string;
   tech: string[];
-  github: string;
-  demo: string;
+  github?: string;
+  demo?: string;
   image?: string;
   category: string;
   accent: string;
@@ -75,7 +74,6 @@ export const projects: Project[] = [
     tagline: 'AI-powered interview preparation platform',
     description: 'Real-time AI interview coaching platform with 3D visualization, live feedback, PDF resume generation, and Firebase-backed sessions. Built during BuildWithAI hackathon.',
     tech: ['Next.js', 'TypeScript', 'Three.js', 'React Three Fiber', 'Firebase', 'Framer Motion', 'MUI', 'Recharts', 'jsPDF'],
-    github: 'https://github.com/Anas-Furqan/AI-Interview-Coach-BWAI-Frontend',
     demo: 'https://ai-interview-bwai.vercel.app/',
     image: '/portfolio.png',
     category: 'AI / 3D',
@@ -158,7 +156,6 @@ export const projects: Project[] = [
     description: 'Full-stack Laravel + React app to manage customer ledgers, generate bills, track outstanding dues, and handle inventory for a cloth business.',
     tech: ['PHP', 'Laravel', 'React.js', 'Inertia.js', 'MySQL'],
     github: 'https://github.com/Anas-Furqan/khata-app',
-    demo: '#',
     image: '/projects/khata-app.PNG',
     category: 'Full Stack',
     accent: '#34d399',
@@ -171,7 +168,6 @@ export const projects: Project[] = [
     description: 'Full-stack eCommerce application for a home decor brand built with Laravel, featuring dynamic product management, cart, and orders.',
     tech: ['PHP', 'Laravel', 'Bootstrap', 'MySQL'],
     github: 'https://github.com/Anas-Furqan/DecorVIsta',
-    demo: '#',
     image: '/projects/decorvista.PNG',
     category: 'Full Stack',
     accent: '#f59e0b',
@@ -184,7 +180,6 @@ export const projects: Project[] = [
     description: 'Laravel-based platform where authors register and publish books, with secure authentication, admin panel, and reader discovery features.',
     tech: ['PHP', 'Laravel', 'Bootstrap', 'MySQL'],
     github: 'https://github.com/Anas-Furqan/TheBook',
-    demo: '#',
     image: '/projects/thebook.PNG',
     category: 'Full Stack',
     accent: '#38bdf8',
@@ -197,7 +192,6 @@ export const projects: Project[] = [
     description: 'Laravel-powered eCommerce platform dedicated to selling plants and accessories with seamless ordering and product management.',
     tech: ['PHP', 'Laravel', 'Bootstrap', 'MySQL'],
     github: 'https://github.com/Anas-Furqan/PlantNest',
-    demo: '#',
     image: '/projects/plantnest.PNG',
     category: 'Full Stack',
     accent: '#34d399',
