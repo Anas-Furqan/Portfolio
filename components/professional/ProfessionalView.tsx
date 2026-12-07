@@ -20,10 +20,10 @@ export default function ProfessionalView() {
       <Navbar />
       <PageTransition id="main">
         <Hero />
-        <Skills />
+        <Education />
         <Projects />
         <Achievements />
-        <Education />
+        <Skills />
         <Contact />
       </PageTransition>
       <Footer />

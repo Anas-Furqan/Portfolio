@@ -11,7 +11,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section-pad">
       <div className="wrap">
-        <SectionHeader n="01" title="What I work with" />
+        <SectionHeader n="04" title="What I work with" />
 
         <dl className="border-b border-line">
           {Object.entries(techStack).map(([cat, items], i) => (
