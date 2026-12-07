@@ -56,7 +56,7 @@ export const achievements: Achievement[] = [
   {
     id: 'board-top-group',
     type: 'group',
-    title: 'BIEK 2nd Position & Academic Awards',
+    title: '2nd Position — BIEK Karachi',
     issuer: 'BIEK · Bahria College · VMA',
     date: '2023 – 2025',
     description:
@@ -88,6 +88,7 @@ export const achievements: Achievement[] = [
       'Won the Web Development track at AI FEST 5.0 (27–29 Jan 2026) with CompetiConnect, a platform that matches competitors with competitions.',
     certUrl: '/certificates/aifest-hackathon.webp',
     shieldUrl: '/shields/aifest-shield.webp',
+    primaryMedia: 'shield',
     projectName: 'CompetiConnect',
     projectSlug: 'competiconnect',
     projectDemo: 'https://competi-connect-frontend-ned.vercel.app',
@@ -106,6 +107,7 @@ export const achievements: Achievement[] = [
       "Runner up in the SMEC'26 hackathon (14–15 Jan 2026).",
     certUrl: '/certificates/smec-hackathon.webp',
     shieldUrl: '/shields/smec-shield.webp',
+    primaryMedia: 'shield',
     tags: ['Hackathon', 'Runner Up'],
     highlighted: true,
     order: 4,
@@ -131,6 +133,30 @@ export const achievements: Achievement[] = [
   /* ──────────────────────────────────
      5. OTHER COMPETITION ACHIEVEMENTS
   ────────────────────────────────── */
+  {
+    id: 'devday-head',
+    type: 'recognition',
+    title: "Hackathon Head — Developers' Day, ACM NUCES",
+    issuer: 'ACM NUCES · FAST-NUCES Karachi',
+    date: '2026',
+    description: "Shield for leading the Developers' Day '26 hackathon (Development & Design), 30 April 2026.",
+    shieldUrl: '/shields/devday-head-shield.webp',
+    tags: ['DevDay', 'ACM', 'Leadership'],
+    highlighted: false,
+    order: 6.5,
+  },
+  {
+    id: 'procom-star-performer',
+    type: 'recognition',
+    title: "Star Performer — PROCOM'26",
+    issuer: 'PROCOM · FAST-NUCES Karachi',
+    date: '2026',
+    description: "Recognised as a Star Performer for work on PROCOM'26.",
+    shieldUrl: '/shields/procom-sp-shield.webp',
+    tags: ['PROCOM', 'Star Performer'],
+    highlighted: false,
+    order: 7.5,
+  },
   {
     id: 'procom-astera',
     type: 'hackathon-win',
