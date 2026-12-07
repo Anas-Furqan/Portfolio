@@ -168,6 +168,7 @@ export const achievements: Achievement[] = [
     certUrl: '/certificates/procom-astera.webp',
     pdfUrl: '/certificates/procom-astera.pdf',
     shieldUrl: '/shields/astera-winner-shield.webp',
+    primaryMedia: 'shield',
     tags: ['PROCOM', 'AgentX', 'Winner'],
     highlighted: true,
     order: 5,
