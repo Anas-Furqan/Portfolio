@@ -298,7 +298,7 @@ export default function AchievementModal({ achievement, onClose }: Props) {
                         {achievement.pdfUrl
                           ? <PdfViewer src={achievement.pdfUrl} />
                           : achievement.certUrl
-                          ? <ImageViewer src={achievement.certUrl} alt="Certificate" downloadName="certificate.png" />
+                          ? <ImageViewer src={achievement.certUrl} alt="Certificate" downloadName="certificate.webp" />
                           : null
                         }
                       </motion.div>
@@ -311,7 +311,7 @@ export default function AchievementModal({ achievement, onClose }: Props) {
                         exit={{ opacity: 0, x: 8 }}
                         transition={{ duration: 0.2 }}
                       >
-                        <ImageViewer src={achievement.shieldUrl} alt="Shield / Trophy" downloadName="shield.png" />
+                        <ImageViewer src={achievement.shieldUrl} alt="Shield / Trophy" downloadName="shield.webp" />
                       </motion.div>
                     )}
                     {view === 'shields' && achievement.groupedShields && (

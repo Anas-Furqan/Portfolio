@@ -251,7 +251,7 @@ export default function Hero() {
                 style={{ background: 'var(--bg-card)' }}
               >
                 <Image
-                  src="/2.png"
+                  src="/profile.webp"
                   alt="Anas Furqan"
                   fill
                   className="object-cover object-top"

@@ -105,7 +105,6 @@ export default function TerminalView({ onSwitch }: Props) {
         description: featuredProject.description,
         tech: featuredProject.tech,
         demo: featuredProject.demo,
-        image: featuredProject.image,
         category: 'Flagship',
         accent: '#6366f1',
         featured: true,

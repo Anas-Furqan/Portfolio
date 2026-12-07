@@ -18,15 +18,15 @@ interface DiplomaDoc { label: string; certUrl?: string; pdfUrl?: string; }
 const diplomaDocs: Record<string, DiplomaDoc> = {
   'Aptech Learning Center': {
     label: 'Diploma Certificate — Distinction',
-    certUrl: '/certificates/aptech-diploma.png',
+    certUrl: '/certificates/aptech-diploma.webp',
   },
   'Bahria College Karsaz': {
     label: '1st Year Certificate',
-    certUrl: '/certificates/1st-year.png',
+    certUrl: '/certificates/1st-year.webp',
   },
   'FAST-NUCES': {
     label: 'Merit Scholarship Certificate',
-    certUrl: '/certificates/merit-scholarship.png',
+    certUrl: '/certificates/merit-scholarship.webp',
   },
 };
 
