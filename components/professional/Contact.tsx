@@ -1,9 +1,8 @@
 'use client';
 
-import type React from 'react';
-import { useState, type FormEvent } from 'react';
-import { Check, Copy, Github, Linkedin, Mail, MessageCircle, Phone, Send } from 'lucide-react';
+import { useState, type CSSProperties, type FormEvent } from 'react';
 import { personalInfo } from '@/data/content';
+import SectionHeader from './SectionHeader';
 
 /*
  * Messages are delivered by FormSubmit (no backend needed).
@@ -32,10 +31,10 @@ function validate(f: Fields): Errors {
 const telHref = `tel:${personalInfo.phone.replace(/\s/g, '')}`;
 
 const channels = [
-  { Icon: Phone, label: 'Phone', value: personalInfo.phone, href: telHref },
-  { Icon: MessageCircle, label: 'WhatsApp', value: 'Message on WhatsApp', href: personalInfo.whatsapp, external: true },
-  { Icon: Linkedin, label: 'LinkedIn', value: 'in/anas-furqan', href: personalInfo.linkedin, external: true },
-  { Icon: Github, label: 'GitHub', value: 'Anas-Furqan', href: personalInfo.github, external: true },
+  { label: 'Phone', value: personalInfo.phone, href: telHref },
+  { label: 'WhatsApp', value: 'Message on WhatsApp', href: personalInfo.whatsapp, external: true },
+  { label: 'LinkedIn', value: 'in/anas-furqan', href: personalInfo.linkedin, external: true },
+  { label: 'GitHub', value: 'Anas-Furqan', href: personalInfo.github, external: true },
 ];
 
 export default function Contact() {
@@ -100,56 +99,48 @@ export default function Contact() {
     onChange: set(k),
     'aria-invalid': errors[k] ? true : undefined,
     'aria-describedby': errors[k] ? `contact-${k}-error` : undefined,
-    className: 'field mt-1.5',
+    className: 'field mt-2',
   });
 
   const FieldError = ({ k }: { k: keyof Fields }) =>
     errors[k] ? (
-      <p id={`contact-${k}-error`} className="mt-1.5 text-sm" style={{ color: 'var(--danger)' }}>
+      <p id={`contact-${k}-error`} className="mt-2 text-sm" style={{ color: 'var(--danger)' }}>
         {errors[k]}
       </p>
     ) : null;
 
   return (
-    <section id="contact" className="section-pad" style={{ background: 'var(--bg-elevated)' }}>
+    <section id="contact" className="section-pad">
       <div className="wrap">
-        <p className="label mb-3" data-reveal>Contact</p>
-        <h2 className="heading" data-reveal style={{ "--d": "60ms" } as React.CSSProperties}>Get in touch</h2>
-        <p className="mt-2 max-w-md" style={{ color: 'var(--ink-2)' }}>
-          Open to internships, full-time roles and hackathon teams.
-        </p>
+        <SectionHeader n="05" title="Get in touch" intro="Open to internships, full-time roles and hackathon teams." />
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div data-reveal>
-            <div className="card flex items-center justify-between gap-3 p-4">
-              <a href={`mailto:${personalInfo.email}`} className="flex min-w-0 items-center gap-3 hover:underline">
-                <Mail size={18} style={{ color: 'var(--accent)' }} className="shrink-0" aria-hidden />
-                <span className="truncate text-sm font-medium">{personalInfo.email}</span>
-              </a>
-              <button type="button" onClick={copyEmail} className="btn-ghost btn-sm shrink-0" aria-live="polite">
-                {copied ? <><Check size={14} aria-hidden /> Copied</> : <><Copy size={14} aria-hidden /> Copy</>}
-              </button>
-            </div>
-
-            <ul className="mt-4 space-y-1">
-              {channels.map(({ Icon, label, value, href, external }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                    className="group flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-[var(--surface-hover)]"
-                  >
-                    <Icon size={17} style={{ color: 'var(--ink-3)' }} aria-hidden />
-                    <span className="w-20 text-sm" style={{ color: 'var(--ink-3)' }}>{label}</span>
-                    <span className="text-sm transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--accent)]">{value}</span>
-                  </a>
-                </li>
+            <dl className="border-b border-line">
+              <div className="grid grid-cols-[96px_1fr] items-center gap-4 border-t border-line py-4">
+                <dt className="text-sm text-muted">Email</dt>
+                <dd className="flex min-w-0 items-center justify-between gap-4">
+                  <a href={`mailto:${personalInfo.email}`} className="u-link truncate">{personalInfo.email}</a>
+                  <button type="button" onClick={copyEmail} className="btn-outline btn-sm shrink-0" aria-live="polite">
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
+                </dd>
+              </div>
+              {channels.map(({ label, value, href, external }) => (
+                <div key={label} className="grid grid-cols-[96px_1fr] items-center gap-4 border-t border-line py-4">
+                  <dt className="text-sm text-muted">{label}</dt>
+                  <dd className="min-w-0">
+                    <a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} className="u-link">
+                      {value}
+                    </a>
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </div>
 
-          <form onSubmit={onSubmit} noValidate data-reveal style={{ "--d": "100ms" } as React.CSSProperties} className="card space-y-4 p-5 sm:p-6">
-            <div className="grid gap-4 sm:grid-cols-2">
+          <form onSubmit={onSubmit} noValidate data-reveal style={{ '--d': '100ms' } as CSSProperties} className="space-y-6">
+            <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className="text-sm font-medium">Name</label>
                 <input {...fieldProps('name')} type="text" autoComplete="name" />
@@ -163,15 +154,15 @@ export default function Contact() {
             </div>
             <div>
               <label htmlFor="contact-message" className="text-sm font-medium">Message</label>
-              <textarea {...fieldProps('message')} rows={5} className="field mt-1.5 resize-y" />
+              <textarea {...fieldProps('message')} rows={6} className="field mt-2 resize-y" />
               <FieldError k="message" />
             </div>
             {/* Honeypot for bots — hidden from people and screen readers */}
             <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <button type="submit" className="btn-primary" disabled={status.kind === 'sending'}>
-                <Send size={15} aria-hidden /> {status.kind === 'sending' ? 'Sending…' : 'Send message'}
+                {status.kind === 'sending' ? 'Sending…' : 'Send message'}
               </button>
               <div aria-live="polite" role="status" className="text-sm">
                 {status.kind === 'sent' && <span style={{ color: 'var(--success)' }}>{status.text}</span>}
