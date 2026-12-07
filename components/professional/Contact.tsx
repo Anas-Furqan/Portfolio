@@ -110,17 +110,17 @@ export default function Contact() {
     ) : null;
 
   return (
-    <section id="contact" className="section-pad">
+    <section id="contact" className="section-pad pb-16 md:pb-24">
       <div className="wrap">
         <SectionHeader n="05" title="Get in touch" intro="Open to internships, full-time roles and hackathon teams." />
 
-        <div className="grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div data-reveal>
             <dl className="border-b border-line">
               <div className="grid grid-cols-[96px_1fr] items-center gap-4 border-t border-line py-4">
                 <dt className="text-sm text-muted">Email</dt>
-                <dd className="flex min-w-0 items-center justify-between gap-4">
-                  <a href={`mailto:${personalInfo.email}`} className="u-link truncate">{personalInfo.email}</a>
+                <dd className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                  <a href={`mailto:${personalInfo.email}`} className="u-link break-all">{personalInfo.email}</a>
                   <button type="button" onClick={copyEmail} className="btn-outline btn-sm shrink-0" aria-live="polite">
                     {copied ? 'Copied' : 'Copy'}
                   </button>

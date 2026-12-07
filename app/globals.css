@@ -95,9 +95,10 @@ html.scroll-locked { overflow: hidden; }
   padding: 0 24px;
 }
 
-.section-pad { padding-block: 96px; }
+/* Sections stack: top padding only, so the gap between two sections is 96 (64 on mobile) */
+.section-pad { padding-top: 96px; }
 @media (max-width: 768px) {
-  .section-pad { padding-block: 64px; }
+  .section-pad { padding-top: 64px; }
 }
 
 .measure { max-width: 65ch; }

@@ -62,7 +62,7 @@ export default function Hero() {
   const role = useTypewriter(personalInfo.roles);
 
   return (
-    <section id="hero" className="pb-16 pt-32 md:pb-24 md:pt-40">
+    <section id="hero" className="pt-32 md:pt-40">
       <div className="wrap">
         <div className="grid items-center gap-16 lg:grid-cols-[1fr_400px]">
           <div>

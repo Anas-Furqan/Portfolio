@@ -49,7 +49,7 @@ export default function ProjectCard({ project, wide = false, index = 0 }: { proj
         </div>
 
         {showHighlights && (
-          <ul className="border-t border-line pt-4 text-sm text-muted md:border-l md:border-t-0 md:pl-8 md:pt-0">
+          <ul className="hidden text-sm text-muted md:block md:border-l md:border-line md:pl-8">
             {project.highlights!.map((h) => (
               <li key={h} className="border-b border-line py-2 last:border-b-0">{h}</li>
             ))}

@@ -19,7 +19,7 @@ function OrgBlock({ o, delay }: { o: Org; delay: number }) {
       <ol className="relative ml-1 mt-4 border-l border-line pl-6">
         {o.roles.map((r) => (
           <li key={r.title} className="relative pb-4 last:pb-0">
-            <Dot className="-left-[29px] top-2" />
+            <Dot className="-left-[28.5px] top-2" />
             <p className="font-medium leading-snug">{r.title}</p>
             <p className="text-sm text-muted">
               {r.type && <>{r.type} · </>}
@@ -64,7 +64,7 @@ export default function Education() {
             <li
               key={edu.institution}
               data-reveal
-              className="relative border-t border-line pr-8 pt-6"
+              className="relative flex flex-col border-t border-line pr-8 pt-6"
               style={{ '--d': `${i * 70}ms` } as CSSProperties}
             >
               <Dot className="-top-[4.5px] left-0" />
@@ -73,7 +73,7 @@ export default function Education() {
               <p className="mt-1 text-sm text-muted">{edu.period}</p>
               {edu.note && <p className="text-sm text-muted">{edu.note}</p>}
               {edu.certId && (
-                <button type="button" onClick={() => open(edu.certId!)} className="u-link mt-4 text-sm font-medium">
+                <button type="button" onClick={() => open(edu.certId!)} className="u-link mt-auto self-start pt-4 text-sm font-medium">
                   View certificate
                 </button>
               )}
