@@ -45,6 +45,9 @@ const socials = [
   { href: `mailto:${personalInfo.email}`, Icon: Mail, label: 'Email', external: false },
 ];
 
+/* Keep names like FAST-NUCES on one line (U+2011 non-breaking hyphen) */
+const nobreak = (t: string) => t.replace(/FAST-NUCES/g, 'FAST‑NUCES');
+
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 /* Left padding per stat cell: hairline-separated, first cell of each row flush with the page edge */
@@ -82,10 +85,10 @@ export default function Hero() {
             </p>
 
             <p className="fade-up measure mt-6 text-lg text-muted" style={d(220)}>
-              {personalInfo.bio}
+              {nobreak(personalInfo.bio)}
             </p>
             <p className="fade-up measure mt-4 font-medium" style={d(260)}>
-              Hackathon winner (AI FEST, NED) · 100% merit scholar at FAST-NUCES
+              {nobreak('Hackathon winner (AI FEST, NED) · 100% merit scholar at FAST-NUCES')}
             </p>
 
             <div className="fade-up mt-8 flex flex-wrap gap-4" style={d(300)}>
