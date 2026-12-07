@@ -1,61 +1,35 @@
 'use client';
 
 import type { CSSProperties } from 'react';
-import { FileText } from 'lucide-react';
 import { education, leadership, work, type Org } from '@/data/content';
 import { useUrlModal } from '@/lib/useUrlModal';
+import SectionHeader from './SectionHeader';
 
-const initials = (name: string) =>
-  name.replace(/[^A-Za-z ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const Dot = ({ className }: { className: string }) => (
+  <span aria-hidden className={`absolute h-2 w-2 rounded-full bg-fg ${className}`} />
+);
 
-/* LinkedIn-style: one org header, its roles on a vertical timeline */
+/* One org, its roles on a thin vertical timeline */
 function OrgBlock({ o, delay }: { o: Org; delay: number }) {
-  const multi = o.roles.length > 1;
   return (
-    <li data-reveal style={{ '--d': `${delay}ms` } as CSSProperties}>
-     <div className="card card-lift p-5">
-      <div className="flex items-center gap-3">
-        <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg font-mono text-sm font-bold"
-          style={{ background: 'var(--accent-dim)', color: 'var(--accent)', border: '1px solid var(--accent-border)' }}
-          aria-hidden
-        >
-          {initials(o.org)}
-        </span>
-        <div className="min-w-0">
-          <h4 className="font-semibold leading-snug">{o.org}</h4>
-          {o.meta && <p className="text-sm" style={{ color: 'var(--ink-3)' }}>{o.meta}</p>}
-        </div>
-      </div>
+    <li data-reveal className="border-t border-line py-6" style={{ '--d': `${delay}ms` } as CSSProperties}>
+      <h4 className="text-lg font-medium leading-snug">{o.org}</h4>
+      {o.meta && <p className="text-sm text-muted">{o.meta}</p>}
 
-      <ol className={`mt-4 ${multi ? 'relative ml-[19px] border-l pl-6' : 'pl-[52px]'}`} style={{ borderColor: 'var(--line-strong)' }}>
+      <ol className="relative ml-1 mt-4 border-l border-line pl-6">
         {o.roles.map((r) => (
           <li key={r.title} className="relative pb-4 last:pb-0">
-            {multi && (
-              <span
-                aria-hidden
-                className="absolute -left-[30px] top-1.5 h-2.5 w-2.5 rounded-full"
-                style={{
-                  background: r.current ? 'var(--accent-solid)' : 'var(--bg-card)',
-                  border: '2px solid var(--accent-solid)',
-                }}
-              />
-            )}
+            <Dot className="-left-[29px] top-2" />
             <p className="font-medium leading-snug">{r.title}</p>
-            <p className="mt-0.5 font-mono text-xs" style={{ color: 'var(--ink-3)' }}>
+            <p className="text-sm text-muted">
               {r.type && <>{r.type} · </>}
               {r.period}
-              {r.current && (
-                <span className="ml-2 rounded px-1.5 py-px" style={{ background: 'var(--accent-dim)', color: 'var(--accent)' }}>
-                  Current
-                </span>
-              )}
+              {r.current && <> · Current</>}
             </p>
-            {r.note && <p className="mt-1.5 text-sm" style={{ color: 'var(--ink-2)' }}>{r.note}</p>}
+            {r.note && <p className="measure mt-1 text-sm text-muted">{r.note}</p>}
           </li>
         ))}
       </ol>
-     </div>
     </li>
   );
 }
@@ -63,10 +37,8 @@ function OrgBlock({ o, delay }: { o: Org; delay: number }) {
 function Group({ title, orgs }: { title: string; orgs: Org[] }) {
   return (
     <div>
-      <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--ink-3)' }}>
-        {title}
-      </h3>
-      <ul className="space-y-4">
+      <h3 className="serif mb-6 text-xl">{title}</h3>
+      <ul className="border-b border-line">
         {orgs.map((o, i) => <OrgBlock key={o.org} o={o} delay={i * 70} />)}
       </ul>
     </div>
@@ -79,50 +51,35 @@ export default function Education() {
   return (
     <section id="experience" className="section-pad">
       <div className="wrap">
-        <div data-reveal>
-          <p className="label mb-3">Background</p>
-          <h2 className="heading mb-10">Experience & education</h2>
+        <SectionHeader n="04" title="Experience & education" />
+
+        <div className="grid gap-16 md:grid-cols-2 md:gap-12">
+          <Group title="Work" orgs={work} />
+          <Group title="Leadership" orgs={leadership} />
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-14">
-          <div className="space-y-10">
-            <Group title="Work" orgs={work} />
-            <Group title="Leadership" orgs={leadership} />
-          </div>
-
-          <div>
-            <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-widest" style={{ color: 'var(--ink-3)' }}>
-              Education
-            </h3>
-            <ol className="relative ml-1.5 border-l pl-6" style={{ borderColor: 'var(--line-strong)' }}>
-              {education.map((edu, i) => (
-                <li key={edu.institution} className="relative pb-8 last:pb-0" data-reveal style={{ '--d': `${i * 70}ms` } as CSSProperties}>
-                  <span
-                    aria-hidden
-                    className="absolute -left-[30px] top-1.5 h-2.5 w-2.5 rounded-full"
-                    style={{ background: i === 0 ? 'var(--accent-solid)' : 'var(--bg-base)', border: '2px solid var(--accent-solid)' }}
-                  />
-                  <p className="font-semibold leading-snug">{edu.degree}</p>
-                  <p className="mt-0.5 text-sm" style={{ color: 'var(--ink-2)' }}>{edu.institution}</p>
-                  <p className="mt-1 font-mono text-xs" style={{ color: 'var(--ink-3)' }}>
-                    {edu.period}
-                    {edu.note && <> · {edu.note}</>}
-                  </p>
-                  {edu.certId && (
-                    <button
-                      type="button"
-                      onClick={() => open(edu.certId!)}
-                      className="u-link mt-2 inline-flex items-center gap-1.5 text-sm font-medium"
-                      style={{ color: 'var(--accent)' }}
-                    >
-                      <FileText size={14} aria-hidden /> View certificate
-                    </button>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
+        <h3 className="serif mb-6 mt-16 text-xl md:mt-24">Education</h3>
+        <ol className="grid gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {education.map((edu, i) => (
+            <li
+              key={edu.institution}
+              data-reveal
+              className="relative border-t border-line pr-8 pt-6"
+              style={{ '--d': `${i * 70}ms` } as CSSProperties}
+            >
+              <Dot className="-top-[4.5px] left-0" />
+              <p className="font-medium leading-snug">{edu.degree}</p>
+              <p className="mt-1 text-sm">{edu.institution}</p>
+              <p className="mt-1 text-sm text-muted">{edu.period}</p>
+              {edu.note && <p className="text-sm text-muted">{edu.note}</p>}
+              {edu.certId && (
+                <button type="button" onClick={() => open(edu.certId!)} className="u-link mt-4 text-sm font-medium">
+                  View certificate
+                </button>
+              )}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
