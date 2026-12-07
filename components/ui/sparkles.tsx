@@ -20,8 +20,8 @@ export function Sparkles({ children, count = 4 }: { children: ReactNode; count?:
     const colors = ['var(--accent)', '#F2A774'];
     setSparks(
       Array.from({ length: count }, (_, i) => ({
-        x: -60 + Math.random() * 220,
-        y: -40 + Math.random() * 120,
+        x: -40 + Math.random() * 160,
+        y: -5 + Math.random() * 80,
         s: 0.35 + Math.random() * 0.35,
         delay: 1.2 + i * 0.9 + Math.random(),
         color: colors[i % 2],

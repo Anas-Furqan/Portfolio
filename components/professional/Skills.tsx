@@ -17,7 +17,7 @@ export default function Skills() {
           {Object.entries(techStack).map(([cat, items], i) => (
             <div
               key={cat}
-              className="group relative -mx-4 grid gap-2 border-t border-line px-4 py-4 transition-colors duration-200 ease-out hover:bg-surface sm:grid-cols-[192px_1fr] sm:gap-8"
+              className="group relative -mx-4 grid gap-2 px-4 py-4 before:absolute before:inset-x-4 before:top-0 before:h-px before:bg-line transition-colors duration-200 ease-out hover:bg-surface sm:grid-cols-[192px_1fr] sm:gap-8"
             >
               <span aria-hidden className="absolute inset-y-3 left-0 w-0.5 origin-center scale-y-0 bg-accent transition-transform duration-200 ease-out group-hover:scale-y-100" />
               <BlurFade as="dt" direction="left" delay={i * 0.06} offset={12} blur="0px" className="font-medium">
