@@ -78,8 +78,8 @@ export function FeaturedCard({ project }: { project: Project }) {
           {project.highlights && (
             <ul className="mt-4 hidden border-t border-line text-sm text-muted md:block">
               {project.highlights.map((h, i) => (
-                <BlurFade as="li" key={h} delay={0.25 + i * 0.08} offset={6} className="border-b border-line py-1.5">
-                  {h}
+                <BlurFade as="li" key={h.title} delay={0.25 + i * 0.08} offset={6} className="border-b border-line py-1.5">
+                  {h.text}
                 </BlurFade>
               ))}
             </ul>

@@ -36,9 +36,19 @@ export interface Project {
   image?: string;
   category: string;
   featured: boolean;
+  /** Shown as "Context" on the project page, and on cards */
   event?: string;
   role?: string;
-  highlights?: string[];
+  year?: string;
+  /** e.g. "24 hours" or "27–29 Jan 2026"; shown with the year */
+  timeline?: string;
+  team?: string;
+  award?: string;
+  /** Project page "Overview": 2–3 short paragraphs (problem → what was built → result). Falls back to description. */
+  overview?: string[];
+  highlights?: { title: string; text: string }[];
+  /** Extra screenshots; the gallery shows when there is more than one image in total */
+  gallery?: string[];
 }
 
 export const projects: Project[] = [
@@ -56,10 +66,10 @@ export const projects: Project[] = [
     event: 'DevDay Hackathon',
     role: 'Full-stack lead',
     highlights: [
-      'Conflict-free concurrent editing with Yjs (CRDT)',
-      'Socket.IO delta sync, debounced to 50 ms',
-      'Per-element access control enforced on the server',
-      'Append-only event log for session replay',
+      { title: 'Conflict-free editing', text: 'Concurrent edits merge without conflicts using Yjs (CRDT).' },
+      { title: 'Delta sync', text: 'Socket.IO sends only changes, debounced to 50 ms.' },
+      { title: 'Server-side permissions', text: 'Per-element access control enforced on the server.' },
+      { title: 'Session replay', text: 'An append-only event log lets a session be replayed.' },
     ],
   },
   {
@@ -73,7 +83,9 @@ export const projects: Project[] = [
     image: '/projects/ai-interview-coach.webp',
     category: 'AI',
     featured: true,
-    event: 'Build With AI',
+    event: 'Build With AI hackathon',
+    year: '2026',
+    timeline: '24 hours',
   },
   {
     id: 'psl-nexus',
@@ -100,7 +112,10 @@ export const projects: Project[] = [
     image: '/projects/competiconnect.webp',
     category: 'Web',
     featured: true,
-    event: 'AI FEST winner',
+    event: 'AI FEST 5.0, NED University',
+    year: '2026',
+    timeline: '27–29 Jan 2026',
+    award: 'Winner, Web Development track',
   },
   {
     id: 'national-tax',
