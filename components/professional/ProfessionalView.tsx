@@ -21,7 +21,7 @@ export default function ProfessionalView({ onSwitch }: Props) {
 
   return (
     <div style={{ background: 'var(--bg-base)', color: 'var(--ink-1)', minHeight: '100vh' }}>
-      <Navbar onSwitch={onSwitch} />
+      <Navbar />
       <main>
         <Hero />
         <div className="section-divider" />
