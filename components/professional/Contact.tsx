@@ -1,135 +1,189 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Mail, Github, Linkedin, MessageCircle, Copy, Check, ArrowUpRight } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { Check, Copy, Github, Linkedin, Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { personalInfo } from '@/data/content';
 
-const socials = [
-  { label: 'GitHub',   handle: '@Anas-Furqan',    href: personalInfo.github,   icon: Github,        accent: '#eeeef5' },
-  { label: 'LinkedIn', handle: '/in/anas-furqan', href: personalInfo.linkedin, icon: Linkedin,      accent: '#0a66c2' },
-  { label: 'WhatsApp', handle: '+92 317 4724801', href: personalInfo.whatsapp, icon: MessageCircle, accent: '#25d366' },
+/*
+ * Messages are delivered by FormSubmit (no backend needed).
+ * The first submission sends a one-time activation email to the inbox.
+ * Override with NEXT_PUBLIC_CONTACT_ENDPOINT to use another provider
+ * that accepts a JSON POST and returns 2xx on success.
+ */
+const ENDPOINT =
+  process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? `https://formsubmit.co/ajax/${personalInfo.email}`;
+
+type Fields = { name: string; email: string; message: string };
+type Errors = Partial<Record<keyof Fields, string>>;
+type Status = { kind: 'idle' | 'sending' | 'sent' | 'error'; text?: string };
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validate(f: Fields): Errors {
+  const e: Errors = {};
+  if (!f.name.trim()) e.name = 'Please enter your name.';
+  if (!f.email.trim()) e.email = 'Please enter your email.';
+  else if (!EMAIL_RE.test(f.email.trim())) e.email = 'That email address doesn’t look right.';
+  if (f.message.trim().length < 10) e.message = 'Please write at least 10 characters.';
+  return e;
+}
+
+const telHref = `tel:${personalInfo.phone.replace(/\s/g, '')}`;
+
+const channels = [
+  { Icon: Phone, label: 'Phone', value: personalInfo.phone, href: telHref },
+  { Icon: MessageCircle, label: 'WhatsApp', value: 'Message on WhatsApp', href: personalInfo.whatsapp, external: true },
+  { Icon: Linkedin, label: 'LinkedIn', value: 'in/anas-furqan', href: personalInfo.linkedin, external: true },
+  { Icon: Github, label: 'GitHub', value: 'Anas-Furqan', href: personalInfo.github, external: true },
 ];
 
 export default function Contact() {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-8%' });
+  const [fields, setFields] = useState<Fields>({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState<Errors>({});
+  const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [copied, setCopied] = useState(false);
 
-  const copy = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const set = (k: keyof Fields) => (e: { target: { value: string } }) => {
+    setFields((f) => ({ ...f, [k]: e.target.value }));
+    if (errors[k]) setErrors((er) => ({ ...er, [k]: undefined }));
   };
 
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${personalInfo.email}`;
+    }
+  };
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const honey = (e.currentTarget.elements.namedItem('_honey') as HTMLInputElement | null)?.value;
+    const errs = validate(fields);
+    setErrors(errs);
+    if (Object.keys(errs).length) {
+      const first = Object.keys(errs)[0];
+      document.getElementById(`contact-${first}`)?.focus();
+      return;
+    }
+    if (honey) return; // bot
+
+    setStatus({ kind: 'sending' });
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: fields.name.trim(),
+          email: fields.email.trim(),
+          message: fields.message.trim(),
+          _subject: `Portfolio message from ${fields.name.trim()}`,
+          _template: 'table',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) throw new Error(data.message);
+      setStatus({ kind: 'sent', text: 'Thanks — your message was sent. I’ll reply by email soon.' });
+      setFields({ name: '', email: '', message: '' });
+    } catch {
+      setStatus({ kind: 'error', text: 'Sorry, the message couldn’t be sent. Please try again or email me directly.' });
+    }
+  };
+
+  const fieldProps = (k: keyof Fields) => ({
+    id: `contact-${k}`,
+    name: k,
+    value: fields[k],
+    onChange: set(k),
+    'aria-invalid': errors[k] ? true : undefined,
+    'aria-describedby': errors[k] ? `contact-${k}-error` : undefined,
+    className: 'field mt-1.5',
+  });
+
+  const FieldError = ({ k }: { k: keyof Fields }) =>
+    errors[k] ? (
+      <p id={`contact-${k}-error`} className="mt-1.5 text-sm" style={{ color: 'var(--danger)' }}>
+        {errors[k]}
+      </p>
+    ) : null;
+
   return (
-    <section id="contact" ref={ref} className="section-pad relative overflow-hidden"
-      style={{ background: 'var(--bg-elevated)' }}>
-      {/* Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[280px] pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.1) 0%, transparent 70%)' }} />
+    <section id="contact" className="section-pad" style={{ background: 'var(--bg-elevated)' }}>
+      <div className="wrap">
+        <p className="label mb-3">Contact</p>
+        <h2 className="heading">Get in touch</h2>
+        <p className="mt-2 max-w-md" style={{ color: 'var(--ink-2)' }}>
+          Open to internships, full-time roles and hackathon teams.
+        </p>
 
-      <div className="wrap relative z-10">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <p className="label mb-3">Contact</p>
-          <h2 className="heading mb-4">Let&apos;s build something</h2>
-          <p className="subheading max-w-sm mx-auto text-base">
-            Open to interesting roles, hackathon collabs, and full-stack opportunities.
-          </p>
-        </motion.div>
+        <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <div>
+            <div className="card flex items-center justify-between gap-3 p-4">
+              <a href={`mailto:${personalInfo.email}`} className="flex min-w-0 items-center gap-3 hover:underline">
+                <Mail size={18} style={{ color: 'var(--accent)' }} className="shrink-0" aria-hidden />
+                <span className="truncate text-sm font-medium">{personalInfo.email}</span>
+              </a>
+              <button type="button" onClick={copyEmail} className="btn-ghost btn-sm shrink-0" aria-live="polite">
+                {copied ? <><Check size={14} aria-hidden /> Copied</> : <><Copy size={14} aria-hidden /> Copy</>}
+              </button>
+            </div>
 
-        {/* Email block */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.1, duration: 0.55, ease: [0.16,1,0.3,1] }}
-          className="max-w-md mx-auto mb-8"
-        >
-          <div className="card p-5 flex items-center justify-between gap-3"
-            style={{ borderColor: 'rgba(99,102,241,0.2)', background: 'rgba(99,102,241,0.05)' }}>
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                style={{ background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.25)' }}>
-                <Mail size={15} style={{ color: '#818cf8' }} />
+            <ul className="mt-4 space-y-1">
+              {channels.map(({ Icon, label, value, href, external }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                    className="flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-[var(--surface-hover)]"
+                  >
+                    <Icon size={17} style={{ color: 'var(--ink-3)' }} aria-hidden />
+                    <span className="w-20 text-sm" style={{ color: 'var(--ink-3)' }}>{label}</span>
+                    <span className="text-sm">{value}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <form onSubmit={onSubmit} noValidate className="card space-y-4 p-5 sm:p-6">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="contact-name" className="text-sm font-medium">Name</label>
+                <input {...fieldProps('name')} type="text" autoComplete="name" />
+                <FieldError k="name" />
               </div>
               <div>
-                <p className="text-[11px] font-mono mb-0.5" style={{ color: 'var(--ink-3)' }}>Email</p>
-                <p className="text-sm font-medium" style={{ color: 'var(--ink-1)' }}>{personalInfo.email}</p>
+                <label htmlFor="contact-email" className="text-sm font-medium">Email</label>
+                <input {...fieldProps('email')} type="email" autoComplete="email" inputMode="email" />
+                <FieldError k="email" />
               </div>
             </div>
-            <div className="flex items-center gap-2 flex-shrink-0">
-              <button
-                onClick={copy}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono transition-all duration-150"
-                style={{
-                  background: copied ? 'rgba(52,211,153,0.12)' : 'var(--surface)',
-                  border: `1px solid ${copied ? 'rgba(52,211,153,0.25)' : 'var(--line)'}`,
-                  color: copied ? '#34d399' : 'var(--ink-2)',
-                }}
-              >
-                {copied ? <><Check size={11} />Copied</> : <><Copy size={11} />Copy</>}
+            <div>
+              <label htmlFor="contact-message" className="text-sm font-medium">Message</label>
+              <textarea {...fieldProps('message')} rows={5} className="field mt-1.5 resize-y" />
+              <FieldError k="message" />
+            </div>
+            {/* Honeypot for bots — hidden from people and screen readers */}
+            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <button type="submit" className="btn-primary" disabled={status.kind === 'sending'}>
+                <Send size={15} aria-hidden /> {status.kind === 'sending' ? 'Sending…' : 'Send message'}
               </button>
-              <a href={`mailto:${personalInfo.email}`} className="btn-primary text-xs py-1.5 px-3">
-                Send <ArrowUpRight size={11} />
-              </a>
+              <div aria-live="polite" role="status" className="text-sm">
+                {status.kind === 'sent' && <span style={{ color: 'var(--success)' }}>{status.text}</span>}
+                {status.kind === 'error' && (
+                  <span style={{ color: 'var(--danger)' }}>
+                    {status.text}{' '}
+                    <a href={`mailto:${personalInfo.email}`} className="link">Email me</a>
+                  </span>
+                )}
+              </div>
             </div>
-          </div>
-        </motion.div>
-
-        {/* Social grid */}
-        <div className="grid sm:grid-cols-3 gap-3 max-w-xl mx-auto">
-          {socials.map((s, i) => {
-            const Icon = s.icon;
-            return (
-              <motion.a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                initial={{ opacity: 0, y: 14 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.2 + i * 0.07, duration: 0.5 }}
-                className="card card-hover flex flex-col items-center gap-2.5 p-5 text-center"
-              >
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center"
-                  style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
-                  <Icon size={16} style={{ color: 'var(--ink-2)' }} />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold" style={{ color: 'var(--ink-1)' }}>{s.label}</p>
-                  <p className="text-[11px] font-mono mt-0.5" style={{ color: 'var(--ink-3)' }}>{s.handle}</p>
-                </div>
-              </motion.a>
-            );
-          })}
+          </form>
         </div>
-
-        {/* Footer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.45 }}
-          className="text-center mt-16 pt-8"
-          style={{ borderTop: '1px solid var(--line)' }}
-        >
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <div className="w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold"
-              style={{ background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.25)', color: '#a5b4fc' }}>
-              AF
-            </div>
-            <span className="text-sm font-semibold" style={{ color: 'var(--ink-1)' }}>Anas Furqan</span>
-          </div>
-          <p className="text-xs font-mono" style={{ color: 'var(--ink-3)' }}>Next.js · Framer Motion · Tailwind CSS</p>
-          <p className="text-xs font-mono mt-1" style={{ color: 'var(--ink-3)' }}>
-            Karachi, Pakistan · {new Date().getFullYear()}
-          </p>
-        </motion.div>
       </div>
     </section>
   );

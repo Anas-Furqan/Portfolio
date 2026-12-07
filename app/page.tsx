@@ -20,7 +20,7 @@ export default function Home() {
         <ExperienceSelector onSelect={(m) => setMode(m as Mode)} />
       )}
       {mode === 'professional' && (
-        <ProfessionalView onSwitch={() => setMode('select')} />
+        <ProfessionalView />
       )}
       {mode === 'terminal' && (
         <TerminalView onSwitch={() => setMode('select')} />
