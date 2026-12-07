@@ -18,6 +18,8 @@ export interface Achievement {
   certUrl?: string;
   pdfUrl?: string;
   shieldUrl?: string;
+  /** Show the award photo first, the certificate as secondary */
+  primaryMedia?: 'shield';
   medalUrl?: string;
   groupedShields?: { url: string; label: string }[];
   projectName?: string;
