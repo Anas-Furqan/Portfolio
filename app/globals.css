@@ -290,6 +290,15 @@ html[data-intro] { overflow: hidden; }
 }
 .reveal-on [data-reveal].is-in { opacity: 1; transform: none; }
 
+/* Image zoom inside a hovered card */
+.zoom { transition: transform 0.3s ease-out; }
+.group:hover .zoom { transform: scale(1.03); }
+
+/* Arrows nudge toward where they point */
+.nudge-x, .nudge-y { display: inline-block; transition: transform 0.2s ease-out; }
+a:hover .nudge-x, button:hover .nudge-x { transform: translateX(3px); }
+a:hover .nudge-y, button:hover .nudge-y { transform: translateY(3px); }
+
 @keyframes intro-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
 .intro { animation: intro-out 0.3s ease-out 1.1s forwards; }
