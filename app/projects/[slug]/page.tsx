@@ -26,7 +26,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!p) return {};
   const description = [p.tagline, p.event, p.award].filter(Boolean).join(' · ');
   return {
-    title: `${p.name}: ${p.tagline.replace(/.$/, "")}`,
+    title: `${p.name}: ${p.tagline.replace(/\.$/, '')}`,
     description,
     alternates: { canonical: `/projects/${p.id}` },
     openGraph: { title: `${p.name} — Anas Furqan`, description, url: `/projects/${p.id}`, images: [p.image ?? '/opengraph-image.png'] },
