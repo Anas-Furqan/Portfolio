@@ -16,7 +16,7 @@ export function SplitText({ text, delay = 0, stagger = 0.025, className }: { tex
           key={i}
           data-reveal=""
           className="inline-block"
-          initial={false}
+          initial="ssr"
           animate={show ? { opacity: [0, 1], y: ['40%', '0%'] } : undefined}
           transition={reduce ? { duration: 0 } : { delay: delay + i * stagger, duration: 0.5, ease: 'easeOut' }}
         >

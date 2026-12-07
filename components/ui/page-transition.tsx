@@ -13,7 +13,7 @@ export function PageTransition({ children, id }: { children: ReactNode; id?: str
       ref={ref}
       id={id}
       data-reveal=""
-      initial={false}
+      initial="ssr"
       animate={show ? { opacity: [0, 1], y: [8, 0] } : undefined}
       transition={{ duration: reduce ? 0 : 0.35, ease: 'easeOut' }}
     >

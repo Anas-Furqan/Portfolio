@@ -34,7 +34,7 @@ export function BlurFade({
     <Comp
       ref={ref}
       data-reveal=""
-      initial={false}
+      initial="ssr"
       animate={show ? { opacity: [0, 1], [axis]: [from, 0], filter: [`blur(${blur})`, 'blur(0px)'] } : undefined}
       transition={reduce ? { duration: 0 } : { delay, duration, ease: 'easeOut' }}
       {...props}

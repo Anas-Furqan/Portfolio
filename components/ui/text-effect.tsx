@@ -48,7 +48,7 @@ export function TextEffect({
                   key={pi}
                   className="inline-block"
                   data-reveal=""
-                  initial={false}
+                  initial="ssr"
                   animate={show ? item : undefined}
                   transition={reduce ? { duration: 0 } : { delay: d, duration: 0.5, ease: 'easeOut' }}
                 >

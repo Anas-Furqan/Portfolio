@@ -23,7 +23,7 @@ function RoleItem({ r }: { r: Role }) {
       />
       <motion.div
         data-reveal=""
-        initial={false}
+        initial="ssr"
         animate={on ? { opacity: [0, 1], y: [12, 0] } : undefined}
         transition={{ duration: reduce ? 0 : 0.5, ease: 'easeOut' }}
       >

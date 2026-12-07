@@ -84,13 +84,13 @@ function HeroPhoto() {
           data-reveal="clip"
           className="noise relative h-full w-full overflow-hidden rounded-xl border border-line bg-surface"
           style={{ '--noise-o': 0.05 } as CSSProperties}
-          initial={false}
+          initial="ssr"
           animate={show ? { clipPath: ['inset(100% 0% 0% 0%)', 'inset(0% 0% 0% 0%)'] } : undefined}
           transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : 0.15, ease: 'easeOut' }}
         >
           <motion.div
             className="h-full w-full"
-            initial={false}
+            initial="ssr"
             animate={show ? { scale: [1.05, 1] } : undefined}
             transition={{ duration: reduce ? 0 : 0.7, delay: reduce ? 0 : 0.15, ease: 'easeOut' }}
           >
