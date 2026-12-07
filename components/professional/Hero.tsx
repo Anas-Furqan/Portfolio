@@ -3,7 +3,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, Github, Linkedin, Mail, MapPin, Terminal } from 'lucide-react';
+import { ArrowDown, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { personalInfo } from '@/data/content';
 
 /* Terminal-style typing line under the name */
@@ -32,19 +32,19 @@ function useTypewriter(words: string[], speed = 75, pause = 1800) {
   return text;
 }
 
-/* Badges stay inside the photo column (no negative offsets) so they can't overflow. Desktop only. */
-const badges: { title: string; sub: string; pos: CSSProperties; dur: string; d: string }[] = [
-  { title: 'Merit Scholar', sub: 'FAST-NUCES', pos: { top: '5%', left: 0 }, dur: '4.6s', d: '0ms' },
-  { title: 'Hackathon Winner', sub: 'AI FEST · NED', pos: { top: '30%', right: 0 }, dur: '5.2s', d: '700ms' },
-  { title: '2nd Position', sub: 'BIEK Karachi', pos: { bottom: '20%', left: 0 }, dur: '4.9s', d: '1200ms' },
-  { title: 'Hackathon Lead', sub: 'DevDay · ACM NUCES', pos: { bottom: '3%', right: 0 }, dur: '4.3s', d: '400ms' },
+/* Flat labels pinned to the photo's edges. Desktop only; they sit inside the 400px column so they can't overflow. */
+const badges: { title: string; sub: string; pos: CSSProperties }[] = [
+  { title: 'Merit Scholar', sub: 'FAST-NUCES', pos: { top: 48, left: 0 } },
+  { title: 'Hackathon Winner', sub: 'AI FEST · NED', pos: { top: 176, right: 0 } },
+  { title: '2nd Position', sub: 'BIEK Karachi', pos: { bottom: 128, left: 0 } },
+  { title: 'Hackathon Lead', sub: 'DevDay · ACM NUCES', pos: { bottom: 32, right: 0 } },
 ];
 
 const stats = [
   { n: '5+', l: 'Hackathons' },
   { n: '10+', l: 'Projects shipped' },
   { n: '100%', l: 'Merit scholarship' },
-  { n: '2nd', l: 'Position · BIEK Karachi' },
+  { n: '2nd', l: 'Position, BIEK Karachi' },
 ];
 
 const socials = [
@@ -55,130 +55,103 @@ const socials = [
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
+/* Left padding per stat cell: hairline-separated, first cell of each row flush with the page edge */
+const statPad = ['pl-0', 'pl-6', 'pl-0 sm:pl-6', 'pl-6'];
+
 export default function Hero() {
   const role = useTypewriter(personalInfo.roles);
 
   return (
-    <section id="hero" className="dot-grid relative overflow-clip pt-28 pb-14 md:pt-36 md:pb-20">
-      {/* Soft accent glow (background only, no gradient text) */}
-      <div
-        aria-hidden
-        className="hero-glow pointer-events-none absolute -right-60 top-0 h-[720px] w-[720px]"
-        style={{ background: 'radial-gradient(closest-side, var(--accent-glow), transparent)' }}
-      />
-
-      <div className="wrap relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_420px] xl:gap-16">
+    <section id="hero" className="pb-16 pt-32 md:pb-24 md:pt-40">
+      <div className="wrap">
+        <div className="grid items-center gap-16 lg:grid-cols-[1fr_400px]">
           <div>
             <Image
               src="/profile.webp"
               alt=""
-              width={76}
-              height={76}
+              width={64}
+              height={64}
               priority
-              className="fade-up mb-6 h-[76px] w-[76px] rounded-full object-cover object-top lg:hidden"
-              style={{ border: '2px solid var(--accent-solid)', ...d(0) }}
+              className="fade-up mb-8 h-16 w-16 rounded-full border border-line object-cover object-top lg:hidden"
+              style={d(0)}
             />
 
-            <span className="tag fade-up mb-6" style={d(60)}>
-              <span className="pulse-dot h-1.5 w-1.5 rounded-full" style={{ background: 'var(--success)' }} aria-hidden />
+            <p className="fade-up flex items-center gap-2 text-sm text-muted" style={d(60)}>
+              <span className="h-2 w-2 rounded-full bg-fg" aria-hidden />
               Available for opportunities
-            </span>
+            </p>
 
-            <h1
-              className="fade-up font-bold"
-              style={{ fontSize: 'clamp(42px, 6.2vw, 68px)', lineHeight: 1.02, letterSpacing: '-0.04em', ...d(120) }}
-            >
+            <h1 className="fade-up serif mt-6 text-[56px] leading-none md:text-4xl" style={d(120)}>
               Anas
               <br />
-              Furqan
+              Furqan<span className="text-accent">.</span>
             </h1>
 
-            <p className="fade-up mt-5 flex h-8 items-center gap-2.5 font-mono text-base md:text-lg" style={d(180)}>
-              <Terminal size={17} style={{ color: 'var(--accent-solid)' }} aria-hidden className="shrink-0" />
+            <p className="fade-up mt-6 flex h-8 items-center font-mono text-base md:text-lg" style={d(180)}>
               <span className="sr-only">{personalInfo.title}</span>
-              <span aria-hidden style={{ color: 'var(--accent)' }}>
+              <span aria-hidden className="mr-2 text-muted">&gt;</span>
+              <span aria-hidden>
                 {role}
                 <span className="cursor-blink" />
               </span>
             </p>
 
-            <p className="subheading fade-up mt-4 max-w-md" style={d(240)}>
+            <p className="fade-up measure mt-6 text-lg text-muted" style={d(240)}>
               {personalInfo.bio}
             </p>
 
-            <div className="fade-up mt-8 flex flex-wrap gap-3" style={d(300)}>
+            <div className="fade-up mt-8 flex flex-wrap gap-4" style={d(300)}>
               <Link href="/#projects" className="btn-primary">
                 View work <ArrowDown size={16} aria-hidden />
               </Link>
-              <Link href="/#contact" className="btn-ghost">
-                <Mail size={16} aria-hidden /> Get in touch
+              <Link href="/#contact" className="btn-outline">
+                Get in touch
               </Link>
             </div>
 
-            <div className="fade-up mt-8 flex flex-wrap items-center gap-x-5 gap-y-2" style={d(360)}>
-              <span className="flex items-center gap-1.5 text-sm" style={{ color: 'var(--ink-3)' }}>
+            <div className="fade-up mt-8 flex flex-wrap items-center gap-x-6 gap-y-2" style={d(360)}>
+              <span className="flex items-center gap-2 text-sm text-muted">
                 <MapPin size={14} aria-hidden /> {personalInfo.location}
               </span>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-2">
                 {socials.map(({ href, Icon, label, external }) => (
                   <a
                     key={label}
                     href={href}
                     aria-label={label}
-                    className="icon-btn hover:-translate-y-0.5"
+                    className="icon-btn"
                     {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
                   >
-                    <Icon size={17} />
+                    <Icon size={16} />
                   </a>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="fade-up relative mx-auto hidden w-[420px] py-6 lg:block" style={d(280)} aria-hidden>
-            {/* Offset frame behind the photo */}
-            <div
-              className="absolute left-1/2 top-6 h-[390px] w-[310px] translate-x-[calc(-50%+16px)] translate-y-4 rounded-2xl"
-              style={{ border: '1px solid var(--accent-border)' }}
-            />
-            <div
-              className="relative mx-auto h-[390px] w-[310px] overflow-hidden rounded-2xl"
-              style={{ border: '2px solid var(--accent-solid)', background: 'var(--bg-card)', boxShadow: 'var(--shadow)' }}
-            >
-              <Image src="/profile.webp" alt="" fill priority sizes="310px" className="object-cover object-top" />
+          <div className="fade-up relative hidden h-[464px] w-[400px] lg:block" style={d(280)} aria-hidden>
+            <div className="absolute inset-y-0 left-12 right-12 overflow-hidden rounded-lg border border-line bg-surface">
+              <Image src="/profile.webp" alt="" fill priority sizes="304px" className="object-cover object-top" />
             </div>
 
             {badges.map((b) => (
-              <div key={b.title} className="absolute" style={b.pos}>
-                <div
-                  className="card float px-3.5 py-2.5"
-                  style={{ boxShadow: 'var(--shadow)', borderRadius: 12, '--dur': b.dur, '--d': b.d } as CSSProperties}
-                >
-                  <p className="flex items-center gap-1.5 text-[13px] font-semibold leading-tight">
-                    <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--accent-solid)' }} />
-                    {b.title}
-                  </p>
-                  <p className="mt-0.5 pl-3 font-mono text-[11px] leading-tight" style={{ color: 'var(--ink-3)' }}>
-                    {b.sub}
-                  </p>
-                </div>
+              <div key={b.title} className="absolute rounded border border-line bg-surface px-4 py-2" style={b.pos}>
+                <p className="text-sm font-medium leading-tight">{b.title}</p>
+                <p className="text-sm leading-tight text-muted">{b.sub}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div
-          className="mt-14 grid grid-cols-2 gap-6 border-t pt-8 sm:grid-cols-4 md:mt-20"
-          style={{ borderColor: 'var(--line)' }}
-        >
+        <dl className="mt-16 grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4 md:mt-24">
           {stats.map((s, i) => (
-            <div key={s.l} className="fade-up" style={d(450 + i * 70)}>
-              <p className="text-2xl font-bold tracking-tight md:text-3xl">{s.n}</p>
-              <p className="mt-1 font-mono text-xs" style={{ color: 'var(--ink-3)' }}>{s.l}</p>
+            <div key={s.l} className={`fade-up bg-bg py-6 pr-6 ${statPad[i]}`} style={d(450 + i * 60)}>
+              <dt className="sr-only">{s.l}</dt>
+              <dd className="serif text-2xl leading-none md:text-3xl">{s.n}</dd>
+              <dd className="mt-2 text-sm text-muted">{s.l}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
