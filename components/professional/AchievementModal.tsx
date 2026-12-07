@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { X, Download, ExternalLink, ArrowLeft } from 'lucide-react';
@@ -59,9 +60,12 @@ function ShieldGallery({ shields, selected, onSelect }: { shields: Shield[]; sel
 interface Props {
   achievement: Achievement | null;
   onClose: () => void;
+  /** layoutId suffix of the element that opened it (Motion Primitives "Morphing Dialog" behaviour) */
+  origin?: string | null;
 }
 
-export default function AchievementModal({ achievement: a, onClose }: Props) {
+export default function AchievementModal({ achievement: a, onClose, origin }: Props) {
+  const reduce = useReducedMotion();
   const [view, setView] = useState<View>('cert');
   const [picked, setPicked] = useState<Shield | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -103,16 +107,36 @@ export default function AchievementModal({ achievement: a, onClose }: Props) {
 
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6">
-      <div className="fade-in absolute inset-0" style={{ background: 'var(--overlay)' }} onClick={onClose} aria-hidden />
-      <div
+      <motion.div
+        className="absolute inset-0"
+        style={{ background: 'var(--overlay)' }}
+        onClick={onClose}
+        aria-hidden
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: reduce ? 0 : 0.25, ease: 'easeOut' }}
+      />
+      <motion.div
         role="dialog"
         aria-modal="true"
         aria-labelledby="cert-title"
         ref={panelRef}
         tabIndex={-1}
-        className="modal-panel fade-up relative flex h-[94dvh] w-full flex-col overflow-hidden rounded-t-2xl outline-none sm:h-auto sm:max-h-[90vh] sm:max-w-2xl sm:rounded-2xl"
-        style={{ animationDuration: '0.35s' }}
+        layoutId={origin ? `morph-${origin}` : undefined}
+        initial={origin ? undefined : { opacity: 0, y: 12 }}
+        animate={origin ? undefined : { opacity: 1, y: 0 }}
+        exit={origin ? undefined : { opacity: 0, y: 12 }}
+        transition={{ duration: reduce ? 0 : 0.4, ease: 'easeOut' }}
+        className="modal-panel relative flex h-[94dvh] w-full flex-col overflow-hidden outline-none sm:h-auto sm:max-h-[90vh] sm:max-w-2xl"
+        style={{ borderRadius: 16 }}
       >
+       <motion.div
+        className="flex min-h-0 flex-1 flex-col"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, transition: { delay: reduce ? 0 : 0.15, duration: reduce ? 0 : 0.25 } }}
+        exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.1 } }}
+       >
         {/* Header — always visible */}
         <div className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-6 py-4">
           <div className="min-w-0">
@@ -186,7 +210,8 @@ export default function AchievementModal({ achievement: a, onClose }: Props) {
             )}
           </div>
         </div>
-      </div>
+       </motion.div>
+      </motion.div>
     </div>
   );
 }
