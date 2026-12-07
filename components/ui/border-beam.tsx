@@ -1,14 +1,15 @@
 'use client';
 
 /* Adapted from Magic UI "Border Beam": a light travelling round the border.
-   Warm colours, thin, slow; only runs while on screen and not under reduced motion. */
+   Warm colours, thin, slow; only runs while on screen and not under reduced motion.
+   The path uses the same corner radius as the box, so the beam hugs the border all the way round. */
 import { useRef, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useOnScreen } from './use-on-screen';
 
 export function BorderBeam({
-  size = 120, duration = 9, borderWidth = 1.5, colorFrom = 'var(--accent)', colorTo = '#F6C9A8',
-}: { size?: number; duration?: number; borderWidth?: number; colorFrom?: string; colorTo?: string }) {
+  size = 80, radius = 12, duration = 9, borderWidth = 1.5, colorFrom = 'var(--accent)', colorTo = '#F6C9A8',
+}: { size?: number; radius?: number; duration?: number; borderWidth?: number; colorFrom?: string; colorTo?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const on = useOnScreen(ref);
   const reduce = useReducedMotion();
@@ -30,7 +31,7 @@ export function BorderBeam({
           className="absolute aspect-square"
           style={{
             width: size,
-            offsetPath: `rect(0 auto auto 0 round ${size}px)`,
+            offsetPath: `rect(0 auto auto 0 round ${radius}px)`,
             background: `linear-gradient(to left, ${colorFrom}, ${colorTo}, transparent)`,
           } as CSSProperties}
           initial={{ offsetDistance: '0%' }}

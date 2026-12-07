@@ -74,16 +74,22 @@ function HeroPhoto() {
   return (
     <div className="relative mx-auto w-full max-w-[360px] lg:mx-0 lg:w-auto lg:max-w-none">
       <Spotlight className="-inset-16 lg:-inset-28" />
+      {/* Photo, its border and the beam share one box and radius; the frame is the same box moved 14px right and down */}
       <figure className="group relative aspect-[4/5] w-full lg:h-[min(68vh,600px)] lg:w-auto">
-        {/* Offset frame behind the photo */}
-        <div
+        <motion.div
           aria-hidden
-          className="absolute inset-0 translate-x-2 translate-y-2 rounded-xl border border-fg transition-transform duration-300 ease-out lg:translate-x-[14px] lg:translate-y-[14px] lg:group-hover:translate-x-[18px] lg:group-hover:translate-y-[18px]"
-        />
+          data-reveal=""
+          className="absolute inset-0"
+          initial="ssr"
+          animate={show ? { opacity: [0, 1] } : undefined}
+          transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 0.7, ease: 'easeOut' }}
+        >
+          <div className="absolute inset-0 translate-x-2 translate-y-2 rounded-xl border border-fg transition-transform duration-300 ease-out lg:translate-x-[14px] lg:translate-y-[14px] lg:group-hover:translate-x-[18px] lg:group-hover:translate-y-[18px]" />
+        </motion.div>
         <motion.div
           ref={ref}
           data-reveal="clip"
-          className="noise relative h-full w-full overflow-hidden rounded-xl border border-line bg-surface"
+          className="noise absolute inset-0 overflow-hidden rounded-xl border border-line bg-surface"
           style={{ '--noise-o': 0.05 } as CSSProperties}
           initial="ssr"
           animate={show ? { clipPath: ['inset(100% 0% 0% 0%)', 'inset(0% 0% 0% 0%)'] } : undefined}
@@ -107,11 +113,21 @@ function HeroPhoto() {
             </div>
           </motion.div>
         </motion.div>
-        <div className="pointer-events-none absolute inset-0 rounded-xl">
-          <BorderBeam />
-        </div>
-        <figcaption className="absolute -bottom-3 -left-3 z-10 rounded-md border border-line bg-surface px-3 py-1 text-sm text-muted lg:-left-4">
-          Karachi, 2026
+        {show && (
+          <motion.div
+            className="pointer-events-none absolute inset-0 rounded-xl"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 0.9, ease: 'easeOut' }}
+          >
+            <BorderBeam radius={12} />
+          </motion.div>
+        )}
+        <figcaption className="absolute -bottom-3 -left-3 z-10 inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-line bg-surface px-3 py-1 text-sm lg:-left-4">
+          <span className="pulse h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--success)]" aria-hidden />
+          <span>
+            <span className="text-muted">Now:</span> BSCS @ FAST‑NUCES ’29
+          </span>
         </figcaption>
       </figure>
     </div>
