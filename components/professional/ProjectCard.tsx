@@ -14,7 +14,8 @@ export default function ProjectCard({ project, wide = false, index = 0 }: { proj
       <article className={`card card-hover group relative grid h-full gap-6 p-4 ${wide ? 'md:grid-cols-2 md:gap-8' : 'grid-rows-[auto_1fr]'}`}>
         <ProjectThumb
           project={project}
-          sizes={wide ? '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw' : '(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw'}
+          sizes={wide ? '(min-width: 1024px) 560px, (min-width: 640px) 100vw, 100vw' : '(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw'}
+          className={wide ? 'md:aspect-auto md:h-full md:min-h-[320px]' : ''}
         />
 
         <div className="flex flex-col px-2 pb-2">
