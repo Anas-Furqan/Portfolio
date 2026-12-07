@@ -85,10 +85,9 @@ export function SkillsOutput() {
       <div className="space-y-4">
         {Object.keys(techStack).map(cat => {
           const items = techStack[cat as keyof typeof techStack] ?? [];
-          
           return (
             <div key={cat}>
-              <p className="font-mono text-xs mb-1.5" style={{ color: col }}>[ {cat} ]</p>
+              <p className="font-mono text-xs mb-1.5" style={{ color: 'var(--accent)' }}>[ {cat} ]</p>
               <div className="flex flex-wrap gap-1.5 pl-2">
                 {items.map(item => (
                   <span key={item.name} className="font-mono text-xs px-2 py-0.5 rounded-md"
